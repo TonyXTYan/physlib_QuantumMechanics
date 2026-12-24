@@ -58,3 +58,7 @@ lake exe cache get
 lake build
 lake env lean scripts/CheckAxioms.lean
 ```
+
+## Licence
+
+Released under the Apache License 2.0, the same licence as Physlib; see [LICENSE](LICENSE).
