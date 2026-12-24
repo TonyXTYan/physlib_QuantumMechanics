@@ -9,6 +9,10 @@ momentum-entangled pairs. Optics, relativity and cold atoms are in the [related 
 Built on [TonyXTYan/physlib](https://github.com/TonyXTYan/physlib) (fork of
 leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathlib `v4.36.0`).
 
+**Read the proofs:** [documentation website](https://tonyxtyan.github.io/physlib_QuantumMechanics/), with every
+statement and its hypotheses. AI agents: start at [docs/README.md](docs/README.md), the same reference as
+plain text.
+
 ## Contents
 
 | Result | Lean | Status |
@@ -67,6 +71,9 @@ lake exe cache get
 lake build
 lake env lean scripts/CheckAxioms.lean
 ```
+
+After a change to a statement or a docstring, run `lake env lean --run scripts/AgentDocs.lean` and commit
+`docs/`: the build fails if it is out of date. The website is made again when `main` changes.
 
 ## Licence
 
