@@ -32,6 +32,8 @@ atom interferometry. The area `A` of the pulse need not be exactly `π` or `π/2
 * `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : `missTime² ≤ A(A + sin A)/8` and `tipArea ≤ A²/2` times the mean square of the duration,
   for every shape. **Both factors are `π²/8` for the exact areas.**
 * `PulseShape.missTime_square`, `PulseShape.tipArea_square` : their values for a square pulse, `1/Ω` and `(1 - π/4)/Ω²`.
+* `PulseShape.end_sub_le_mismatch`, `PulseShape.continuous_end_scale` : **the whole pulse changes continuously with its strength and its detuning**, the
+  amplitudes by at most `½ ∫ |Ω - Ω'| dt + ½ |Δ - Δ'| T`.
 * `PulseShape.scale` : the same shape with another strength. The mean square duration stays the same.
 * `PulseShape.gaussian`, `PulseShape.meanSquare_gaussian_le` : a Gaussian pulse of width `w`, cut off at any two times, has a mean square
   duration of at most `w²`.
@@ -453,39 +455,57 @@ lemma abs_cos_area_le : |Real.cos (S.area / 2)| ≤ |S.area - Real.pi| / 2 ∧ |
   refine ⟨(h _).trans (le_of_eq ?_), h _⟩
   rw [show S.area / 2 - Real.pi / 2 = (S.area - Real.pi) / 2 by ring, abs_div, abs_two]
 
+/-- **Two pulses of the same duration with other strengths and detunings**: the amplitudes at the end differ by at most half the difference of the
+detunings times the duration, and half the mismatch of the pulses. -/
+theorem end_sub_le_mismatch {S S' : PulseShape} (h : S.duration = S'.duration) (Δ Δ' : ℝ) :
+    Real.sqrt (normSq (S.stay Δ S.duration - S'.stay Δ' S'.duration) + normSq (S.move Δ S.duration - S'.move Δ' S'.duration)) ≤
+      |Δ - Δ'| / 2 * S.duration + S.mismatch S' / 2 := by
+  obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t => normSq (S.later Δ t - S'.later Δ' t) + normSq (S.laterMove Δ t - S'.laterMove Δ' t) := ⟨_, rfl⟩
+  have F0 : ∀ s, 0 ≤ F s := fun s => by rw [hF]; exact add_nonneg (normSq_nonneg _) (normSq_nonneg _)
+  have cG : Continuous fun t => |S.strength t - S'.strength t| := (S.cont.sub S'.cont).abs
+  -- a unit vector picks at most the length
+  have pick : ∀ x y u v : ℂ, normSq u + normSq v = 1 → |(I * (conj x * u + conj y * v)).re| ≤ Real.sqrt (normSq x + normSq y) := fun x y u v h1 => by
+    refine Real.abs_le_sqrt ?_
+    have e : normSq x + normSq y = (normSq x + normSq y) * (normSq u + normSq v) := by rw [h1, mul_one]
+    rw [e]
+    simp only [normSq_apply, mul_re, mul_im, conj_re, conj_im, add_re, add_im, I_re, I_im]
+    nlinarith [sq_nonneg (x.re * u.re + x.im * u.im + y.re * v.re + y.im * v.im), sq_nonneg (x.re * v.re - y.re * u.re - x.im * v.im + y.im * u.im),
+      sq_nonneg (x.re * v.im - y.re * u.im + x.im * v.re - y.im * u.re), sq_nonneg (x.re * v.re - y.re * u.re + x.im * v.im - y.im * u.im),
+      sq_nonneg (x.re * v.im + y.re * u.im - x.im * v.re - y.im * u.re), sq_nonneg (x.re * v.im - y.im * u.re), sq_nonneg (x.im * v.re - y.re * u.im),
+      sq_nonneg (x.re * v.re - y.re * u.re), sq_nonneg (x.im * v.im - y.im * u.im)]
+  have key := sqrt_le_integral (F := F) (F' := fun s => (Δ - Δ') * (I * (conj (S.later Δ s - S'.later Δ' s) * S'.later Δ' s +
+    conj (S.laterMove Δ s - S'.laterMove Δ' s) * S'.laterMove Δ' s)).re + (S.strength s - S'.strength s) *
+      (I * (conj (S.later Δ s - S'.later Δ' s) * (-conj (S'.laterMove Δ' s)) +
+        conj (S.laterMove Δ s - S'.laterMove Δ' s) * conj (S'.later Δ' s))).re)
+    (g := fun s => |Δ - Δ'| / 2 + |S.strength s - S'.strength s| / 2) S.duration_nonneg F0 (fun s hs => by
+      obtain ⟨x1, x2⟩ := S.hasDerivAt_later Δ hs
+      obtain ⟨y1, y2⟩ := S'.hasDerivAt_later Δ' (show s ∈ Icc 0 S'.duration by rwa [← h])
+      rw [hF]
+      refine ((hasDerivAt_normSq (x1.sub y1)).add (hasDerivAt_normSq (x2.sub y2))).congr_deriv ?_
+      simp only [mul_re, mul_im, conj_re, conj_im, add_re, add_im, sub_re, sub_im, neg_re, neg_im, I_re, I_im, ofReal_re, ofReal_im, div_ofNat_re,
+        div_ofNat_im, Pi.sub_apply]
+      ring) (continuous_const.add (cG.div_const 2)) (fun _ => by positivity) (fun s hs => by
+      have h1 := S'.normSq_later_add Δ' (show s ∈ Icc 0 S'.duration by rwa [← h])
+      have k1 := pick (S.later Δ s - S'.later Δ' s) (S.laterMove Δ s - S'.laterMove Δ' s) _ _ h1
+      have k2 := pick (S.later Δ s - S'.later Δ' s) (S.laterMove Δ s - S'.laterMove Δ' s) (-conj (S'.laterMove Δ' s)) (conj (S'.later Δ' s))
+        (by rw [normSq_neg, normSq_conj, normSq_conj, add_comm]; exact h1)
+      have eF : F s = normSq (S.later Δ s - S'.later Δ' s) + normSq (S.laterMove Δ s - S'.laterMove Δ' s) := by rw [hF]
+      rw [← eF] at k1 k2
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_mul, abs_mul]
+      have := mul_le_mul_of_nonneg_left k1 (abs_nonneg (Δ - Δ'))
+      have := mul_le_mul_of_nonneg_left k2 (abs_nonneg (S.strength s - S'.strength s))
+      linarith) (by rw [hF]; dsimp only; rw [later_end, laterMove_end, h, later_end, laterMove_end]; simp)
+  rw [intervalIntegral.integral_add (continuous_const.intervalIntegrable _ _) ((cG.div_const 2).intervalIntegrable _ _),
+    intervalIntegral.integral_div, hF] at key
+  simp only [intervalIntegral.integral_const, intervalIntegral.integral_div, sub_zero, smul_eq_mul, later_start, laterMove_start] at key
+  rw [mismatch]
+  linarith
+
 /-- **The amplitudes at the end change by at most half the change of the detuning times the duration.** -/
 theorem end_sub_le : Real.sqrt (normSq (S.stay Δ S.duration - S.stay Δ' S.duration) + normSq (S.move Δ S.duration - S.move Δ' S.duration)) ≤
     |Δ - Δ'| / 2 * S.duration := by
-  obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t => normSq (S.later Δ t - S.later Δ' t) + normSq (S.laterMove Δ t - S.laterMove Δ' t) := ⟨_, rfl⟩
-  have F0 : ∀ s, 0 ≤ F s := fun s => by rw [hF]; exact add_nonneg (normSq_nonneg _) (normSq_nonneg _)
-  have key := sqrt_le_integral (F := F) (F' := fun s => (Δ - Δ') * (I * (conj (S.later Δ s - S.later Δ' s) * S.later Δ' s +
-    conj (S.laterMove Δ s - S.laterMove Δ' s) * S.laterMove Δ' s)).re) (g := fun _ => |Δ - Δ'| / 2) S.duration_nonneg F0 (fun s hs => by
-      obtain ⟨x1, x2⟩ := S.hasDerivAt_later Δ hs
-      obtain ⟨y1, y2⟩ := S.hasDerivAt_later Δ' hs
-      rw [hF]
-      refine ((hasDerivAt_normSq (x1.sub y1)).add (hasDerivAt_normSq (x2.sub y2))).congr_deriv ?_
-      simp only [mul_re, mul_im, conj_re, conj_im, add_re, add_im, sub_re, sub_im, I_re, I_im, ofReal_re, ofReal_im, div_ofNat_re,
-        div_ofNat_im, Pi.sub_apply]
-      ring) continuous_const (fun _ => by positivity) (fun s hs => by
-      have h1 := S.normSq_later_add Δ' hs
-      have k : |(I * (conj (S.later Δ s - S.later Δ' s) * S.later Δ' s + conj (S.laterMove Δ s - S.laterMove Δ' s) * S.laterMove Δ' s)).re| ≤
-          Real.sqrt (F s) := by
-        refine Real.abs_le_sqrt ?_
-        have e : F s = F s * (normSq (S.later Δ' s) + normSq (S.laterMove Δ' s)) := by rw [h1, mul_one]
-        rw [e, hF]
-        simp only [normSq_apply, mul_re, mul_im, conj_re, conj_im, add_re, add_im, I_re, I_im]
-        generalize S.later Δ s - S.later Δ' s = x
-        generalize S.laterMove Δ s - S.laterMove Δ' s = y
-        generalize S.later Δ' s = u
-        generalize S.laterMove Δ' s = v
-        nlinarith [sq_nonneg (x.re * u.re + x.im * u.im + y.re * v.re + y.im * v.im), sq_nonneg (x.re * v.re - y.re * u.re - x.im * v.im + y.im * u.im), sq_nonneg (x.re * v.im - y.re * u.im + x.im * v.re - y.im * u.re),
-          sq_nonneg (x.re * v.re - y.re * u.re + x.im * v.im - y.im * u.im), sq_nonneg (x.re * v.im + y.re * u.im - x.im * v.re - y.im * u.re),
-          sq_nonneg (x.re * v.im - y.im * u.re), sq_nonneg (x.im * v.re - y.re * u.im), sq_nonneg (x.re * v.re - y.re * u.re), sq_nonneg (x.im * v.im - y.im * u.im)]
-      rw [abs_mul]
-      have := mul_le_mul_of_nonneg_left k (abs_nonneg (Δ - Δ'))
-      linarith) (by rw [hF]; simp)
-  simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, hF, later_start, laterMove_start] at key
-  linarith
+  simpa using end_sub_le_mismatch (S := S) rfl Δ Δ'
 
 /-- The whole pulse changes continuously with the detuning. -/
 theorem continuous_end : Continuous (fun Δ => S.stay Δ S.duration) ∧ Continuous fun Δ => S.move Δ S.duration := by
@@ -743,6 +763,24 @@ lemma mismatch_scale : (S.scale hr).mismatch (S.scale hr') = |r - r'| * S.area :
   refine intervalIntegral.integral_congr fun t _ => ?_
   simp only [scale]
   rw [← sub_mul, abs_mul, abs_of_nonneg (S.nonneg t)]
+
+/-- **A pulse changes continuously with its strength and its detuning together.** -/
+theorem continuous_end_scale {α : Type*} [TopologicalSpace α] {r Δ : α → ℝ} (cr : Continuous r) (r0 : ∀ a, 0 ≤ r a) (cΔ : Continuous Δ) :
+    Continuous (fun a => (S.scale (r0 a)).stay (Δ a) S.duration) ∧ Continuous fun a => (S.scale (r0 a)).move (Δ a) S.duration := by
+  have b : ∀ a a₀, Real.sqrt (normSq ((S.scale (r0 a)).stay (Δ a) S.duration - (S.scale (r0 a₀)).stay (Δ a₀) S.duration) +
+      normSq ((S.scale (r0 a)).move (Δ a) S.duration - (S.scale (r0 a₀)).move (Δ a₀) S.duration)) ≤
+        |Δ a - Δ a₀| / 2 * S.duration + |r a - r a₀| * S.area / 2 := fun a a₀ => by
+    have := end_sub_le_mismatch (S := S.scale (r0 a)) (S' := S.scale (r0 a₀)) rfl (Δ a) (Δ a₀)
+    rwa [mismatch_scale] at this
+  have t : ∀ a₀, Filter.Tendsto (fun a => |Δ a - Δ a₀| / 2 * S.duration + |r a - r a₀| * S.area / 2) (nhds a₀) (nhds 0) := fun a₀ => by
+    have c : Continuous fun a => |Δ a - Δ a₀| / 2 * S.duration + |r a - r a₀| * S.area / 2 := by fun_prop
+    simpa using c.tendsto a₀
+  have h : ∀ {f : α → ℂ}, (∀ a a₀, ‖f a - f a₀‖ ≤ |Δ a - Δ a₀| / 2 * S.duration + |r a - r a₀| * S.area / 2) → Continuous f := fun {f} hf =>
+    continuous_iff_continuousAt.2 fun a₀ => tendsto_iff_norm_sub_tendsto_zero.2
+      (squeeze_zero (fun _ => norm_nonneg _) (fun a => hf a a₀) (t a₀))
+  constructor <;> refine h fun a a₀ => le_trans ?_ (b a a₀) <;> rw [← Real.sqrt_sq (norm_nonneg _), ← normSq_eq_norm_sq]
+  · exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (normSq_nonneg _))
+  · exact Real.sqrt_le_sqrt (le_add_of_nonneg_left (normSq_nonneg _))
 
 end Scale
 

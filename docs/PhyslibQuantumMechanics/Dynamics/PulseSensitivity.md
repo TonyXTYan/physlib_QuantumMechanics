@@ -27,6 +27,8 @@ atom interferometry. The area `A` of the pulse need not be exactly `π` or `π/2
 * `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : `missTime² ≤ A(A + sin A)/8` and `tipArea ≤ A²/2` times the mean square of the duration,
   for every shape. **Both factors are `π²/8` for the exact areas.**
 * `PulseShape.missTime_square`, `PulseShape.tipArea_square` : their values for a square pulse, `1/Ω` and `(1 - π/4)/Ω²`.
+* `PulseShape.end_sub_le_mismatch`, `PulseShape.continuous_end_scale` : **the whole pulse changes continuously with its strength and its detuning**, the
+  amplitudes by at most `½ ∫ |Ω - Ω'| dt + ½ |Δ - Δ'| T`.
 * `PulseShape.scale` : the same shape with another strength. The mean square duration stays the same.
 * `PulseShape.gaussian`, `PulseShape.meanSquare_gaussian_le` : a Gaussian pulse of width `w`, cut off at any two times, has a mean square
   duration of at most `w²`.
@@ -641,6 +643,23 @@ theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_cos_area_le
   |Real.cos (S.area / 2)| ≤ |S.area - Real.pi| / 2 ∧ |Real.cos S.area| ≤ |S.area - Real.pi / 2|
 ```
 
+### `PhyslibQuantumMechanics.Bragg.PulseShape.end_sub_le_mismatch`
+
+**Two pulses of the same duration with other strengths and detunings**: the amplitudes at the end differ by at most half the difference of the
+detunings times the duration, and half the mismatch of the pulses.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.end_sub_le_mismatch
+  {S S' : PhyslibQuantumMechanics.Bragg.PulseShape} (h : S.duration = S'.duration) (Δ Δ' : ℝ) :
+  √(Complex.normSq (S.stay Δ S.duration - S'.stay Δ' S'.duration) +
+        Complex.normSq (S.move Δ S.duration - S'.move Δ' S'.duration)) ≤
+    |Δ - Δ'| / 2 * S.duration + S.mismatch S' / 2
+```
+
+Hypotheses:
+
+- `h : S.duration = S'.duration`
+
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.end_sub_le`
 
 **The amplitudes at the end change by at most half the change of the detuning times the duration.**
@@ -879,6 +898,24 @@ Hypotheses:
 
 - `hr : 0 ≤ r`
 - `hr' : 0 ≤ r'`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.continuous_end_scale`
+
+**A pulse changes continuously with its strength and its detuning together.**
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.continuous_end_scale.{u_1}
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) {α : Type u_1} [TopologicalSpace α] {r Δ : α → ℝ}
+  (cr : Continuous r) (r0 : ∀ (a : α), 0 ≤ r a) (cΔ : Continuous Δ) :
+  (Continuous fun a => (S.scale ⋯).stay (Δ a) S.duration) ∧
+    Continuous fun a => (S.scale ⋯).move (Δ a) S.duration
+```
+
+Hypotheses:
+
+- `cr : Continuous r`
+- `r0 : ∀ (a : α), 0 ≤ r a`
+- `cΔ : Continuous Δ`
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.bell`
 
