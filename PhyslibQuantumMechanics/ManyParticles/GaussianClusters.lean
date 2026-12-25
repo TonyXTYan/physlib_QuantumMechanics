@@ -188,46 +188,46 @@ theorem abs_clusters_sub_le (hξ : ∀ i, 0 < ξ i) (h0 : ∀ i, 0 ≤ τ i) (h1
   rw [hs.tsum_eq_zero_add, add_sub_cancel_left, ← Real.norm_eq_abs, ← tsum_mul_left]
   exact tsum_of_norm_bounded (((summable_nat_add_iff 1).2 hz).mul_left _).hasSum fun l => hb (l + 1)
 
-/-- **The limit of small `z`**, for the exponents `eₗ = a l + b`. -/
+/-- **The limit of small `z`**, of either sign, for the exponents `eₗ = a l + b`. -/
 theorem tendsto_clusters (hξ : ∀ i, 0 < ξ i) (h0 : ∀ i, 0 ≤ τ i) (h1 : ∀ i, τ i < 1) {a b : ℕ}
     (ha : 1 ≤ a) (hb : 1 ≤ b) (x y : Fin d → ℝ) :
     Tendsto (fun z : ℝ => (∑' l, z ^ (a * l + b) * mehlerD ξ (fun i => τ i ^ (a * l + b)) x y) / z ^ b)
-      (𝓝[>] 0) (𝓝 (mehlerD ξ (fun i => τ i ^ b) x y)) := by
+      (𝓝[≠] 0) (𝓝 (mehlerD ξ (fun i => τ i ^ b) x y)) := by
   set S := clusterBound ξ τ x y
   have hS : 0 ≤ S := tsum_nonneg fun n => mul_nonneg (boltzD_nonneg h0 n) (abs_nonneg _)
-  have hgeo : ∀ z : ℝ, 0 < z → z < 1 → HasSum (fun l : ℕ => |z| ^ (a * l + b))
-      (z ^ b * (1 - z ^ a)⁻¹) := fun z hz hz1 => by
-    refine hasSum_of_eq ((hasSum_geometric_of_lt_one (pow_nonneg hz.le a)
-      (pow_lt_one₀ hz.le hz1 (by omega))).mul_left (z ^ b)) fun l => ?_
-    rw [abs_of_pos hz, pow_add, pow_mul, mul_comm]
-  have h2 : ∀ᶠ z : ℝ in 𝓝[>] 0, ‖(∑' l, z ^ (a * l + b) *
+  have hgeo : ∀ z : ℝ, |z| < 1 → HasSum (fun l : ℕ => |z| ^ (a * l + b))
+      (|z| ^ b * (1 - |z| ^ a)⁻¹) := fun z hz1 => by
+    refine hasSum_of_eq ((hasSum_geometric_of_lt_one (pow_nonneg (abs_nonneg z) a)
+      (pow_lt_one₀ (abs_nonneg z) hz1 (by omega))).mul_left (|z| ^ b)) fun l => ?_
+    rw [pow_add, pow_mul, mul_comm]
+  have h2 : ∀ᶠ z : ℝ in 𝓝[≠] 0, ‖(∑' l, z ^ (a * l + b) *
       mehlerD ξ (fun i => τ i ^ (a * l + b)) x y) / z ^ b - mehlerD ξ (fun i => τ i ^ b) x y‖ ≤
-        S * ((1 - z ^ a)⁻¹ - 1) := by
-    have h3 : ∀ᶠ z : ℝ in 𝓝[>] 0, z < 1 := mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds one_pos)
+        S * ((1 - |z| ^ a)⁻¹ - 1) := by
+    have h3 : ∀ᶠ z : ℝ in 𝓝[≠] 0, |z| < 1 := mem_nhdsWithin_of_mem_nhds
+      ((continuous_abs.tendsto' 0 0 abs_zero).eventually (Iio_mem_nhds one_pos))
     filter_upwards [self_mem_nhdsWithin, h3] with z hz hz1
-    have hz0 : (0 : ℝ) < z := hz
-    have hg := hgeo z hz0 hz1
+    have hz0 : z ≠ 0 := hz
+    have hg := hgeo z hz1
     have h4 := abs_clusters_sub_le (z := z) (e := fun l => a * l + b) hξ h0 h1 (fun l => by omega)
       hg.summable x y
     simp only [mul_zero, zero_add] at h4
-    have h5 : ∑' l, |z| ^ (a * (l + 1) + b) = z ^ b * (1 - z ^ a)⁻¹ - z ^ b := by
+    have h5 : ∑' l, |z| ^ (a * (l + 1) + b) = |z| ^ b * (1 - |z| ^ a)⁻¹ - |z| ^ b := by
       have := hg.summable.tsum_eq_zero_add
-      rw [hg.tsum_eq, mul_zero, zero_add, abs_of_pos hz0] at this
-      rw [abs_of_pos hz0]; linarith
+      rw [hg.tsum_eq, mul_zero, zero_add] at this
+      linarith
     rw [h5] at h4
-    have hzb : 0 < z ^ b := pow_pos hz0 b
-    rw [Real.norm_eq_abs, div_sub' hzb.ne', abs_div, abs_of_pos hzb, div_le_iff₀ hzb]
-    calc _ ≤ S * (z ^ b * (1 - z ^ a)⁻¹ - z ^ b) := h4
+    have hzb : 0 < |z| ^ b := pow_pos (abs_pos.2 hz0) b
+    rw [Real.norm_eq_abs, div_sub' (pow_ne_zero b hz0), abs_div, abs_pow, div_le_iff₀ hzb]
+    calc _ ≤ S * (|z| ^ b * (1 - |z| ^ a)⁻¹ - |z| ^ b) := h4
       _ = _ := by ring
   refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero' (Eventually.of_forall fun _ =>
     norm_nonneg _) h2 ?_)
-  have h6 : Tendsto (fun z : ℝ => S * ((1 - z ^ a)⁻¹ - 1)) (𝓝 0) (𝓝 (S * ((1 - 0 ^ a)⁻¹ - 1))) := by
-    have : ContinuousAt (fun z : ℝ => S * ((1 - z ^ a)⁻¹ - 1)) 0 := by
-      have h7 : ContinuousAt (fun z : ℝ => 1 - z ^ a) 0 := by fun_prop
-      have h8 : (1 : ℝ) - 0 ^ a ≠ 0 := by rw [zero_pow (by omega)]; norm_num
-      exact continuousAt_const.mul ((h7.inv₀ h8).sub continuousAt_const)
-    exact this
-  rw [zero_pow (by omega), sub_zero, inv_one, sub_self, mul_zero] at h6
+  have h6 : Tendsto (fun z : ℝ => S * ((1 - |z| ^ a)⁻¹ - 1)) (𝓝 0)
+      (𝓝 (S * ((1 - |0| ^ a)⁻¹ - 1))) := by
+    have h7 : ContinuousAt (fun z : ℝ => 1 - |z| ^ a) 0 := by fun_prop
+    have h8 : (1 : ℝ) - |0| ^ a ≠ 0 := by rw [abs_zero, zero_pow (by omega)]; norm_num
+    exact continuousAt_const.mul ((h7.inv₀ h8).sub continuousAt_const)
+  rw [abs_zero, zero_pow (by omega), sub_zero, inv_one, sub_self, mul_zero] at h6
   exact h6.mono_left nhdsWithin_le_nhds
 
 end PhyslibQuantumMechanics.Oscillator
