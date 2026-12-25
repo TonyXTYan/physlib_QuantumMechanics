@@ -35,8 +35,10 @@ Wick's theorem gives it from the pair means, for bosons (`ε = 1`) and fermions 
   `g₂ = 1 + |M(r, r')|²/(ρ_A(r) ρ_B(r'))`, `M = ∑ m_k f_k(r) h_k(r')`, `|m_k|² = n_k(1 + εn_k)`;
   `IsPaired.g2_sameA` : on one side `g₂ = 1 ± |g₁|²`, as if the source were thermal.
 * `IsPaired.g2_whole` : both peaks in one field, for atoms that can't be told apart.
+* `IsPaired.tendsto_g2_cross`, `tendsto_g2_sameA` : the same with infinitely many pairs of modes.
 * `cauchySchwarz_violated_iff` : the classical bound `G_AB² ≤ G_AA G_BB` is broken exactly
-  when `|M|² > ρ_A ρ_B`; `cauchySchwarz_one_pair` : always for one pair of modes.
+  when `|M|² > ρ_A ρ_B`; `cauchySchwarz_one_pair` : always for one pair of modes;
+  `IsPaired.dens_mul_dens_lt_partner` : and at the partner's place with any number of pairs.
 
 ## Hypotheses
 
@@ -707,6 +709,84 @@ theorem pair_density_B (hp : IsPaired (ε : ℂ) a ad b bd t ω) (r : X) :
     exact Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun q _ => by rw [hp.annB_annB, mul_zero]
   rw [e1, e2, modeCorr_self]
   push_cast; ring
+
+/-! ### Many pairs -/
+
+/-- **The peak between the sides with infinitely many pairs of modes**: as more and more pairs are kept
+in the fields, `g₂(r, r')` tends to `1 + |M(r, r')|²/(ρ_A(r) ρ_B(r'))` with the sums over all pairs. -/
+theorem tendsto_g2_cross (hp : IsPaired (ε : ℂ) a ad b bd t ω) {r r' : X}
+    (h1 : Summable fun k => pairOcc ε t k * ‖f k r‖ ^ 2)
+    (h2 : Summable fun k => pairOcc ε t k * ‖h k r'‖ ^ 2)
+    (h3 : Summable fun k => pairMean ε t k * (f k r * h k r'))
+    (hr : 0 < modeDensInf (pairOcc ε t) f r) (hr' : 0 < modeDensInf (pairOcc ε t) h r') :
+    Filter.Tendsto (fun S => ManyParticles.g2 ω (fieldDag S f ad) (field S f a) (fieldDag S h bd)
+      (field S h b) r r') Filter.atTop
+      (nhds ((1 + ‖∑' k, pairMean ε t k * (f k r * h k r')‖ ^ 2 /
+        (modeDensInf (pairOcc ε t) f r * modeDensInf (pairOcc ε t) h r') : ℝ) : ℂ)) := by
+  have e3 : Filter.Tendsto (fun S => pairAmp S (pairMean ε t) f h r r') Filter.atTop
+      (nhds (∑' k, pairMean ε t k * (f k r * h k r'))) := h3.hasSum
+  have e1 : Filter.Tendsto (fun S => modeDens S (pairOcc ε t) f r) Filter.atTop
+      (nhds (modeDensInf (pairOcc ε t) f r)) := h1.hasSum
+  have e2 : Filter.Tendsto (fun S => modeDens S (pairOcc ε t) h r') Filter.atTop
+      (nhds (modeDensInf (pairOcc ε t) h r')) := h2.hasSum
+  refine ((Complex.continuous_ofReal.tendsto _).comp
+    (((e3.norm.pow 2).div (e1.mul e2) (mul_pos hr hr').ne').const_add 1)).congr' ?_
+  filter_upwards [eventually_modeDens_pos h1 hr, eventually_modeDens_pos h2 hr'] with S g1 g2
+  exact (hp.g2_cross g1 g2).symm
+
+/-- **Neighbours with infinitely many pairs of modes**: on one side `g₂ → 1 + ε|g₁|²`. -/
+theorem tendsto_g2_sameA (hp : IsPaired (ε : ℂ) a ad b bd t ω) (hn : ∀ k, 0 ≤ pairOcc ε t k)
+    {r r' : X} (h1 : Summable fun k => pairOcc ε t k * ‖f k r‖ ^ 2)
+    (h2 : Summable fun k => pairOcc ε t k * ‖f k r'‖ ^ 2)
+    (hr : 0 < modeDensInf (pairOcc ε t) f r) (hr' : 0 < modeDensInf (pairOcc ε t) f r') :
+    Filter.Tendsto (fun S => ManyParticles.g2 ω (fieldDag S f ad) (field S f a) (fieldDag S f ad)
+      (field S f a) r r') Filter.atTop
+      (nhds ((1 + ε * ‖modeG1Inf (pairOcc ε t) f r r'‖ ^ 2 : ℝ) : ℂ)) := by
+  have h3 := tendsto_modeG1 hn h1 h2 hr hr'
+  refine ((Complex.continuous_ofReal.tendsto _).comp
+    (((h3.norm.pow 2).const_mul ε).const_add 1)).congr' ?_
+  filter_upwards [eventually_modeDens_pos h1 hr, eventually_modeDens_pos h2 hr'] with S g1 g2
+  exact (hp.g2_sameA g1 g2).symm
+
+omit [DecidableEq K] in
+/-- `|m_k| > n_k` for bosons: a pair of modes is correlated more strongly than its numbers. -/
+lemma pairOcc_lt_norm_pairMean {k : K} (h0 : t k ≠ 0) (h1 : ‖t k‖ < 1) :
+    pairOcc 1 t k < ‖pairMean 1 t k‖ := by
+  have h2 := norm_pos_iff.2 h0
+  have h3 : 0 < 1 - 1 * ‖t k‖ ^ 2 := by nlinarith
+  rw [pairOcc, pairMean, norm_div, Complex.norm_real, Real.norm_of_nonneg h3.le]
+  exact div_lt_div_of_pos_right (by nlinarith) h3
+
+omit [DecidableEq K] in
+/-- **At the partner's place the pair term always exceeds the classical bound**, for bosons at any
+strength of the source: if the waves of the two sides are matched, `h_k(r') = conj f_k(r)`, and all pairs
+have one phase `c`, then `|M(r, r')|² > ρ_A(r) ρ_B(r')`. With `cauchySchwarz_violated_iff` the classical
+inequality for intensities is broken. -/
+theorem dens_mul_dens_lt_partner {c : ℂ} (hc : ‖c‖ = 1) (h0 : ∀ k ∈ S, t k ≠ 0)
+    (h1 : ∀ k ∈ S, ‖t k‖ < 1) (hph : ∀ k ∈ S, t k = c * ‖t k‖) {r r' : X}
+    (hm : ∀ k ∈ S, h k r' = conj (f k r)) (hr : 0 < modeDens S (pairOcc 1 t) f r) :
+    modeDens S (pairOcc 1 t) f r * modeDens S (pairOcc 1 t) h r' <
+      ‖pairAmp S (pairMean 1 t) f h r r'‖ ^ 2 := by
+  have e1 : modeDens S (pairOcc 1 t) h r' = modeDens S (pairOcc 1 t) f r :=
+    Finset.sum_congr rfl fun k hk => by rw [hm k hk, RCLike.norm_conj]
+  have e2 : pairAmp S (pairMean 1 t) f h r r' =
+      c * ((∑ k ∈ S, ‖pairMean 1 t k‖ * ‖f k r‖ ^ 2 : ℝ) : ℂ) := by
+    rw [pairAmp, Complex.ofReal_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have h3 : 0 < 1 - 1 * ‖t k‖ ^ 2 := by nlinarith [norm_nonneg (t k), h1 k hk]
+    rw [hm k hk, Complex.mul_conj, Complex.normSq_eq_norm_sq, pairMean, norm_div, Complex.norm_real,
+      Real.norm_of_nonneg h3.le]
+    nth_rewrite 1 [hph k hk]
+    push_cast; ring
+  have h4 : modeDens S (pairOcc 1 t) f r < ∑ k ∈ S, ‖pairMean 1 t k‖ * ‖f k r‖ ^ 2 := by
+    obtain ⟨k, hk, hk'⟩ : ∃ k ∈ S, 0 < pairOcc 1 t k * ‖f k r‖ ^ 2 :=
+      Finset.exists_lt_of_sum_lt (by simpa [modeDens] using hr)
+    refine Finset.sum_lt_sum (fun j hj => mul_le_mul_of_nonneg_right
+      (pairOcc_lt_norm_pairMean (h0 j hj) (h1 j hj)).le (sq_nonneg _)) ⟨k, hk, ?_⟩
+    refine mul_lt_mul_of_pos_right (pairOcc_lt_norm_pairMean (h0 k hk) (h1 k hk)) ?_
+    exact lt_of_le_of_ne (sq_nonneg _) fun h => by rw [← h, mul_zero] at hk'; exact lt_irrefl _ hk'
+  rw [e1, e2, norm_mul, hc, one_mul, Complex.norm_real, Real.norm_eq_abs, sq_abs, ← pow_two]
+  exact pow_lt_pow_left₀ h4 hr.le two_ne_zero
 
 end IsPaired
 
