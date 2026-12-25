@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-966 theorems and 211 definitions (with structures and instances) in
-40 files.
+1159 theorems and 261 definitions (with structures and instances) in
+45 files.
 
 **How to find something**
 
@@ -52,9 +52,14 @@ they are out of date.
 `ManyParticles/`
 
 - [Boson bunching and fermion antibunching to every order](PhyslibQuantumMechanics/ManyParticles/Bunching.md): `PhyslibQuantumMechanics.ManyParticles.Bunching`, 15 theorems, 3 definitions
+- [Correlation functions of thermal and paired states](PhyslibQuantumMechanics/ManyParticles/Correlations.md): `PhyslibQuantumMechanics.ManyParticles.Correlations`, 55 theorems, 19 definitions
 - [Fock space for bosons and fermions](PhyslibQuantumMechanics/ManyParticles/FockSpace.md): `PhyslibQuantumMechanics.ManyParticles.FockSpace`, 28 theorems, 18 definitions
+- [Thermal and paired states of many modes](PhyslibQuantumMechanics/ManyParticles/GaussianStates.md): `PhyslibQuantumMechanics.ManyParticles.GaussianStates`, 30 theorems, 4 definitions
 - [Boson and fermion modes](PhyslibQuantumMechanics/ManyParticles/Modes.md): `PhyslibQuantumMechanics.ManyParticles.Modes`, 44 theorems, 5 definitions
+- [Paired states of bosons and fermions](PhyslibQuantumMechanics/ManyParticles/PairedState.md): `PhyslibQuantumMechanics.ManyParticles.PairedState`, 40 theorems, 12 definitions
+- [The thermal state of free bosons and fermions](PhyslibQuantumMechanics/ManyParticles/ThermalState.md): `PhyslibQuantumMechanics.ManyParticles.ThermalState`, 44 theorems, 13 definitions
 - [Two identical particles](PhyslibQuantumMechanics/ManyParticles/TwoIdentical.md): `PhyslibQuantumMechanics.ManyParticles.TwoIdentical`, 9 theorems, 2 definitions
+- [Wick's theorem for thermal and paired states](PhyslibQuantumMechanics/ManyParticles/Wick.md): `PhyslibQuantumMechanics.ManyParticles.Wick`, 24 theorems, 2 definitions
 
 `Nonlocality/`
 
