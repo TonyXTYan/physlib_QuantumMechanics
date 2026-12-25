@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1159 theorems and 261 definitions (with structures and instances) in
-45 files.
+1192 theorems and 268 definitions (with structures and instances) in
+47 files.
 
 **How to find something**
 
@@ -54,6 +54,7 @@ they are out of date.
 - [Boson bunching and fermion antibunching to every order](PhyslibQuantumMechanics/ManyParticles/Bunching.md): `PhyslibQuantumMechanics.ManyParticles.Bunching`, 15 theorems, 3 definitions
 - [Correlation functions of thermal and paired states](PhyslibQuantumMechanics/ManyParticles/Correlations.md): `PhyslibQuantumMechanics.ManyParticles.Correlations`, 55 theorems, 19 definitions
 - [Fock space for bosons and fermions](PhyslibQuantumMechanics/ManyParticles/FockSpace.md): `PhyslibQuantumMechanics.ManyParticles.FockSpace`, 28 theorems, 18 definitions
+- [Sums over oscillator levels as Gaussian clusters](PhyslibQuantumMechanics/ManyParticles/GaussianClusters.md): `PhyslibQuantumMechanics.ManyParticles.GaussianClusters`, 13 theorems, 4 definitions
 - [Thermal and paired states of many modes](PhyslibQuantumMechanics/ManyParticles/GaussianStates.md): `PhyslibQuantumMechanics.ManyParticles.GaussianStates`, 30 theorems, 4 definitions
 - [Boson and fermion modes](PhyslibQuantumMechanics/ManyParticles/Modes.md): `PhyslibQuantumMechanics.ManyParticles.Modes`, 44 theorems, 5 definitions
 - [Paired states of bosons and fermions](PhyslibQuantumMechanics/ManyParticles/PairedState.md): `PhyslibQuantumMechanics.ManyParticles.PairedState`, 40 theorems, 12 definitions
@@ -76,6 +77,7 @@ they are out of date.
 - [Superpositions of levels in the infinite square well: beats and revivals](PhyslibQuantumMechanics/OneDimension/InfiniteSquareWellDynamics.md): `PhyslibQuantumMechanics.OneDimension.InfiniteSquareWellDynamics`, 20 theorems, 4 definitions
 - [Expanding shapes in the levels of the infinite square well](PhyslibQuantumMechanics/OneDimension/InfiniteSquareWellExpansions.md): `PhyslibQuantumMechanics.OneDimension.InfiniteSquareWellExpansions`, 26 theorems, 4 definitions
 - [Position and momentum in the infinite square well](PhyslibQuantumMechanics/OneDimension/InfiniteSquareWellMatrixElements.md): `PhyslibQuantumMechanics.OneDimension.InfiniteSquareWellMatrixElements`, 46 theorems, 4 definitions
+- [Mehler's formula: the harmonic oscillator in thermal equilibrium](PhyslibQuantumMechanics/OneDimension/MehlerKernel.md): `PhyslibQuantumMechanics.OneDimension.MehlerKernel`, 20 theorems, 3 definitions
 - [Averages and matrix elements of the harmonic oscillator](PhyslibQuantumMechanics/OneDimension/OscillatorLevels.md): `PhyslibQuantumMechanics.OneDimension.OscillatorLevels`, 32 theorems, 5 definitions
 - [Harmonic oscillator: no other levels, moving packets, sudden changes](PhyslibQuantumMechanics/OneDimension/OscillatorPackets.md): `PhyslibQuantumMechanics.OneDimension.OscillatorPackets`, 31 theorems, 2 definitions
 - [Plane waves](PhyslibQuantumMechanics/OneDimension/PlaneWaves.md): `PhyslibQuantumMechanics.OneDimension.PlaneWaves`, 14 theorems, 4 definitions
