@@ -16,22 +16,29 @@ coherence. Followed backwards from the end of the pulse it obeys
   `b' = Ω c`,  `c' = -Ω b + Δ d`,  `d' = -Δ c`.
 
 With `Θ(t)`, the area that is left after the time `t`, it is `(cos Θ, sin Θ, 0)` on resonance. `sin Θ` is the sensitivity function of
-atom interferometry.
+atom interferometry. The area `A` of the pulse need not be exactly `π` or `π/2`: a wrong area is one more part of each bound.
 
 ## Key results
 
-* `PulseShape.norm_stay_le` : **a `π` pulse misses at most the amplitude `|Δ| · missTime`**, `missTime = ½ ∫ sin Θ dt`.
-* `PulseShape.abs_bias_le` : **the bias of a `π/2` pulse is of second order**, at most `Δ² · tipArea`.
+* `Turns.sub_le` : two vectors part at most by the difference of the strengths and by the difference of the detunings, weighed with the
+  sensitivity function.
+* `PulseShape.norm_stay_le` : **a mirror pulse misses at most the amplitude `|cos(A/2)| + |Δ| · missTime`**, for every area `A` and every shape. For
+  the area `π` this is `|Δ| · ½ ∫ sin Θ dt`.
+* `PulseShape.abs_bias_sub_le` : **the bias of a pulse is `cos A` up to the second order in the detuning**, at most `Δ² · tipArea`.
+* `PulseShape.abs_cos_area_le` : `|cos(A/2)| ≤ |A - π|/2` and `|cos A| ≤ |A - π/2|`.
 * `PulseShape.norm_turn_sub_le`, `PulseShape.norm_turn_sub_one_le` : the turn changes by at most the change of `Δ` times the duration, and from
   resonance by at most `|Δ| ∫ sin Θ dt`.
-* `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : **both are at most `π²/8` times the mean square of the duration**, for every shape.
+* `PulseShape.norm_turn_sub_le_mismatch` : **two pulses of different shapes** have turns that differ by at most `∫ |Ω - Ω'| dt` more.
+* `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : `missTime² ≤ A(A + sin A)/8` and `tipArea ≤ A²/2` times the mean square of the duration,
+  for every shape. **Both factors are `π²/8` for the exact areas.**
 * `PulseShape.missTime_square`, `PulseShape.tipArea_square` : their values for a square pulse, `1/Ω` and `(1 - π/4)/Ω²`.
+* `PulseShape.scale` : the same shape with another strength. The mean square duration stays the same.
 * `PulseShape.gaussian`, `PulseShape.meanSquare_gaussian_le` : a Gaussian pulse of width `w`, cut off at any two times, has a mean square
   duration of at most `w²`.
 
 ## Hypotheses
 
-Those of `ShapedPulse`. The detuning stays the same during the pulse, and the area is exactly `π` or `π/2`.
+Those of `ShapedPulse`. The detuning stays the same during the pulse.
 -/
 
 namespace PhyslibQuantumMechanics.Bragg.PulseShape
@@ -104,35 +111,65 @@ lemma vec_zero {t : ℝ} (ht : t ∈ Icc 0 S.duration) :
   · rw [vecC, h1, h2, e2, Real.sin_two_mul, mul_div_cancel_left₀ _ two_ne_zero]; simp [-ofReal_cos, -ofReal_sin]; ring
   · rw [vecD, h1, h2]; simp [-ofReal_cos, -ofReal_sin]
 
+/-- A vector `(b, c, d)` that turns with the strength `Ω` and the detuning `Δ` between the times `x` and `y`. -/
+structure Turns (Ω : ℝ → ℝ) (Δ : ℝ) (b c d : ℝ → ℝ) (x y : ℝ) : Prop where
+  bias : ∀ t ∈ Icc x y, HasDerivAt b (Ω t * c t) t
+  re : ∀ t ∈ Icc x y, HasDerivAt c (-(Ω t * b t) + Δ * d t) t
+  im : ∀ t ∈ Icc x y, HasDerivAt d (-(Δ * c t)) t
+
+/-- **Two pulses side by side**: two vectors part at most by the difference `G` of the strengths and by the difference of the detunings, weighed
+with the part `g` of one of them outside the axis. -/
+theorem Turns.sub_le {Ω Ω' b c d b' c' d' G g : ℝ → ℝ} {δ δ' x y : ℝ} (h : Turns Ω δ b c d x y) (h' : Turns Ω' δ' b' c' d' x y)
+    (hxy : x ≤ y) (cG : Continuous G) (hG : ∀ s ∈ Icc x y, |Ω s - Ω' s| ≤ G s) (G0 : ∀ s, 0 ≤ G s) (cg : Continuous g) (g0 : ∀ s, 0 ≤ g s)
+    (hg : ∀ s ∈ Icc x y, c' s ^ 2 + d' s ^ 2 ≤ g s ^ 2) (hu : ∀ s ∈ Icc x y, b' s ^ 2 + c' s ^ 2 ≤ 1) :
+    Real.sqrt ((b x - b' x) ^ 2 + (c x - c' x) ^ 2 + (d x - d' x) ^ 2) ≤
+      Real.sqrt ((b y - b' y) ^ 2 + (c y - c' y) ^ 2 + (d y - d' y) ^ 2) + ((∫ s in x..y, G s) + |δ - δ'| * ∫ s in x..y, g s) := by
+  obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t => (b t - b' t) ^ 2 + (c t - c' t) ^ 2 + (d t - d' t) ^ 2 := ⟨_, rfl⟩
+  have key := sqrt_le_add_integral (F := F) (F' := fun s => 2 * ((Ω s - Ω' s) * ((b s - b' s) * c' s - (c s - c' s) * b' s) +
+    (δ - δ') * ((c s - c' s) * d' s - (d s - d' s) * c' s))) (g := fun s => G s + |δ - δ'| * g s) hxy
+    (fun s => by rw [hF]; positivity) (fun s hs => by
+      rw [hF]
+      refine ((((h.bias s hs).sub (h'.bias s hs)).pow 2).add (((h.re s hs).sub (h'.re s hs)).pow 2)
+        |>.add (((h.im s hs).sub (h'.im s hs)).pow 2)).congr_deriv ?_
+      simp only [Pi.sub_apply]; push_cast; ring) (cG.add (cg.const_mul _))
+    (fun s => add_nonneg (G0 s) (mul_nonneg (abs_nonneg _) (g0 s))) (fun s hs => by
+      have F0 : 0 ≤ F s := by rw [hF]; positivity
+      have cauchy : ∀ p q p' q' r : ℝ, 0 ≤ r → p ^ 2 + q ^ 2 ≤ F s → p' ^ 2 + q' ^ 2 ≤ r ^ 2 → |p * q' - q * p'| ≤ Real.sqrt (F s) * r :=
+        fun p q p' q' r hr h1 h2 => by
+          refine abs_le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) hr)
+          rw [mul_pow, Real.sq_sqrt F0]
+          refine le_trans ?_ (mul_le_mul h1 h2 (by positivity) F0)
+          linarith [sq_nonneg (p * p' + q * q')]
+      have k1 := cauchy (b s - b' s) (c s - c' s) (b' s) (c' s) 1 zero_le_one (by rw [hF]; dsimp only; linarith [sq_nonneg (d s - d' s)])
+        (by rw [one_pow]; exact hu s hs)
+      have k2 := cauchy (c s - c' s) (d s - d' s) (c' s) (d' s) (g s) (g0 s) (by rw [hF]; dsimp only; linarith [sq_nonneg (b s - b' s)])
+        (hg s hs)
+      rw [abs_mul, abs_two]
+      have k3 := (abs_add_le ((Ω s - Ω' s) * ((b s - b' s) * c' s - (c s - c' s) * b' s))
+        ((δ - δ') * ((c s - c' s) * d' s - (d s - d' s) * c' s)))
+      rw [abs_mul, abs_mul] at k3
+      have k4 := mul_le_mul (hG s hs) k1 (abs_nonneg _) (G0 s)
+      have k5 := mul_le_mul_of_nonneg_left k2 (abs_nonneg (δ - δ'))
+      linarith)
+  rw [intervalIntegral.integral_add (cG.intervalIntegrable _ _) ((cg.const_mul _).intervalIntegrable _ _),
+    intervalIntegral.integral_const_mul] at key
+  rw [hF] at key
+  exact key
+
+lemma turns_vec {t : ℝ} (ht : 0 ≤ t) : Turns S.strength Δ (S.vecB Δ) (S.vecC Δ) (S.vecD Δ) t S.duration :=
+  ⟨fun _ hs => (S.hasDerivAt_vec Δ (Icc_subset_Icc_left ht hs)).1, fun _ hs => (S.hasDerivAt_vec Δ (Icc_subset_Icc_left ht hs)).2.1,
+    fun _ hs => (S.hasDerivAt_vec Δ (Icc_subset_Icc_left ht hs)).2.2⟩
+
 /-- **Two detunings**: the vectors part at most as fast as the part of one of them outside the axis allows. -/
 theorem vec_sub_le {g : ℝ → ℝ} (cg : Continuous g) (g0 : ∀ s, 0 ≤ g s)
     (hg : ∀ s ∈ Icc 0 S.duration, S.vecC Δ' s ^ 2 + S.vecD Δ' s ^ 2 ≤ g s ^ 2) {t : ℝ} (ht : t ∈ Icc 0 S.duration) :
     Real.sqrt ((S.vecB Δ t - S.vecB Δ' t) ^ 2 + (S.vecC Δ t - S.vecC Δ' t) ^ 2 + (S.vecD Δ t - S.vecD Δ' t) ^ 2) ≤
       |Δ - Δ'| * ∫ s in t..S.duration, g s := by
-  obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t => (S.vecB Δ t - S.vecB Δ' t) ^ 2 + (S.vecC Δ t - S.vecC Δ' t) ^ 2 +
-    (S.vecD Δ t - S.vecD Δ' t) ^ 2 := ⟨_, rfl⟩
   have sub : Icc t S.duration ⊆ Icc 0 S.duration := Icc_subset_Icc_left ht.1
-  have key := sqrt_le_integral (F := F) (F' := fun s => 2 * (Δ - Δ') * ((S.vecC Δ s - S.vecC Δ' s) * S.vecD Δ' s -
-    (S.vecD Δ s - S.vecD Δ' s) * S.vecC Δ' s)) (g := fun s => |Δ - Δ'| * g s) ht.2 (fun s => by rw [hF]; positivity) (fun s hs => by
-      obtain ⟨x1, x2, x3⟩ := S.hasDerivAt_vec Δ (sub hs)
-      obtain ⟨y1, y2, y3⟩ := S.hasDerivAt_vec Δ' (sub hs)
-      rw [hF]
-      refine ((((x1.sub y1).pow 2).add ((x2.sub y2).pow 2)).add ((x3.sub y3).pow 2)).congr_deriv ?_
-      simp only [Pi.sub_apply]; push_cast; ring) (cg.const_mul _) (fun s => mul_nonneg (abs_nonneg _) (g0 s)) (fun s hs => by
-      have k1 : |(S.vecC Δ s - S.vecC Δ' s) * S.vecD Δ' s - (S.vecD Δ s - S.vecD Δ' s) * S.vecC Δ' s| ≤ Real.sqrt (F s) * g s := by
-        have F0 : 0 ≤ F s := by rw [hF]; positivity
-        refine abs_le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) (g0 s))
-        rw [mul_pow, Real.sq_sqrt F0]
-        have k2 : (S.vecC Δ s - S.vecC Δ' s) ^ 2 + (S.vecD Δ s - S.vecD Δ' s) ^ 2 ≤ F s := by
-          rw [hF]; dsimp only; linarith [sq_nonneg (S.vecB Δ s - S.vecB Δ' s)]
-        refine le_trans ?_ (mul_le_mul k2 (hg s (sub hs)) (by positivity) F0)
-        linarith [sq_nonneg ((S.vecC Δ s - S.vecC Δ' s) * S.vecC Δ' s + (S.vecD Δ s - S.vecD Δ' s) * S.vecD Δ' s)]
-      rw [abs_mul, abs_mul, abs_two]
-      have := mul_le_mul_of_nonneg_left k1 (abs_nonneg (Δ - Δ'))
-      linarith) (by rw [hF]; simp)
-  rw [intervalIntegral.integral_const_mul] at key
-  rw [hF] at key
-  exact key
+  have key := (S.turns_vec Δ ht.1).sub_le (S.turns_vec Δ' ht.1) ht.2 (G := fun _ => 0) continuous_const (fun s _ => by simp)
+    (fun _ => le_rfl) cg g0 (fun s hs => hg s (sub hs)) (fun s hs => by
+      have := S.vec_unit Δ' (sub hs); linarith [sq_nonneg (S.vecD Δ' s)])
+  simpa using key
 
 /-! ## B. The whole pulse -/
 
@@ -179,6 +216,41 @@ theorem norm_turn_sub_le : ‖S.turn Δ - S.turn Δ'‖ ≤ |Δ - Δ'| * S.durat
   simp only [sub_re, sub_im]
   linarith [sq_nonneg (S.bias Δ - S.bias Δ')]
 
+/-- How much two pulses differ, `∫ |Ω - Ω'| dt`. -/
+noncomputable def mismatch (S S' : PulseShape) : ℝ := ∫ t in (0 : ℝ)..S.duration, |S.strength t - S'.strength t|
+
+lemma mismatch_nonneg (S S' : PulseShape) : 0 ≤ S.mismatch S' := intervalIntegral.integral_nonneg S.duration_nonneg fun _ _ => abs_nonneg _
+
+@[simp] lemma mismatch_self : S.mismatch S = 0 := by simp [mismatch]
+
+/-- The areas differ by at most the mismatch. -/
+lemma abs_area_sub_le {S S' : PulseShape} (h : S.duration = S'.duration) : |S.area - S'.area| ≤ S.mismatch S' := by
+  rw [area, area, ← h, ← intervalIntegral.integral_sub (S.cont.intervalIntegrable _ _) (S'.cont.intervalIntegrable _ _)]
+  exact intervalIntegral.abs_integral_le_integral_abs S.duration_nonneg
+
+/-- **Two pulses of different shapes and two detunings**: the turns differ by at most the mismatch of the pulses, and by the difference of the
+detunings times the duration. -/
+theorem norm_turn_sub_le_mismatch {S S' : PulseShape} (h : S.duration = S'.duration) (Δ Δ' : ℝ) :
+    ‖S.turn Δ - S'.turn Δ'‖ ≤ |Δ - Δ'| * S.duration + S.mismatch S' := by
+  have cG : Continuous fun t => |S.strength t - S'.strength t| := (S.cont.sub S'.cont).abs
+  have h2 := S'.turns_vec Δ' le_rfl
+  rw [← h] at h2
+  have u : ∀ s ∈ Icc 0 S.duration, S'.vecB Δ' s ^ 2 + S'.vecC Δ' s ^ 2 + S'.vecD Δ' s ^ 2 = 1 := fun s hs => S'.vec_unit Δ' (by rwa [← h])
+  have key := (S.turns_vec Δ le_rfl).sub_le h2 S.duration_nonneg (g := fun _ => 1) cG (fun _ _ => le_rfl) (fun _ => abs_nonneg _)
+    continuous_const (fun _ => zero_le_one) (fun s hs => by linarith [u s hs, sq_nonneg (S'.vecB Δ' s)])
+    (fun s hs => by linarith [u s hs, sq_nonneg (S'.vecD Δ' s)])
+  have e1 : S'.vecB Δ' S.duration = 1 := by rw [h]; simp
+  have e2 : S'.vecC Δ' S.duration = 0 := by rw [h]; simp
+  have e3 : S'.vecD Δ' S.duration = 0 := by rw [h]; simp
+  simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one, vecB_start, vecC_start, vecD_start, vecB_end, vecC_end, vecD_end,
+    e1, e2, e3, sub_self] at key
+  rw [mismatch]
+  refine le_trans ?_ (key.trans (by simp; linarith))
+  rw [norm_eq_sqrt_sq_add_sq]
+  refine Real.sqrt_le_sqrt ?_
+  simp only [sub_re, sub_im]
+  linarith [sq_nonneg (S.bias Δ - S'.bias Δ')]
+
 lemma sin_after_nonneg (hA : S.area ≤ Real.pi) {t : ℝ} (ht : t ∈ Icc 0 S.duration) : 0 ≤ Real.sin (S.after t) :=
   Real.sin_nonneg_of_nonneg_of_le_pi (S.after_nonneg ht.2) (by linarith [S.before_add_after t, S.before_nonneg ht.1])
 
@@ -210,74 +282,176 @@ theorem norm_turn_sub_one_le (hA : S.area = Real.pi / 2) : ‖S.turn Δ - 1‖ �
   simp only [sub_re, sub_im, one_re, one_im, sub_zero]
   linarith [sq_nonneg (S.bias Δ)]
 
-/-- The time `½ ∫ sin Θ dt` that says how many atoms a `π` pulse misses. -/
-noncomputable def missTime : ℝ := (∫ s in (0 : ℝ)..S.duration, Real.sin (S.after s)) / 2
-
-lemma missTime_nonneg (hA : S.area ≤ Real.pi) : 0 ≤ S.missTime :=
-  div_nonneg (intervalIntegral.integral_nonneg S.duration_nonneg fun _ hs => S.sin_after_nonneg hA hs) two_pos.le
-
-/-- **A `π` pulse of any shape misses at most the amplitude `|Δ| · missTime`.** -/
-theorem norm_stay_le (hA : S.area = Real.pi) : ‖S.stay Δ S.duration‖ ≤ |Δ| * S.missTime := by
-  have h := S.vec_sub_zero_le Δ hA.le S.start_mem
-  rw [after_start, hA, Real.cos_pi, Real.sin_pi, sub_zero] at h
-  have u := S.vec_unit Δ S.start_mem
-  have n := S.normSq_stay_add Δ S.end_mem
-  have e : (S.vecB Δ 0 - -1) ^ 2 + S.vecC Δ 0 ^ 2 + S.vecD Δ 0 ^ 2 = (2 * ‖S.stay Δ S.duration‖) ^ 2 := by
-    rw [mul_pow, ← normSq_eq_norm_sq]
-    have : S.vecB Δ 0 = 2 * normSq (S.stay Δ S.duration) - 1 := by rw [vecB_start, bias]; linarith
-    nlinarith
-  rw [e, Real.sqrt_sq (by positivity)] at h
-  rw [missTime]; linarith
-
-/-- The area in time `∫ cos Θ(t) ∫_t^T sin Θ(s) ds dt` that gives the bias of a `π/2` pulse. -/
-noncomputable def tipArea : ℝ := ∫ t in (0 : ℝ)..S.duration, Real.cos (S.after t) * ∫ s in t..S.duration, Real.sin (S.after s)
+lemma continuous_sin_before : Continuous fun t => Real.sin (S.before t) := Real.continuous_sin.comp S.continuous_before
 
 lemma continuous_rest {f : ℝ → ℝ} (hf : Continuous f) : Continuous fun t => ∫ s in t..S.duration, f s := by
   have e : (fun t => ∫ s in t..S.duration, f s) = fun t => -∫ s in S.duration..t, f s := funext fun t => intervalIntegral.integral_symm _ _
   rw [e]
   exact (intervalIntegral.continuous_primitive (fun a b => hf.intervalIntegrable a b) _).neg
 
+lemma area_nonneg : 0 ≤ S.area := S.after_nonneg S.duration_nonneg
+
+/-- The pulse has done half of its area at some time. -/
+lemma exists_half : ∃ x ∈ Icc 0 S.duration, S.before x = S.area / 2 ∧ (∀ t ∈ Icc 0 x, min (S.before t) (S.after t) = S.before t) ∧
+    ∀ t ∈ Icc x S.duration, min (S.before t) (S.after t) = S.after t := by
+  have h0 := S.area_nonneg
+  obtain ⟨x, hx, e⟩ := intermediate_value_Icc S.duration_nonneg S.continuous_before.continuousOn
+    (show S.area / 2 ∈ Icc (S.before 0) (S.before S.duration) by rw [before_start, before_end]; constructor <;> linarith)
+  have mono : ∀ {s t}, s ≤ t → S.before s ≤ S.before t := fun {s t} hst => by
+    have h1 := intervalIntegral.integral_nonneg (μ := volume) hst fun u _ => S.nonneg u
+    have h2 := intervalIntegral.integral_add_adjacent_intervals (S.cont.intervalIntegrable (μ := volume) 0 s) (S.cont.intervalIntegrable s t)
+    rw [before, before, ← h2]; linarith
+  refine ⟨x, hx, e, fun t ht => min_eq_left ?_, fun t ht => min_eq_right ?_⟩
+  · linarith [mono ht.2, S.before_add_after t]
+  · linarith [mono ht.1, S.before_add_after t]
+
+/-- **The time that says how many atoms a mirror pulse misses because of a detuning**, `½ ∫ |sin θ| dt` with the smaller one `θ` of the areas before
+and after `t`. For a `π` pulse this is `½ ∫ sin Θ dt`. -/
+noncomputable def missTime : ℝ := (∫ s in (0 : ℝ)..S.duration, |Real.sin (min (S.before s) (S.after s))|) / 2
+
+lemma missTime_nonneg : 0 ≤ S.missTime :=
+  div_nonneg (intervalIntegral.integral_nonneg S.duration_nonneg fun _ _ => abs_nonneg _) two_pos.le
+
+/-- The two halves of the pulse. -/
+lemma missTime_eq {x : ℝ} (hx : x ∈ Icc 0 S.duration) (h1 : ∀ t ∈ Icc 0 x, min (S.before t) (S.after t) = S.before t)
+    (h2 : ∀ t ∈ Icc x S.duration, min (S.before t) (S.after t) = S.after t) :
+    2 * S.missTime = (∫ s in (0 : ℝ)..x, |Real.sin (S.before s)|) + ∫ s in x..S.duration, |Real.sin (S.after s)| := by
+  have c : Continuous fun s => |Real.sin (min (S.before s) (S.after s))| :=
+    (Real.continuous_sin.comp (S.continuous_before.min S.continuous_after)).abs
+  have e1 : ∫ s in (0 : ℝ)..x, |Real.sin (min (S.before s) (S.after s))| = ∫ s in (0 : ℝ)..x, |Real.sin (S.before s)| :=
+    intervalIntegral.integral_congr fun s hs => by rw [uIcc_of_le hx.1] at hs; simp only [h1 s hs]
+  have e2 : ∫ s in x..S.duration, |Real.sin (min (S.before s) (S.after s))| = ∫ s in x..S.duration, |Real.sin (S.after s)| :=
+    intervalIntegral.integral_congr fun s hs => by rw [uIcc_of_le hx.2] at hs; simp only [h2 s hs]
+  have e3 := intervalIntegral.integral_add_adjacent_intervals (c.intervalIntegrable (μ := volume) 0 x) (c.intervalIntegrable x S.duration)
+  rw [missTime, ← e1, ← e2, e3]
+  ring
+
+/-- For a `π` pulse both halves have the same sensitivity function. -/
+lemma missTime_eq_of_area (hA : S.area = Real.pi) : S.missTime = (∫ s in (0 : ℝ)..S.duration, Real.sin (S.after s)) / 2 := by
+  rw [missTime]
+  congr 1
+  refine intervalIntegral.integral_congr fun s hs => ?_
+  rw [uIcc_of_le S.duration_nonneg] at hs
+  have e : S.before s = Real.pi - S.after s := by linarith [S.before_add_after s]
+  have h : Real.sin (min (S.before s) (S.after s)) = Real.sin (S.after s) := by
+    rcases min_choice (S.before s) (S.after s) with h | h <;> rw [h]
+    rw [e, Real.sin_pi_sub]
+  rw [h, abs_of_nonneg (S.sin_after_nonneg hA.le hs)]
+
+/-- **A pulse of any area and shape leaves at most the amplitude `|cos(A/2)| + |Δ| · missTime` where it was.** The first part is the one on resonance,
+which vanishes for the area `A = π`. -/
+theorem norm_stay_le : ‖S.stay Δ S.duration‖ ≤ |Real.cos (S.area / 2)| + |Δ| * S.missTime := by
+  obtain ⟨x, hx, e, h1, h2⟩ := S.exists_half
+  have ea : S.after x = S.area / 2 := by linarith [S.before_add_after x]
+  -- the late half, against the pulse on resonance
+  have late := S.vec_sub_le Δ 0 (g := fun s => |Real.sin (S.after s)|) S.continuous_sin_after.abs (fun _ => abs_nonneg _) (fun s hs => by
+    obtain ⟨-, h2, h3⟩ := S.vec_zero hs
+    rw [h2, h3, sq_abs]; simp) hx
+  obtain ⟨z1, z2, z3⟩ := S.vec_zero hx
+  rw [z1, z2, z3, ea, sub_zero, sub_zero] at late
+  -- the early half, against the resonant pulse that ends in the opposite direction
+  have sub : Icc 0 x ⊆ Icc 0 S.duration := Icc_subset_Icc_right hx.2
+  have t1 : Turns S.strength Δ (S.vecB Δ) (S.vecC Δ) (S.vecD Δ) 0 x :=
+    ⟨fun _ hs => (S.hasDerivAt_vec Δ (sub hs)).1, fun _ hs => (S.hasDerivAt_vec Δ (sub hs)).2.1, fun _ hs => (S.hasDerivAt_vec Δ (sub hs)).2.2⟩
+  have t2 : Turns S.strength 0 (fun t => -Real.cos (S.before t)) (fun t => Real.sin (S.before t)) (fun _ => 0) 0 x :=
+    ⟨fun t _ => (S.hasDerivAt_before t).cos.neg.congr_deriv (by ring), fun t _ => (S.hasDerivAt_before t).sin.congr_deriv (by ring),
+      fun t _ => (hasDerivAt_const t (0 : ℝ)).congr_deriv (by ring)⟩
+  have early := t1.sub_le t2 hx.1 (G := fun _ => 0) continuous_const (fun s _ => by simp) (fun _ => le_rfl)
+    (g := fun s => |Real.sin (S.before s)|) S.continuous_sin_before.abs (fun _ => abs_nonneg _) (fun s _ => by rw [sq_abs]; simp)
+    (fun s _ => by rw [neg_sq]; exact (Real.cos_sq_add_sin_sq _).le)
+  simp only [before_start, Real.cos_zero, Real.sin_zero, sub_zero, intervalIntegral.integral_const, smul_zero, zero_add, e] at early
+  have tri : ∀ a b c d : ℝ, Real.sqrt ((a - -d) ^ 2 + b ^ 2 + c ^ 2) ≤ Real.sqrt ((a - d) ^ 2 + b ^ 2 + c ^ 2) + 2 * |d| := fun a b c d => by
+    refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
+    have r2 := Real.sq_sqrt (show 0 ≤ (a - d) ^ 2 + b ^ 2 + c ^ 2 by positivity)
+    have r1 : |a - d| ≤ Real.sqrt ((a - d) ^ 2 + b ^ 2 + c ^ 2) := by
+      rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (by linarith [sq_nonneg b, sq_nonneg c])
+    have r3 := mul_le_mul_of_nonneg_right r1 (abs_nonneg d)
+    rw [← abs_mul] at r3
+    have r4 := (le_abs_self _).trans r3
+    nlinarith [sq_abs d]
+  have mid := tri (S.vecB Δ x) (S.vecC Δ x - Real.sin (S.area / 2)) (S.vecD Δ x) (Real.cos (S.area / 2))
+  have u := S.vec_unit Δ S.start_mem
+  have n := S.normSq_stay_add Δ S.end_mem
+  have e : (S.vecB Δ 0 - -1) ^ 2 + S.vecC Δ 0 ^ 2 + S.vecD Δ 0 ^ 2 = (2 * ‖S.stay Δ S.duration‖) ^ 2 := by
+    rw [mul_pow, ← normSq_eq_norm_sq]
+    have : S.vecB Δ 0 = 2 * normSq (S.stay Δ S.duration) - 1 := by rw [vecB_start, bias]; linarith
+    nlinarith
+  rw [e, Real.sqrt_sq (by positivity)] at early
+  have total := S.missTime_eq hx h1 h2
+  have : |Δ| * (2 * S.missTime) = |Δ| * (∫ s in (0 : ℝ)..x, |Real.sin (S.before s)|) + |Δ| * ∫ s in x..S.duration, |Real.sin (S.after s)| := by
+    rw [total]; ring
+  linarith
+
+/-- The area in time `∫ |sin θ(t)| ∫_t^T |sin Θ(s)| ds dt` that gives the bias of a pulse, with the areas `θ` before and `Θ` after a time. -/
+noncomputable def tipArea : ℝ := ∫ t in (0 : ℝ)..S.duration, |Real.sin (S.before t)| * ∫ s in t..S.duration, |Real.sin (S.after s)|
+
 lemma cos_after_nonneg (hA : S.area ≤ Real.pi / 2) {t : ℝ} (ht : t ∈ Icc 0 S.duration) : 0 ≤ Real.cos (S.after t) :=
   Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [S.after_nonneg ht.2, Real.pi_pos])
     (by linarith [S.before_add_after t, S.before_nonneg ht.1])
 
-lemma tipArea_nonneg (hA : S.area ≤ Real.pi / 2) : 0 ≤ S.tipArea :=
-  intervalIntegral.integral_nonneg S.duration_nonneg fun t ht => mul_nonneg (S.cos_after_nonneg hA ht)
-    (intervalIntegral.integral_nonneg ht.2 fun _ hs => S.sin_after_nonneg (by linarith [Real.pi_pos]) ⟨ht.1.trans hs.1, hs.2⟩)
+lemma tipArea_nonneg : 0 ≤ S.tipArea :=
+  intervalIntegral.integral_nonneg S.duration_nonneg fun _ ht => mul_nonneg (abs_nonneg _)
+    (intervalIntegral.integral_nonneg ht.2 fun _ _ => abs_nonneg _)
 
-/-- **The bias of a `π/2` pulse of any shape is of second order in the detuning.** -/
-theorem abs_bias_le (hA : S.area = Real.pi / 2) : |S.bias Δ| ≤ Δ ^ 2 * S.tipArea := by
-  have hA' : S.area ≤ Real.pi := by rw [hA]; linarith [Real.pi_pos]
-  -- the part of the vector along the direction it has left
-  have d : ∀ t ∈ uIcc 0 S.duration, HasDerivAt (fun t => -(S.vecB Δ t * Real.sin (S.after t)) + S.vecC Δ t * Real.cos (S.after t))
-      (Δ * S.vecD Δ t * Real.cos (S.after t)) t := fun t ht => by
+/-- For a `π/2` pulse both functions come from the area that is left. -/
+lemma tipArea_eq_of_area (hA : S.area = Real.pi / 2) :
+    S.tipArea = ∫ t in (0 : ℝ)..S.duration, Real.cos (S.after t) * ∫ s in t..S.duration, Real.sin (S.after s) := by
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [uIcc_of_le S.duration_nonneg] at ht
+  have e : S.before t = Real.pi / 2 - S.after t := by linarith [S.before_add_after t]
+  rw [e, Real.sin_pi_div_two_sub, abs_of_nonneg (S.cos_after_nonneg hA.le ht)]
+  congr 1
+  refine intervalIntegral.integral_congr fun s hs => ?_
+  rw [uIcc_of_le ht.2] at hs
+  exact abs_of_nonneg (S.sin_after_nonneg (by linarith [Real.pi_pos]) ⟨ht.1.trans hs.1, hs.2⟩)
+
+/-- **The detuning changes the bias of a pulse of any area and shape only in the second order.** On resonance the bias is `cos A`, which vanishes for
+the area `A = π/2`. -/
+theorem abs_bias_sub_le : |S.bias Δ - Real.cos S.area| ≤ Δ ^ 2 * S.tipArea := by
+  -- the part of the vector along a direction that turns with the pulse
+  have d : ∀ t ∈ uIcc 0 S.duration, HasDerivAt (fun t => S.vecB Δ t * Real.cos (S.before t) - S.vecC Δ t * Real.sin (S.before t))
+      (-(Δ * S.vecD Δ t * Real.sin (S.before t))) t := fun t ht => by
     rw [uIcc_of_le S.duration_nonneg] at ht
     obtain ⟨h1, h2, -⟩ := S.hasDerivAt_vec Δ ht
-    have h3 := S.hasDerivAt_after t
-    refine ((h1.mul h3.sin).neg.add (h2.mul h3.cos)).congr_deriv ?_
+    have h3 := S.hasDerivAt_before t
+    refine ((h1.mul h3.cos).sub (h2.mul h3.sin)).congr_deriv ?_
     ring
   have cD : ContinuousOn (S.vecD Δ) (uIcc 0 S.duration) := fun t ht => by
     rw [uIcc_of_le S.duration_nonneg] at ht
     exact (S.hasDerivAt_vec Δ ht).2.2.continuousAt.continuousWithinAt
-  have ii : IntervalIntegrable (fun t => Δ * S.vecD Δ t * Real.cos (S.after t)) volume 0 S.duration :=
-    ((continuousOn_const.mul cD).mul S.continuous_cos_after.continuousOn).intervalIntegrable
+  have ii : IntervalIntegrable (fun t => -(Δ * S.vecD Δ t * Real.sin (S.before t))) volume 0 S.duration :=
+    ((continuousOn_const.mul cD).mul S.continuous_sin_before.continuousOn).neg.intervalIntegrable
   have e := intervalIntegral.integral_eq_sub_of_hasDerivAt d ii
-  simp only [after_end, after_start, hA, Real.sin_zero, Real.cos_zero, Real.sin_pi_div_two, Real.cos_pi_div_two, vecB_end, vecC_end,
-    vecB_start, mul_zero, mul_one, neg_zero, add_zero, sub_neg_eq_add, zero_add] at e
-  rw [← e, tipArea, ← intervalIntegral.integral_const_mul, ← Real.norm_eq_abs]
-  have i2 : IntervalIntegrable (fun t => Δ ^ 2 * (Real.cos (S.after t) * ∫ s in t..S.duration, Real.sin (S.after s))) volume 0 S.duration :=
-    (((S.continuous_cos_after.mul (S.continuous_rest S.continuous_sin_after)).const_mul _).intervalIntegrable _ _)
+  simp only [before_end, before_start, Real.sin_zero, Real.cos_zero, vecB_end, vecC_end, vecB_start, mul_zero, mul_one, zero_mul, one_mul,
+    sub_zero] at e
+  rw [abs_sub_comm, ← e, tipArea, ← intervalIntegral.integral_const_mul, ← Real.norm_eq_abs]
+  have i2 : IntervalIntegrable (fun t => Δ ^ 2 * (|Real.sin (S.before t)| * ∫ s in t..S.duration, |Real.sin (S.after s)|)) volume 0 S.duration :=
+    (((S.continuous_sin_before.abs.mul (S.continuous_rest S.continuous_sin_after.abs)).const_mul _).intervalIntegrable _ _)
   refine intervalIntegral.norm_integral_le_of_norm_le S.duration_nonneg (ae_of_all _ fun t ht => ?_) i2
   have ht' := Ioc_subset_Icc_self ht
-  have h1 := S.vec_sub_zero_le Δ hA' ht'
-  have h2 : |S.vecD Δ t| ≤ |Δ| * ∫ s in t..S.duration, Real.sin (S.after s) := by
+  have h1 := S.vec_sub_le Δ 0 (g := fun s => |Real.sin (S.after s)|) S.continuous_sin_after.abs (fun _ => abs_nonneg _) (fun s hs => by
+    obtain ⟨-, h2, h3⟩ := S.vec_zero hs
+    rw [h2, h3, sq_abs]; simp) ht'
+  have h2 : |S.vecD Δ t| ≤ |Δ| * ∫ s in t..S.duration, |Real.sin (S.after s)| := by
+    rw [sub_zero] at h1
     refine le_trans ?_ h1
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt (by linarith [sq_nonneg (S.vecB Δ t - Real.cos (S.after t)), sq_nonneg (S.vecC Δ t - Real.sin (S.after t))])
-  have h3 := S.cos_after_nonneg hA.le ht'
-  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg h3]
-  calc _ ≤ |Δ| * (|Δ| * ∫ s in t..S.duration, Real.sin (S.after s)) * Real.cos (S.after t) := by gcongr
+    rw [(S.vec_zero ht').2.2, sub_zero, ← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt (by linarith [sq_nonneg (S.vecB Δ t - S.vecB 0 t), sq_nonneg (S.vecC Δ t - S.vecC 0 t)])
+  rw [Real.norm_eq_abs, abs_neg, abs_mul, abs_mul]
+  calc _ ≤ |Δ| * (|Δ| * ∫ s in t..S.duration, |Real.sin (S.after s)|) * |Real.sin (S.before t)| := by gcongr
     _ = _ := by rw [← sq_abs Δ]; ring
+
+/-- The bias of a pulse with an area close to `π/2`. -/
+theorem abs_bias_le : |S.bias Δ| ≤ |Real.cos S.area| + Δ ^ 2 * S.tipArea := by
+  have h := abs_sub_abs_le_abs_sub (S.bias Δ) (Real.cos S.area)
+  linarith [S.abs_bias_sub_le Δ]
+
+/-- What a wrong area of a mirror pulse and of a splitting pulse leaves on resonance, from the error of the area. -/
+lemma abs_cos_area_le : |Real.cos (S.area / 2)| ≤ |S.area - Real.pi| / 2 ∧ |Real.cos S.area| ≤ |S.area - Real.pi / 2| := by
+  have h : ∀ x : ℝ, |Real.cos x| ≤ |x - Real.pi / 2| := fun x => by
+    rw [← Real.sin_pi_div_two_sub, abs_sub_comm x]; exact Real.abs_sin_le_abs
+  refine ⟨(h _).trans (le_of_eq ?_), h _⟩
+  rw [show S.area / 2 - Real.pi / 2 = (S.area - Real.pi) / 2 by ring, abs_div, abs_two]
 
 /-- **The amplitudes at the end change by at most half the change of the detuning times the duration.** -/
 theorem end_sub_le : Real.sqrt (normSq (S.stay Δ S.duration - S.stay Δ' S.duration) + normSq (S.move Δ S.duration - S.move Δ' S.duration)) ≤
@@ -333,8 +507,6 @@ noncomputable def centre : ℝ := (∫ t in (0 : ℝ)..S.duration, t * S.strengt
 /-- **The mean square duration**: the spread of the pulse in time about its centre, weighed with its strength. -/
 noncomputable def meanSquare : ℝ := (∫ t in (0 : ℝ)..S.duration, (t - S.centre) ^ 2 * S.strength t) / S.area
 
-lemma area_nonneg : 0 ≤ S.area := S.after_nonneg S.duration_nonneg
-
 lemma meanSquare_nonneg : 0 ≤ S.meanSquare :=
   div_nonneg (intervalIntegral.integral_nonneg S.duration_nonneg fun t _ => mul_nonneg (sq_nonneg _) (S.nonneg t)) S.area_nonneg
 
@@ -354,57 +526,100 @@ lemma meanSquare_le (hA : 0 < S.area) (c : ℝ) : S.meanSquare ≤ (∫ t in (0 
   refine div_le_div_of_nonneg_right ?_ hA.le
   linarith [mul_nonneg hA.le (sq_nonneg (S.centre - c))]
 
-/-- **`missTime² ≤ (π²/8) · meanSquare`** for a `π` pulse of any shape. -/
-theorem missTime_sq_le (hA : S.area = Real.pi) : S.missTime ^ 2 ≤ Real.pi ^ 2 / 8 * S.meanSquare := by
-  have hπ := Real.pi_pos
+/-- **`missTime² ≤ A(A + sin A)/8 · meanSquare`** for a pulse of any shape and any area `A ≤ 2π`, which is `π²/8` for a `π` pulse. -/
+theorem missTime_sq_le (hA : 0 < S.area) (hA' : S.area ≤ 2 * Real.pi) :
+    S.missTime ^ 2 ≤ S.area * (S.area + Real.sin S.area) / 8 * S.meanSquare := by
+  obtain ⟨x, hx, ex, h1, h2⟩ := S.exists_half
+  have ea : S.after x = S.area / 2 := by linarith [S.before_add_after x]
   have cs := S.cont
   have ca := S.continuous_after
+  have cb := S.continuous_before
   obtain ⟨m, hm⟩ : ∃ m, m = S.centre := ⟨_, rfl⟩
   obtain ⟨V, hV⟩ : ∃ V, V = ∫ t in (0 : ℝ)..S.duration, (t - m) ^ 2 * S.strength t := ⟨_, rfl⟩
-  have eV : S.meanSquare = V / Real.pi := by rw [meanSquare, hA, hV, hm]
-  -- by parts
-  have e1 : ∫ t in (0 : ℝ)..S.duration, Real.sin (S.after t) = ∫ t in (0 : ℝ)..S.duration, (t - m) * Real.cos (S.after t) * S.strength t := by
-    have d : ∀ t ∈ uIcc 0 S.duration, HasDerivAt (fun t => (t - m) * Real.sin (S.after t))
+  have eV : S.meanSquare = V / S.area := by rw [meanSquare, hV, hm]
+  have total := S.missTime_eq hx h1 h2
+  have p1 : ∫ s in (0 : ℝ)..x, |Real.sin (S.before s)| = ∫ s in (0 : ℝ)..x, Real.sin (S.before s) :=
+    intervalIntegral.integral_congr fun s hs => by
+      rw [uIcc_of_le hx.1] at hs
+      have h3 := h1 s hs
+      exact abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi (S.before_nonneg hs.1) (by
+        linarith [min_eq_left_iff.1 h3, S.before_add_after s]))
+  have p2 : ∫ s in x..S.duration, |Real.sin (S.after s)| = ∫ s in x..S.duration, Real.sin (S.after s) :=
+    intervalIntegral.integral_congr fun s hs => by
+      rw [uIcc_of_le hx.2] at hs
+      have h3 := h2 s hs
+      exact abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi (S.after_nonneg hs.2) (by
+        linarith [min_eq_right_iff.1 h3, S.before_add_after s]))
+  -- by parts, in both halves
+  have q1 : ∫ t in (0 : ℝ)..x, Real.sin (S.before t) = (x - m) * Real.sin (S.area / 2) - ∫ t in (0 : ℝ)..x, (t - m) * Real.cos (S.before t) * S.strength t := by
+    have d : ∀ t ∈ uIcc 0 x, HasDerivAt (fun t => (t - m) * Real.sin (S.before t))
+        (Real.sin (S.before t) + (t - m) * Real.cos (S.before t) * S.strength t) t := fun t _ =>
+      (((hasDerivAt_id t).sub_const m).mul (S.hasDerivAt_before t).sin).congr_deriv (by simp only [id]; ring)
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt d ((by fun_prop : Continuous _).intervalIntegrable _ _)
+    rw [ex, before_start, Real.sin_zero, mul_zero, sub_zero,
+      intervalIntegral.integral_add ((by fun_prop : Continuous _).intervalIntegrable _ _) ((by fun_prop : Continuous _).intervalIntegrable _ _)] at h
+    linarith
+  have q2 : ∫ t in x..S.duration, Real.sin (S.after t) = -((x - m) * Real.sin (S.area / 2)) + ∫ t in x..S.duration, (t - m) * Real.cos (S.after t) * S.strength t := by
+    have d : ∀ t ∈ uIcc x S.duration, HasDerivAt (fun t => (t - m) * Real.sin (S.after t))
         (Real.sin (S.after t) - (t - m) * Real.cos (S.after t) * S.strength t) t := fun t _ =>
       (((hasDerivAt_id t).sub_const m).mul (S.hasDerivAt_after t).sin).congr_deriv (by simp only [id]; ring)
     have h := intervalIntegral.integral_eq_sub_of_hasDerivAt d ((by fun_prop : Continuous _).intervalIntegrable _ _)
-    rw [after_end, after_start, hA, Real.sin_zero, Real.sin_pi, mul_zero, mul_zero, sub_zero,
+    rw [ea, after_end, Real.sin_zero, mul_zero, zero_sub,
       intervalIntegral.integral_sub ((by fun_prop : Continuous _).intervalIntegrable _ _) ((by fun_prop : Continuous _).intervalIntegrable _ _)] at h
     linarith
-  have e2 : ∫ t in (0 : ℝ)..S.duration, Real.cos (S.after t) ^ 2 * S.strength t = Real.pi / 2 := by
-    have d : ∀ t ∈ uIcc 0 S.duration, HasDerivAt (fun t => -((S.after t + Real.sin (S.after t) * Real.cos (S.after t)) / 2))
+  obtain ⟨C, hC⟩ : ∃ C, C = (S.area + Real.sin S.area) / 2 := ⟨_, rfl⟩
+  have eC : S.area / 2 + Real.sin (S.area / 2) * Real.cos (S.area / 2) = C := by
+    rw [hC]; have := Real.sin_two_mul (S.area / 2); rw [mul_div_cancel₀ _ two_ne_zero] at this; rw [this]; ring
+  have r1 : ∫ t in (0 : ℝ)..x, Real.cos (S.before t) ^ 2 * S.strength t = C / 2 := by
+    have d : ∀ t ∈ uIcc 0 x, HasDerivAt (fun t => (S.before t + Real.sin (S.before t) * Real.cos (S.before t)) / 2)
+        (Real.cos (S.before t) ^ 2 * S.strength t) t := fun t _ => by
+      have h := S.hasDerivAt_before t
+      refine ((h.add (h.sin.mul h.cos)).div_const 2).congr_deriv ?_
+      have := Real.sin_sq_add_cos_sq (S.before t)
+      linear_combination (-(S.strength t / 2)) * this
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d ((by fun_prop : Continuous _).intervalIntegrable _ _), ex, eC, before_start]
+    simp
+  have r2 : ∫ t in x..S.duration, Real.cos (S.after t) ^ 2 * S.strength t = C / 2 := by
+    have d : ∀ t ∈ uIcc x S.duration, HasDerivAt (fun t => -((S.after t + Real.sin (S.after t) * Real.cos (S.after t)) / 2))
         (Real.cos (S.after t) ^ 2 * S.strength t) t := fun t _ => by
       have h := S.hasDerivAt_after t
       refine (((h.add (h.sin.mul h.cos)).div_const 2).neg).congr_deriv ?_
       have := Real.sin_sq_add_cos_sq (S.after t)
       linear_combination (-(S.strength t / 2)) * this
-    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d ((by fun_prop : Continuous _).intervalIntegrable _ _), after_end, after_start, hA]
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d ((by fun_prop : Continuous _).intervalIntegrable _ _), ea, eC, after_end]
     simp
-  have key : ∀ ρ > (0 : ℝ), 4 * S.missTime * ρ ≤ V + ρ ^ 2 * (Real.pi / 2) := fun ρ hρ => by
-    have h : ∫ t in (0 : ℝ)..S.duration, 2 * ρ * ((t - m) * Real.cos (S.after t) * S.strength t) ≤
-        ∫ t in (0 : ℝ)..S.duration, ((t - m) ^ 2 * S.strength t + ρ ^ 2 * (Real.cos (S.after t) ^ 2 * S.strength t)) := by
-      refine intervalIntegral.integral_mono_on S.duration_nonneg ((by fun_prop : Continuous _).intervalIntegrable _ _)
+  have key : ∀ ρ : ℝ, 4 * S.missTime * ρ ≤ V + ρ ^ 2 * C := fun ρ => by
+    have half : ∀ {f : ℝ → ℝ} {a b : ℝ} (r : ℝ), Continuous f → a ≤ b → r * (2 * ∫ t in a..b, (t - m) * f t * S.strength t) ≤
+        (∫ t in a..b, (t - m) ^ 2 * S.strength t) + r ^ 2 * ∫ t in a..b, f t ^ 2 * S.strength t := fun {f a b} r cf hab => by
+      rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+        ← intervalIntegral.integral_add ((by fun_prop : Continuous _).intervalIntegrable _ _) ((by fun_prop : Continuous _).intervalIntegrable _ _)]
+      refine intervalIntegral.integral_mono_on hab ((by fun_prop : Continuous _).intervalIntegrable _ _)
         ((by fun_prop : Continuous _).intervalIntegrable _ _) fun t _ => ?_
-      nlinarith [mul_nonneg (S.nonneg t) (sq_nonneg ((t - m) - ρ * Real.cos (S.after t)))]
-    rw [intervalIntegral.integral_const_mul, ← e1, intervalIntegral.integral_add ((by fun_prop : Continuous _).intervalIntegrable _ _)
-      ((by fun_prop : Continuous _).intervalIntegrable _ _), intervalIntegral.integral_const_mul, e2, ← hV] at h
-    rw [missTime]; linarith
-  rw [eV]
-  have h0 := S.missTime_nonneg hA.le
-  rcases h0.eq_or_lt with h | h
-  · rw [← h]; have h2 := S.meanSquare_nonneg; rw [eV] at h2; rw [zero_pow two_ne_zero]; exact mul_nonneg (by positivity) h2
-  · have k := key (4 * S.missTime / Real.pi) (by positivity)
-    have e3 : 4 * S.missTime * (4 * S.missTime / Real.pi) = 16 * S.missTime ^ 2 / Real.pi := by ring
-    have e4 : (4 * S.missTime / Real.pi) ^ 2 * (Real.pi / 2) = 8 * S.missTime ^ 2 / Real.pi := by field_simp; ring
-    rw [e3, e4] at k
-    have k2 : 8 * S.missTime ^ 2 / Real.pi ≤ V := by linarith [show 16 * S.missTime ^ 2 / Real.pi = 2 * (8 * S.missTime ^ 2 / Real.pi) by ring]
-    rw [div_le_iff₀ hπ] at k2
-    have e5 : Real.pi ^ 2 / 8 * (V / Real.pi) = V * Real.pi / 8 := by field_simp
-    rw [e5]; linarith
+      nlinarith [mul_nonneg (S.nonneg t) (sq_nonneg ((t - m) - r * f t))]
+    have k1 := half (f := fun t => Real.cos (S.before t)) (-ρ) (by fun_prop) hx.1
+    have k2 := half (f := fun t => Real.cos (S.after t)) ρ (by fun_prop) hx.2
+    rw [r1] at k1
+    rw [r2] at k2
+    have k3 := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+      ((by fun_prop : Continuous fun t => (t - m) ^ 2 * S.strength t).intervalIntegrable 0 x)
+      ((by fun_prop : Continuous fun t => (t - m) ^ 2 * S.strength t).intervalIntegrable x S.duration)
+    rw [← hV] at k3
+    rw [p1, p2, q1, q2] at total
+    have k4 : 4 * S.missTime * ρ = 2 * ρ * (2 * S.missTime) := by ring
+    rw [k4, total]
+    linarith
+  have hC0 : 0 < C := by rw [hC]; linarith [(abs_lt.1 (Real.abs_sin_lt_abs hA.ne')).1, abs_of_pos hA]
+  have k := key (2 * S.missTime / C)
+  have e3 : 4 * S.missTime * (2 * S.missTime / C) = 8 * S.missTime ^ 2 / C := by ring
+  have e4 : (2 * S.missTime / C) ^ 2 * C = 4 * S.missTime ^ 2 / C := by field_simp; ring
+  rw [e3, e4] at k
+  have k2 : 4 * S.missTime ^ 2 / C ≤ V := by linarith [show 8 * S.missTime ^ 2 / C = 2 * (4 * S.missTime ^ 2 / C) by ring]
+  rw [div_le_iff₀ hC0] at k2
+  have e5 : S.area * (S.area + Real.sin S.area) / 8 * S.meanSquare = V * C / 4 := by rw [eV, hC]; field_simp; ring
+  rw [e5]; linarith
 
-/-- **`tipArea ≤ (π²/8) · meanSquare`** for a `π/2` pulse of any shape. -/
-theorem tipArea_le (hA : S.area = Real.pi / 2) : S.tipArea ≤ Real.pi ^ 2 / 8 * S.meanSquare := by
-  have hπ := Real.pi_pos
+/-- **`tipArea ≤ A²/2 · meanSquare`** for a pulse of any shape and any area `A`, which is `π²/8` for a `π/2` pulse. -/
+theorem tipArea_le (hA0 : 0 < S.area) : S.tipArea ≤ S.area ^ 2 / 2 * S.meanSquare := by
   have cs := S.cont
   have ca := S.continuous_after
   have cb := S.continuous_before
@@ -418,7 +633,6 @@ theorem tipArea_le (hA : S.area = Real.pi / 2) : S.tipArea ≤ Real.pi ^ 2 / 8 *
   have cH : Continuous H := continuous_iff_continuousAt.2 fun s => (dH s).continuousAt
   have V0 : V 0 = 0 := by rw [hV]; simp
   have H0 : H 0 = 0 := by rw [hH]; simp
-  have hA0 : 0 < S.area := by rw [hA]; positivity
   have H1 : H S.duration = 0 := by
     have e1 : S.centre * S.area = ∫ t in (0 : ℝ)..S.duration, t * S.strength t := div_mul_cancel₀ _ hA0.ne'
     have e2 : H S.duration = m * S.area - ∫ t in (0 : ℝ)..S.duration, t * S.strength t := by
@@ -433,21 +647,19 @@ theorem tipArea_le (hA : S.area = Real.pi / 2) : S.tipArea ≤ Real.pi ^ 2 / 8 *
     ((dH s).add (((hasDerivAt_id s).sub_const m).mul (S.hasDerivAt_before s))).congr_deriv (by simp only [id]; ring)
   have h1 : S.tipArea ≤ ∫ s in (0 : ℝ)..S.duration, S.before s * (H s + (m - s) * S.after s) := by
     refine intervalIntegral.integral_mono_on S.duration_nonneg
-      ((S.continuous_cos_after.mul (S.continuous_rest S.continuous_sin_after)).intervalIntegrable _ _)
+      ((S.continuous_sin_before.abs.mul (S.continuous_rest S.continuous_sin_after.abs)).intervalIntegrable _ _)
       ((by fun_prop : Continuous _).intervalIntegrable _ _) fun s hs => ?_
     have b0 := S.before_nonneg hs.1
-    have g1 : Real.cos (S.after s) ≤ S.before s := by
-      have e : S.after s = Real.pi / 2 - S.before s := by linarith [S.before_add_after s]
-      rw [e, Real.cos_pi_div_two_sub]; exact Real.sin_le b0
-    have g2 : ∫ u in s..S.duration, Real.sin (S.after u) ≤ H s + (m - s) * S.after s := by
+    have small : ∀ y : ℝ, 0 ≤ y → |Real.sin y| ≤ y := fun y hy => (Real.abs_sin_le_abs).trans (abs_of_nonneg hy).le
+    have g1 : |Real.sin (S.before s)| ≤ S.before s := small _ b0
+    have g2 : ∫ u in s..S.duration, |Real.sin (S.after u)| ≤ H s + (m - s) * S.after s := by
       have e := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := s) (b := S.duration) (fun u _ => (dG u).neg)
         ((by fun_prop : Continuous fun u => - -S.after u).intervalIntegrable _ _)
       simp only [Pi.neg_apply, H1, after_end, mul_zero, add_zero, neg_zero, zero_sub, neg_neg] at e
       rw [← e]
-      exact intervalIntegral.integral_mono_on hs.2 (S.continuous_sin_after.intervalIntegrable _ _) (ca.intervalIntegrable _ _) fun u hu =>
-        Real.sin_le (S.after_nonneg hu.2)
-    have g3 : 0 ≤ ∫ u in s..S.duration, Real.sin (S.after u) := intervalIntegral.integral_nonneg hs.2 fun u hu =>
-      S.sin_after_nonneg (by linarith) ⟨hs.1.trans hu.1, hu.2⟩
+      exact intervalIntegral.integral_mono_on hs.2 (S.continuous_sin_after.abs.intervalIntegrable _ _) (ca.intervalIntegrable _ _) fun u hu =>
+        small _ (S.after_nonneg hu.2)
+    have g3 : 0 ≤ ∫ u in s..S.duration, |Real.sin (S.after u)| := intervalIntegral.integral_nonneg hs.2 fun u _ => abs_nonneg _
     exact mul_le_mul g1 g2 g3 b0
   -- the integral has a primitive
   have d : ∀ s ∈ uIcc 0 S.duration, HasDerivAt (fun s => ((H s + (s - m) * S.before s) * (H s + (m - s) * S.after s) +
@@ -459,8 +671,8 @@ theorem tipArea_le (hA : S.area = Real.pi / 2) : S.tipArea ≤ Real.pi ^ 2 / 8 *
   rw [e] at h1
   simp only [H0, H1, V0, before_start, after_end, mul_zero, add_zero, zero_add, zero_mul, zero_div, sub_zero] at h1
   refine h1.trans (le_of_eq ?_)
-  have eV : S.meanSquare = V S.duration / (Real.pi / 2) := by rw [meanSquare, hA, hV, hm]
-  rw [eV, hA]; field_simp; ring
+  have eV : S.meanSquare = V S.duration / S.area := by rw [meanSquare, hV, hm]
+  rw [eV]; field_simp
 
 /-! ## D. Square and Gaussian pulses -/
 
@@ -483,13 +695,13 @@ lemma integral_sin_square (t : ℝ) : ∫ s in t..T, Real.sin (Ω * (T - s)) = (
 /-- **A square `π` pulse has the time `1/Ω`.** -/
 theorem missTime_square (h : Ω * T = Real.pi) : (square hΩ.le hT).missTime = 1 / Ω := by
   have e : (square hΩ.le hT).after = fun t => Ω * (T - t) := funext (after_square hΩ hT)
-  rw [missTime, e, show (square hΩ.le hT).duration = T from rfl, integral_sin_square hΩ, sub_zero, h, Real.cos_pi]; ring
+  rw [missTime_eq_of_area _ (by rw [area_square hΩ hT, h]), e, show (square hΩ.le hT).duration = T from rfl, integral_sin_square hΩ, sub_zero, h, Real.cos_pi]; ring
 
 /-- **A square `π/2` pulse has `(1 - π/4)/Ω²`.** -/
 theorem tipArea_square (h : Ω * T = Real.pi / 2) : (square hΩ.le hT).tipArea = (1 - Real.pi / 4) / Ω ^ 2 := by
   have h0 := hΩ.ne'
   have e : (square hΩ.le hT).after = fun t => Ω * (T - t) := funext (after_square hΩ hT)
-  rw [tipArea, e, show (square hΩ.le hT).duration = T from rfl]
+  rw [tipArea_eq_of_area _ (by rw [area_square hΩ hT, h]), e, show (square hΩ.le hT).duration = T from rfl]
   simp only [integral_sin_square hΩ]
   have l : ∀ s, HasDerivAt (fun s => Ω * (T - s)) (-Ω) s := fun s => (((hasDerivAt_id s).const_sub T).const_mul Ω).congr_deriv (by ring)
   have d : ∀ s ∈ uIcc 0 T, HasDerivAt (fun s => (Real.sin (Ω * (T - s)) * Real.cos (Ω * (T - s)) / 2 + Ω * (T - s) / 2 - Real.sin (Ω * (T - s))) / Ω ^ 2)
@@ -502,6 +714,37 @@ theorem tipArea_square (h : Ω * T = Real.pi / 2) : (square hΩ.le hT).tipArea =
   simp; ring
 
 end Square
+
+section Scale
+
+/-- **The same shape with another strength**, as when the laser power is off by the factor `r`. -/
+def scale (S : PulseShape) {r : ℝ} (hr : 0 ≤ r) : PulseShape :=
+  ⟨S.duration, fun t => r * S.strength t, S.duration_nonneg, S.cont.const_mul r, fun t => mul_nonneg hr (S.nonneg t)⟩
+
+variable {r r' : ℝ} (hr : 0 ≤ r) (hr' : 0 ≤ r')
+
+@[simp] lemma area_scale : (S.scale hr).area = r * S.area := by simp [area, scale]
+
+lemma isSymmetric_scale (h : S.IsSymmetric) : (S.scale hr).IsSymmetric := fun t ht => congrArg (r * ·) (h t ht)
+
+/-- The mean square duration depends on the shape alone. -/
+lemma meanSquare_scale (h : 0 < r) : (S.scale h.le).meanSquare = S.meanSquare := by
+  have e : ∀ f : ℝ → ℝ, (∫ t in (0 : ℝ)..S.duration, f t * (r * S.strength t)) / (r * S.area) = (∫ t in (0 : ℝ)..S.duration, f t * S.strength t) / S.area :=
+    fun f => by
+      rw [← mul_div_mul_left _ S.area h.ne', ← intervalIntegral.integral_const_mul]
+      congr 1
+      exact intervalIntegral.integral_congr fun t _ => by ring
+  have c : (S.scale h.le).centre = S.centre := by rw [centre, area_scale]; exact e fun t => t
+  rw [meanSquare, area_scale, c]; exact e fun t => (t - S.centre) ^ 2
+
+/-- Two strengths of the same shape differ by the difference of their areas. -/
+lemma mismatch_scale : (S.scale hr).mismatch (S.scale hr') = |r - r'| * S.area := by
+  rw [mismatch, area, ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  simp only [scale]
+  rw [← sub_mul, abs_mul, abs_of_nonneg (S.nonneg t)]
+
+end Scale
 
 section Gaussian
 
