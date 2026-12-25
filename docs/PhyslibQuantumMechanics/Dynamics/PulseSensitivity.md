@@ -11,22 +11,29 @@ coherence. Followed backwards from the end of the pulse it obeys
   `b' = Ω c`,  `c' = -Ω b + Δ d`,  `d' = -Δ c`.
 
 With `Θ(t)`, the area that is left after the time `t`, it is `(cos Θ, sin Θ, 0)` on resonance. `sin Θ` is the sensitivity function of
-atom interferometry.
+atom interferometry. The area `A` of the pulse need not be exactly `π` or `π/2`: a wrong area is one more part of each bound.
 
 ## Key results
 
-* `PulseShape.norm_stay_le` : **a `π` pulse misses at most the amplitude `|Δ| · missTime`**, `missTime = ½ ∫ sin Θ dt`.
-* `PulseShape.abs_bias_le` : **the bias of a `π/2` pulse is of second order**, at most `Δ² · tipArea`.
+* `Turns.sub_le` : two vectors part at most by the difference of the strengths and by the difference of the detunings, weighed with the
+  sensitivity function.
+* `PulseShape.norm_stay_le` : **a mirror pulse misses at most the amplitude `|cos(A/2)| + |Δ| · missTime`**, for every area `A` and every shape. For
+  the area `π` this is `|Δ| · ½ ∫ sin Θ dt`.
+* `PulseShape.abs_bias_sub_le` : **the bias of a pulse is `cos A` up to the second order in the detuning**, at most `Δ² · tipArea`.
+* `PulseShape.abs_cos_area_le` : `|cos(A/2)| ≤ |A - π|/2` and `|cos A| ≤ |A - π/2|`.
 * `PulseShape.norm_turn_sub_le`, `PulseShape.norm_turn_sub_one_le` : the turn changes by at most the change of `Δ` times the duration, and from
   resonance by at most `|Δ| ∫ sin Θ dt`.
-* `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : **both are at most `π²/8` times the mean square of the duration**, for every shape.
+* `PulseShape.norm_turn_sub_le_mismatch` : **two pulses of different shapes** have turns that differ by at most `∫ |Ω - Ω'| dt` more.
+* `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : `missTime² ≤ A(A + sin A)/8` and `tipArea ≤ A²/2` times the mean square of the duration,
+  for every shape. **Both factors are `π²/8` for the exact areas.**
 * `PulseShape.missTime_square`, `PulseShape.tipArea_square` : their values for a square pulse, `1/Ω` and `(1 - π/4)/Ω²`.
+* `PulseShape.scale` : the same shape with another strength. The mean square duration stays the same.
 * `PulseShape.gaussian`, `PulseShape.meanSquare_gaussian_le` : a Gaussian pulse of width `w`, cut off at any two times, has a mean square
   duration of at most `w²`.
 
 ## Hypotheses
 
-Those of `ShapedPulse`. The detuning stays the same during the pulse, and the area is exactly `π` or `π/2`.
+Those of `ShapedPulse`. The detuning stays the same during the pulse.
 
 ## A. The vector of a pulse
 
@@ -150,6 +157,67 @@ Hypotheses:
 
 - `ht : t ∈ Set.Icc 0 S.duration`
 
+### `PhyslibQuantumMechanics.Bragg.PulseShape.Turns`
+
+A vector `(b, c, d)` that turns with the strength `Ω` and the detuning `Δ` between the times `x` and `y`.
+
+```lean
+structure PhyslibQuantumMechanics.Bragg.PulseShape.Turns (Ω : ℝ → ℝ) (Δ : ℝ) (b c d : ℝ → ℝ) (x y : ℝ) : Prop
+```
+
+Definition:
+
+```lean
+structure Turns (Ω : ℝ → ℝ) (Δ : ℝ) (b c d : ℝ → ℝ) (x y : ℝ) : Prop where
+  bias : ∀ t ∈ Icc x y, HasDerivAt b (Ω t * c t) t
+  re : ∀ t ∈ Icc x y, HasDerivAt c (-(Ω t * b t) + Δ * d t) t
+  im : ∀ t ∈ Icc x y, HasDerivAt d (-(Δ * c t)) t
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.Turns.sub_le`
+
+**Two pulses side by side**: two vectors part at most by the difference `G` of the strengths and by the difference of the detunings, weighed
+with the part `g` of one of them outside the axis.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.Turns.sub_le {Ω Ω' b c d b' c' d' G g : ℝ → ℝ}
+  {δ δ' x y : ℝ} (h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω δ b c d x y)
+  (h' : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω' δ' b' c' d' x y) (hxy : x ≤ y)
+  (cG : Continuous G) (hG : ∀ s ∈ Set.Icc x y, |Ω s - Ω' s| ≤ G s) (G0 : ∀ (s : ℝ), 0 ≤ G s)
+  (cg : Continuous g) (g0 : ∀ (s : ℝ), 0 ≤ g s)
+  (hg : ∀ s ∈ Set.Icc x y, c' s ^ 2 + d' s ^ 2 ≤ g s ^ 2)
+  (hu : ∀ s ∈ Set.Icc x y, b' s ^ 2 + c' s ^ 2 ≤ 1) :
+  √((b x - b' x) ^ 2 + (c x - c' x) ^ 2 + (d x - d' x) ^ 2) ≤
+    √((b y - b' y) ^ 2 + (c y - c' y) ^ 2 + (d y - d' y) ^ 2) +
+      ((∫ (s : ℝ) in x..y, G s) + |δ - δ'| * ∫ (s : ℝ) in x..y, g s)
+```
+
+Hypotheses:
+
+- `h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω δ b c d x y`
+- `h' : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω' δ' b' c' d' x y`
+- `hxy : x ≤ y`
+- `cG : Continuous G`
+- `hG : ∀ s ∈ Set.Icc x y, |Ω s - Ω' s| ≤ G s`
+- `G0 : ∀ (s : ℝ), 0 ≤ G s`
+- `cg : Continuous g`
+- `g0 : ∀ (s : ℝ), 0 ≤ g s`
+- `hg : ∀ s ∈ Set.Icc x y, c' s ^ 2 + d' s ^ 2 ≤ g s ^ 2`
+- `hu : ∀ s ∈ Set.Icc x y, b' s ^ 2 + c' s ^ 2 ≤ 1`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.turns_vec`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.turns_vec (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  (Δ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+  PhyslibQuantumMechanics.Bragg.PulseShape.Turns S.strength Δ (S.vecB Δ) (S.vecC Δ) (S.vecD Δ) t
+    S.duration
+```
+
+Hypotheses:
+
+- `ht : 0 ≤ t`
+
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.vec_sub_le`
 
 **Two detunings**: the vectors part at most as fast as the part of one of them outside the axis allows.
@@ -271,6 +339,64 @@ theorem PhyslibQuantumMechanics.Bragg.PulseShape.norm_turn_sub_le
   ‖S.turn Δ - S.turn Δ'‖ ≤ |Δ - Δ'| * S.duration
 ```
 
+### `PhyslibQuantumMechanics.Bragg.PulseShape.mismatch`
+
+How much two pulses differ, `∫ |Ω - Ω'| dt`.
+
+```lean
+def PhyslibQuantumMechanics.Bragg.PulseShape.mismatch
+  (S S' : PhyslibQuantumMechanics.Bragg.PulseShape) : ℝ
+```
+
+Definition:
+
+```lean
+noncomputable def mismatch (S S' : PulseShape) : ℝ := ∫ t in (0 : ℝ)..S.duration, |S.strength t - S'.strength t|
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_nonneg`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_nonneg
+  (S S' : PhyslibQuantumMechanics.Bragg.PulseShape) : 0 ≤ S.mismatch S'
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_self`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_self
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : S.mismatch S = 0
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.abs_area_sub_le`
+
+The areas differ by at most the mismatch.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_area_sub_le
+  {S S' : PhyslibQuantumMechanics.Bragg.PulseShape} (h : S.duration = S'.duration) :
+  |S.area - S'.area| ≤ S.mismatch S'
+```
+
+Hypotheses:
+
+- `h : S.duration = S'.duration`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.norm_turn_sub_le_mismatch`
+
+**Two pulses of different shapes and two detunings**: the turns differ by at most the mismatch of the pulses, and by the difference of the
+detunings times the duration.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.norm_turn_sub_le_mismatch
+  {S S' : PhyslibQuantumMechanics.Bragg.PulseShape} (h : S.duration = S'.duration) (Δ Δ' : ℝ) :
+  ‖S.turn Δ - S'.turn Δ'‖ ≤ |Δ - Δ'| * S.duration + S.mismatch S'
+```
+
+Hypotheses:
+
+- `h : S.duration = S'.duration`
+
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.sin_after_nonneg`
 
 ```lean
@@ -330,56 +456,11 @@ Hypotheses:
 
 - `hA : S.area = Real.pi / 2`
 
-### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime`
-
-The time `½ ∫ sin Θ dt` that says how many atoms a `π` pulse misses.
+### `PhyslibQuantumMechanics.Bragg.PulseShape.continuous_sin_before`
 
 ```lean
-def PhyslibQuantumMechanics.Bragg.PulseShape.missTime (S : PhyslibQuantumMechanics.Bragg.PulseShape) : ℝ
-```
-
-Definition:
-
-```lean
-noncomputable def missTime : ℝ := (∫ s in (0 : ℝ)..S.duration, Real.sin (S.after s)) / 2
-```
-
-### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime_nonneg`
-
-```lean
-theorem PhyslibQuantumMechanics.Bragg.PulseShape.missTime_nonneg
-  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : S.area ≤ Real.pi) : 0 ≤ S.missTime
-```
-
-Hypotheses:
-
-- `hA : S.area ≤ Real.pi`
-
-### `PhyslibQuantumMechanics.Bragg.PulseShape.norm_stay_le`
-
-**A `π` pulse of any shape misses at most the amplitude `|Δ| · missTime`.**
-
-```lean
-theorem PhyslibQuantumMechanics.Bragg.PulseShape.norm_stay_le (S : PhyslibQuantumMechanics.Bragg.PulseShape)
-  (Δ : ℝ) (hA : S.area = Real.pi) : ‖S.stay Δ S.duration‖ ≤ |Δ| * S.missTime
-```
-
-Hypotheses:
-
-- `hA : S.area = Real.pi`
-
-### `PhyslibQuantumMechanics.Bragg.PulseShape.tipArea`
-
-The area in time `∫ cos Θ(t) ∫_t^T sin Θ(s) ds dt` that gives the bias of a `π/2` pulse.
-
-```lean
-def PhyslibQuantumMechanics.Bragg.PulseShape.tipArea (S : PhyslibQuantumMechanics.Bragg.PulseShape) : ℝ
-```
-
-Definition:
-
-```lean
-noncomputable def tipArea : ℝ := ∫ t in (0 : ℝ)..S.duration, Real.cos (S.after t) * ∫ s in t..S.duration, Real.sin (S.after s)
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.continuous_sin_before
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : Continuous fun t => Real.sin (S.before t)
 ```
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.continuous_rest`
@@ -393,6 +474,106 @@ theorem PhyslibQuantumMechanics.Bragg.PulseShape.continuous_rest
 Hypotheses:
 
 - `hf : Continuous f`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.area_nonneg`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.area_nonneg
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : 0 ≤ S.area
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.exists_half`
+
+The pulse has done half of its area at some time.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.exists_half
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) :
+  ∃ x ∈ Set.Icc 0 S.duration,
+    S.before x = S.area / 2 ∧
+      (∀ t ∈ Set.Icc 0 x, min (S.before t) (S.after t) = S.before t) ∧
+        ∀ t ∈ Set.Icc x S.duration, min (S.before t) (S.after t) = S.after t
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime`
+
+**The time that says how many atoms a mirror pulse misses because of a detuning**, `½ ∫ |sin θ| dt` with the smaller one `θ` of the areas before
+and after `t`. For a `π` pulse this is `½ ∫ sin Θ dt`.
+
+```lean
+def PhyslibQuantumMechanics.Bragg.PulseShape.missTime (S : PhyslibQuantumMechanics.Bragg.PulseShape) : ℝ
+```
+
+Definition:
+
+```lean
+noncomputable def missTime : ℝ := (∫ s in (0 : ℝ)..S.duration, |Real.sin (min (S.before s) (S.after s))|) / 2
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime_nonneg`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.missTime_nonneg
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : 0 ≤ S.missTime
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime_eq`
+
+The two halves of the pulse.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.missTime_eq (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  {x : ℝ} (hx : x ∈ Set.Icc 0 S.duration)
+  (h1 : ∀ t ∈ Set.Icc 0 x, min (S.before t) (S.after t) = S.before t)
+  (h2 : ∀ t ∈ Set.Icc x S.duration, min (S.before t) (S.after t) = S.after t) :
+  2 * S.missTime =
+    (∫ (s : ℝ) in 0..x, |Real.sin (S.before s)|) +
+      ∫ (s : ℝ) in x..S.duration, |Real.sin (S.after s)|
+```
+
+Hypotheses:
+
+- `hx : x ∈ Set.Icc 0 S.duration`
+- `h1 : ∀ t ∈ Set.Icc 0 x, min (S.before t) (S.after t) = S.before t`
+- `h2 : ∀ t ∈ Set.Icc x S.duration, min (S.before t) (S.after t) = S.after t`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime_eq_of_area`
+
+For a `π` pulse both halves have the same sensitivity function.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.missTime_eq_of_area
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : S.area = Real.pi) :
+  S.missTime = (∫ (s : ℝ) in 0..S.duration, Real.sin (S.after s)) / 2
+```
+
+Hypotheses:
+
+- `hA : S.area = Real.pi`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.norm_stay_le`
+
+**A pulse of any area and shape leaves at most the amplitude `|cos(A/2)| + |Δ| · missTime` where it was.** The first part is the one on resonance,
+which vanishes for the area `A = π`.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.norm_stay_le (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  (Δ : ℝ) : ‖S.stay Δ S.duration‖ ≤ |Real.cos (S.area / 2)| + |Δ| * S.missTime
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.tipArea`
+
+The area in time `∫ |sin θ(t)| ∫_t^T |sin Θ(s)| ds dt` that gives the bias of a pulse, with the areas `θ` before and `Θ` after a time.
+
+```lean
+def PhyslibQuantumMechanics.Bragg.PulseShape.tipArea (S : PhyslibQuantumMechanics.Bragg.PulseShape) : ℝ
+```
+
+Definition:
+
+```lean
+noncomputable def tipArea : ℝ := ∫ t in (0 : ℝ)..S.duration, |Real.sin (S.before t)| * ∫ s in t..S.duration, |Real.sin (S.after s)|
+```
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.cos_after_nonneg`
 
@@ -411,25 +592,54 @@ Hypotheses:
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.PulseShape.tipArea_nonneg
-  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : S.area ≤ Real.pi / 2) : 0 ≤ S.tipArea
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : 0 ≤ S.tipArea
 ```
 
-Hypotheses:
+### `PhyslibQuantumMechanics.Bragg.PulseShape.tipArea_eq_of_area`
 
-- `hA : S.area ≤ Real.pi / 2`
-
-### `PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_le`
-
-**The bias of a `π/2` pulse of any shape is of second order in the detuning.**
+For a `π/2` pulse both functions come from the area that is left.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_le (S : PhyslibQuantumMechanics.Bragg.PulseShape)
-  (Δ : ℝ) (hA : S.area = Real.pi / 2) : |S.bias Δ| ≤ Δ ^ 2 * S.tipArea
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.tipArea_eq_of_area
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : S.area = Real.pi / 2) :
+  S.tipArea =
+    ∫ (t : ℝ) in 0..S.duration,
+      Real.cos (S.after t) * ∫ (s : ℝ) in t..S.duration, Real.sin (S.after s)
 ```
 
 Hypotheses:
 
 - `hA : S.area = Real.pi / 2`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_sub_le`
+
+**The detuning changes the bias of a pulse of any area and shape only in the second order.** On resonance the bias is `cos A`, which vanishes for
+the area `A = π/2`.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_sub_le
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (Δ : ℝ) :
+  |S.bias Δ - Real.cos S.area| ≤ Δ ^ 2 * S.tipArea
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_le`
+
+The bias of a pulse with an area close to `π/2`.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_bias_le (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  (Δ : ℝ) : |S.bias Δ| ≤ |Real.cos S.area| + Δ ^ 2 * S.tipArea
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.abs_cos_area_le`
+
+What a wrong area of a mirror pulse and of a splitting pulse leaves on resonance, from the error of the area.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.abs_cos_area_le
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) :
+  |Real.cos (S.area / 2)| ≤ |S.area - Real.pi| / 2 ∧ |Real.cos S.area| ≤ |S.area - Real.pi / 2|
+```
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.end_sub_le`
 
@@ -484,13 +694,6 @@ Definition:
 noncomputable def meanSquare : ℝ := (∫ t in (0 : ℝ)..S.duration, (t - S.centre) ^ 2 * S.strength t) / S.area
 ```
 
-### `PhyslibQuantumMechanics.Bragg.PulseShape.area_nonneg`
-
-```lean
-theorem PhyslibQuantumMechanics.Bragg.PulseShape.area_nonneg
-  (S : PhyslibQuantumMechanics.Bragg.PulseShape) : 0 ≤ S.area
-```
-
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.meanSquare_nonneg`
 
 ```lean
@@ -514,30 +717,31 @@ Hypotheses:
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.missTime_sq_le`
 
-**`missTime² ≤ (π²/8) · meanSquare`** for a `π` pulse of any shape.
+**`missTime² ≤ A(A + sin A)/8 · meanSquare`** for a pulse of any shape and any area `A ≤ 2π`, which is `π²/8` for a `π` pulse.
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.PulseShape.missTime_sq_le
-  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : S.area = Real.pi) :
-  S.missTime ^ 2 ≤ Real.pi ^ 2 / 8 * S.meanSquare
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) (hA : 0 < S.area) (hA' : S.area ≤ 2 * Real.pi) :
+  S.missTime ^ 2 ≤ S.area * (S.area + Real.sin S.area) / 8 * S.meanSquare
 ```
 
 Hypotheses:
 
-- `hA : S.area = Real.pi`
+- `hA : 0 < S.area`
+- `hA' : S.area ≤ 2 * Real.pi`
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.tipArea_le`
 
-**`tipArea ≤ (π²/8) · meanSquare`** for a `π/2` pulse of any shape.
+**`tipArea ≤ A²/2 · meanSquare`** for a pulse of any shape and any area `A`, which is `π²/8` for a `π/2` pulse.
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.PulseShape.tipArea_le (S : PhyslibQuantumMechanics.Bragg.PulseShape)
-  (hA : S.area = Real.pi / 2) : S.tipArea ≤ Real.pi ^ 2 / 8 * S.meanSquare
+  (hA0 : 0 < S.area) : S.tipArea ≤ S.area ^ 2 / 2 * S.meanSquare
 ```
 
 Hypotheses:
 
-- `hA : S.area = Real.pi / 2`
+- `hA0 : 0 < S.area`
 
 ## D. Square and Gaussian pulses
 
@@ -606,6 +810,75 @@ Hypotheses:
 - `hΩ : 0 < Ω`
 - `hT : 0 ≤ T`
 - `h : Ω * T = Real.pi / 2`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.scale`
+
+**The same shape with another strength**, as when the laser power is off by the factor `r`.
+
+```lean
+def PhyslibQuantumMechanics.Bragg.PulseShape.scale (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  {r : ℝ} (hr : 0 ≤ r) : PhyslibQuantumMechanics.Bragg.PulseShape
+```
+
+Definition:
+
+```lean
+def scale (S : PulseShape) {r : ℝ} (hr : 0 ≤ r) : PulseShape :=
+  ⟨S.duration, fun t => r * S.strength t, S.duration_nonneg, S.cont.const_mul r, fun t => mul_nonneg hr (S.nonneg t)⟩
+```
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.area_scale`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.area_scale (S : PhyslibQuantumMechanics.Bragg.PulseShape)
+  {r : ℝ} (hr : 0 ≤ r) : (S.scale hr).area = r * S.area
+```
+
+Hypotheses:
+
+- `hr : 0 ≤ r`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.isSymmetric_scale`
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.isSymmetric_scale
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) {r : ℝ} (hr : 0 ≤ r) (h : S.IsSymmetric) :
+  (S.scale hr).IsSymmetric
+```
+
+Hypotheses:
+
+- `hr : 0 ≤ r`
+- `h : S.IsSymmetric`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.meanSquare_scale`
+
+The mean square duration depends on the shape alone.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.meanSquare_scale
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) {r : ℝ} (h : 0 < r) :
+  (S.scale ⋯).meanSquare = S.meanSquare
+```
+
+Hypotheses:
+
+- `h : 0 < r`
+
+### `PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_scale`
+
+Two strengths of the same shape differ by the difference of their areas.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.PulseShape.mismatch_scale
+  (S : PhyslibQuantumMechanics.Bragg.PulseShape) {r r' : ℝ} (hr : 0 ≤ r) (hr' : 0 ≤ r') :
+  (S.scale hr).mismatch (S.scale hr') = |r - r'| * S.area
+```
+
+Hypotheses:
+
+- `hr : 0 ≤ r`
+- `hr' : 0 ≤ r'`
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.bell`
 

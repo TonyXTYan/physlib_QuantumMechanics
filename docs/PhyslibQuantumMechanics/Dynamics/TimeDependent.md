@@ -10,7 +10,7 @@ closed form.
 ## Key results
 
 * `exists_solution` : **`x' = A(t) x` has a solution for all times** and any start, if `A` is continuous and bounded.
-* `sqrt_le_integral` : a quantity whose rate is at most `2g√F` has grown to at most `√F ≤ ∫ g`.
+* `sqrt_le_add_integral`, `sqrt_le_integral` : the square root of a quantity whose rate is at most `2g√F` changes by at most `∫ g`.
 
 ## Hypotheses
 
@@ -32,10 +32,29 @@ Hypotheses:
 - `cA : Continuous A`
 - `hC : ∀ (t : ℝ), ‖A t‖ ≤ C`
 
+### `PhyslibQuantumMechanics.Dynamics.sqrt_le_add_integral`
+
+**A bound on the growth.** If `F ≥ 0` changes at a rate of at most `2g√F`, then `√F` changes by at most `∫ g`.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.sqrt_le_add_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+  (F0 : ∀ (s : ℝ), 0 ≤ F s) (dF : ∀ s ∈ Set.Icc a b, HasDerivAt F (F' s) s) (cg : Continuous g)
+  (g0 : ∀ (s : ℝ), 0 ≤ g s) (hF' : ∀ s ∈ Set.Icc a b, |F' s| ≤ 2 * g s * √(F s)) :
+  √(F a) ≤ √(F b) + ∫ (s : ℝ) in a..b, g s
+```
+
+Hypotheses:
+
+- `hab : a ≤ b`
+- `F0 : ∀ (s : ℝ), 0 ≤ F s`
+- `dF : ∀ s ∈ Set.Icc a b, HasDerivAt F (F' s) s`
+- `cg : Continuous g`
+- `g0 : ∀ (s : ℝ), 0 ≤ g s`
+- `hF' : ∀ s ∈ Set.Icc a b, |F' s| ≤ 2 * g s * √(F s)`
+
 ### `PhyslibQuantumMechanics.Dynamics.sqrt_le_integral`
 
-**A bound on the growth.** If `F ≥ 0` vanishes at the time `b` and changes at a rate of at most `2g√F`, then `√F ≤ ∫ g` at every
-earlier time.
+The same for a quantity that vanishes at the time `b`.
 
 ```lean
 theorem PhyslibQuantumMechanics.Dynamics.sqrt_le_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)

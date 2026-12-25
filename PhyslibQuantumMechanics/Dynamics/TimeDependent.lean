@@ -17,7 +17,7 @@ closed form.
 ## Key results
 
 * `exists_solution` : **`x' = A(t) x` has a solution for all times** and any start, if `A` is continuous and bounded.
-* `sqrt_le_integral` : a quantity whose rate is at most `2g√F` has grown to at most `√F ≤ ∫ g`.
+* `sqrt_le_add_integral`, `sqrt_le_integral` : the square root of a quantity whose rate is at most `2g√F` changes by at most `∫ g`.
 
 ## Hypotheses
 
@@ -121,11 +121,10 @@ theorem exists_solution [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (cA : Cont
 
 end Existence
 
-/-- **A bound on the growth.** If `F ≥ 0` vanishes at the time `b` and changes at a rate of at most `2g√F`, then `√F ≤ ∫ g` at every
-earlier time. -/
-theorem sqrt_le_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (F0 : ∀ s, 0 ≤ F s) (dF : ∀ s ∈ Icc a b, HasDerivAt F (F' s) s)
-    (cg : Continuous g) (g0 : ∀ s, 0 ≤ g s) (hF' : ∀ s ∈ Icc a b, |F' s| ≤ 2 * g s * Real.sqrt (F s)) (hb : F b = 0) :
-    Real.sqrt (F a) ≤ ∫ s in a..b, g s := by
+/-- **A bound on the growth.** If `F ≥ 0` changes at a rate of at most `2g√F`, then `√F` changes by at most `∫ g`. -/
+theorem sqrt_le_add_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (F0 : ∀ s, 0 ≤ F s) (dF : ∀ s ∈ Icc a b, HasDerivAt F (F' s) s)
+    (cg : Continuous g) (g0 : ∀ s, 0 ≤ g s) (hF' : ∀ s ∈ Icc a b, |F' s| ≤ 2 * g s * Real.sqrt (F s)) :
+    Real.sqrt (F a) ≤ Real.sqrt (F b) + ∫ s in a..b, g s := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   have pos : ∀ s, 0 < F s + ε ^ 2 := fun s => by have := F0 s; positivity
   obtain ⟨h, hh⟩ : ∃ h : ℝ → ℝ, h = fun s => Real.sqrt (F s + ε ^ 2) - ∫ u in s..b, g u := ⟨_, rfl⟩
@@ -146,10 +145,22 @@ theorem sqrt_le_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (F0 
     rw [← sub_neg_eq_add, sub_nonneg, le_div_iff₀ (by positivity)]
     linarith
   have h1 := mono (left_mem_Icc.2 hab) (right_mem_Icc.2 hab) hab
-  have h2 : h b = ε := by rw [hh]; simp [hb, Real.sqrt_sq hε.le]
+  have h2 : h b ≤ Real.sqrt (F b) + ε := by
+    rw [hh]
+    simp only [intervalIntegral.integral_same, sub_zero]
+    refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
+    have := Real.sq_sqrt (F0 b)
+    linarith [mul_nonneg (Real.sqrt_nonneg (F b)) hε.le, add_sq (Real.sqrt (F b)) ε]
   have h3 : Real.sqrt (F a) ≤ Real.sqrt (F a + ε ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg ε])
-  rw [h2, hh] at h1
-  dsimp only at h1
+  have h4 := h1.trans h2
+  rw [hh] at h4
+  dsimp only at h4
   linarith
+
+/-- The same for a quantity that vanishes at the time `b`. -/
+theorem sqrt_le_integral {F F' g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (F0 : ∀ s, 0 ≤ F s) (dF : ∀ s ∈ Icc a b, HasDerivAt F (F' s) s)
+    (cg : Continuous g) (g0 : ∀ s, 0 ≤ g s) (hF' : ∀ s ∈ Icc a b, |F' s| ≤ 2 * g s * Real.sqrt (F s)) (hb : F b = 0) :
+    Real.sqrt (F a) ≤ ∫ s in a..b, g s := by
+  simpa [hb] using sqrt_le_add_integral hab F0 dF cg g0 hF'
 
 end PhyslibQuantumMechanics.Dynamics
