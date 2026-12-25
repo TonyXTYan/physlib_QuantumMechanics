@@ -5,9 +5,13 @@ import PhyslibQuantumMechanics.Dynamics.Rabi
 import PhyslibQuantumMechanics.Dynamics.SpinPrecession
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
+import PhyslibQuantumMechanics.ManyParticles.Bunching
+import PhyslibQuantumMechanics.ManyParticles.FockSpace
+import PhyslibQuantumMechanics.ManyParticles.Modes
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
 import PhyslibQuantumMechanics.Nonlocality.BellPulses
 import PhyslibQuantumMechanics.Nonlocality.CHSH
+import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
 import PhyslibQuantumMechanics.OneDimension.InfiniteSquareWell

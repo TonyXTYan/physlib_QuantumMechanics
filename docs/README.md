@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-762 theorems and 154 definitions (with structures and instances) in
-33 files.
+862 theorems and 185 definitions (with structures and instances) in
+37 files.
 
 **How to find something**
 
@@ -48,12 +48,16 @@ they are out of date.
 
 `ManyParticles/`
 
+- [Boson bunching and fermion antibunching to every order](PhyslibQuantumMechanics/ManyParticles/Bunching.md): `PhyslibQuantumMechanics.ManyParticles.Bunching`, 15 theorems, 3 definitions
+- [Fock space for bosons and fermions](PhyslibQuantumMechanics/ManyParticles/FockSpace.md): `PhyslibQuantumMechanics.ManyParticles.FockSpace`, 28 theorems, 18 definitions
+- [Boson and fermion modes](PhyslibQuantumMechanics/ManyParticles/Modes.md): `PhyslibQuantumMechanics.ManyParticles.Modes`, 44 theorems, 5 definitions
 - [Two identical particles](PhyslibQuantumMechanics/ManyParticles/TwoIdentical.md): `PhyslibQuantumMechanics.ManyParticles.TwoIdentical`, 9 theorems, 2 definitions
 
 `Nonlocality/`
 
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 
 `OneDimension/`
 
