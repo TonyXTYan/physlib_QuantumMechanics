@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1237 theorems and 280 definitions (with structures and instances) in
-50 files.
+1268 theorems and 287 definitions (with structures and instances) in
+52 files.
 
 **How to find something**
 
@@ -68,7 +68,9 @@ they are out of date.
 `Nonlocality/`
 
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
+- [Stability of coincidence correlations under amplitude errors](PhyslibQuantumMechanics/Nonlocality/BellStability.md): `PhyslibQuantumMechanics.Nonlocality.BellStability`, 8 theorems, 0 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 
 `OneDimension/`

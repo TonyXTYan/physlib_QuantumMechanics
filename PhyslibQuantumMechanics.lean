@@ -22,7 +22,9 @@ import PhyslibQuantumMechanics.ManyParticles.ThermalState
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
 import PhyslibQuantumMechanics.ManyParticles.Wick
 import PhyslibQuantumMechanics.Nonlocality.BellPulses
+import PhyslibQuantumMechanics.Nonlocality.BellStability
 import PhyslibQuantumMechanics.Nonlocality.CHSH
+import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
