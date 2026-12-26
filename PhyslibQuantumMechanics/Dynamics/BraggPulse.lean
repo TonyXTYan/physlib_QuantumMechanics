@@ -19,7 +19,8 @@ Hamiltonian is
 
 with two-photon Rabi frequency `Ω` and detuning `Δ`. This file solves it for every initial state.
 How good the two-state restriction is, is the subject of
-`PhyslibQuantumMechanics.Dynamics.BraggLadder`.
+`PhyslibQuantumMechanics.Dynamics.BraggLadder`, and `PhyslibQuantumMechanics.Dynamics.TwoBeams`
+derives `Ω`, `Δ` and `φ` from the two beams and an excited state.
 
 ## Key results
 

@@ -42,7 +42,7 @@ not an assumption.
 ## Hypotheses
 
 One-dimensional lattice at rest, with the internal excited state already eliminated (that is what
-makes the light a potential `ħΩ cos(Kx + φ)`); constant `Ω` and `φ` during the pulse; no
+makes the light a potential `ħΩ cos(Kx + φ)`, see `PhyslibQuantumMechanics.Dynamics.ExcitedState`); constant `Ω` and `φ` during the pulse; no
 interactions between atoms; one momentum class `k₀` (each class is treated separately, with its own
 `Δ`). The theorems are about every solution of the ladder equations in `ℓ²(ℤ)`; that a solution
 exists for each initial state (a bounded perturbation of a self-adjoint operator) is standard and
