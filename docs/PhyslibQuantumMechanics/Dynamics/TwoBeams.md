@@ -26,7 +26,7 @@ and with the light shift `(Ω₁² + Ω₂²)/(4D)`, which is the same for both 
 
 ## Hypotheses
 
-Those of `ExcitedState`, plane waves of constant strength during the pulse, and only the two resonant momenta of the ground state. `BraggLadder` bounds what the other ones do.
+Those of `ExcitedState`, plane waves of constant strength during the pulse, and only the two resonant momenta of the ground state. `LightLadder` has all of them.
 
 ### `PhyslibQuantumMechanics.Bragg.GroundPair`
 

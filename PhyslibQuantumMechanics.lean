@@ -2,6 +2,7 @@ import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
+import PhyslibQuantumMechanics.Dynamics.LightLadder
 import PhyslibQuantumMechanics.Dynamics.PulseSensitivity
 import PhyslibQuantumMechanics.Dynamics.Rabi
 import PhyslibQuantumMechanics.Dynamics.ShapedPulse
