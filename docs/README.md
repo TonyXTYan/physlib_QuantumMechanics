@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1288 theorems and 295 definitions (with structures and instances) in
-59 files.
+1296 theorems and 295 definitions (with structures and instances) in
+60 files.
 
 **How to find something**
 
@@ -37,6 +37,7 @@ they are out of date.
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
+- [A Bragg splitter with errors in strength, phase and detuning](PhyslibQuantumMechanics/Dynamics/BraggSplitter.md): `PhyslibQuantumMechanics.Dynamics.BraggSplitter`, 8 theorems, 0 definitions
 - [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition

@@ -1,5 +1,6 @@
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
+import PhyslibQuantumMechanics.Dynamics.BraggSplitter
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
