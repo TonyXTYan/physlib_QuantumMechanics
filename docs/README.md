@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1274 theorems and 287 definitions (with structures and instances) in
-55 files.
+1288 theorems and 295 definitions (with structures and instances) in
+59 files.
 
 **How to find something**
 
@@ -42,8 +42,12 @@ they are out of date.
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
 - [Cutting off the Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderCutoff.md): `PhyslibQuantumMechanics.Dynamics.LadderCutoff`, 17 theorems, 6 definitions
 - [Existence on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LadderExistence`, 9 theorems, 1 definition
+- [The size of the finite ladder generator](PhyslibQuantumMechanics/Dynamics/LadderGenerator.md): `PhyslibQuantumMechanics.Dynamics.LadderGenerator`, 2 theorems, 0 definitions
+- [Fixed-point rounding after a Taylor step](PhyslibQuantumMechanics/Dynamics/LadderRounding.md): `PhyslibQuantumMechanics.Dynamics.LadderRounding`, 4 theorems, 3 definitions
+- [Taylor time steps for a finite Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderTimeStep.md): `PhyslibQuantumMechanics.Dynamics.LadderTimeStep`, 3 theorems, 2 definitions
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
 - [Existence and uniqueness for an atom on two infinite momentum ladders](PhyslibQuantumMechanics/Dynamics/LightLadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LightLadderExistence`, 4 theorems, 0 definitions
+- [Time integration of a square Bragg mirror pulse](PhyslibQuantumMechanics/Dynamics/MirrorIntegration.md): `PhyslibQuantumMechanics.Dynamics.MirrorIntegration`, 5 theorems, 3 definitions
 - [Comparing two finite Bragg ladders](PhyslibQuantumMechanics/Dynamics/NestedCutoff.md): `PhyslibQuantumMechanics.Dynamics.NestedCutoff`, 2 theorems, 0 definitions
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
