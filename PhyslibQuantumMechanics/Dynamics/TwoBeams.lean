@@ -27,7 +27,7 @@ and with the light shift `(Ω₁² + Ω₂²)/(4D)`, which is the same for both 
 * `LambdaAtom` : the equations of motion of the five amplitudes in the light.
 * `LambdaAtom.excitedAtom` : they are those of `ExcitedState`.
 * `LambdaAtom.norm_sub_pulse_le` : **the ground state after the time `t` is `pulse (Ω₁Ω₂/2D)` applied to the start**, up to the phases of free flight and the light shift, with an error of
-  the order `1/D` for a given two-photon coupling.
+  the order `1/D` for a given two-photon coupling. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
 
 ## Hypotheses
 
@@ -153,14 +153,15 @@ end Coupling
 
 /-- **The equations of motion of the atom in the light of two beams**, in the rotating-wave approximation and during the time `T`. `c 0` and `c 1` are the amplitudes of the ground state with the momenta `p` and
 `p + ħ(k₁ - k₂)`, and `E` their energies over `ħ`. `x 0`, `x 1` and `x 2` are those of the excited state with the momenta `p + ħk₁`, `p + ħk₂` and `p + ħ(2k₁ - k₂)`, and `F` their energies over `ħ`,
-the kinetic energy and the energy of the excited state together. -/
-structure LambdaAtom (Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ) (T : ℝ) (c : Fin 2 → ℝ → ℂ) (x : Fin 3 → ℝ → ℂ) : Prop where
+the kinetic energy and the energy of the excited state together. `Γ` is the rate at which an excited atom emits; such an atom is counted as lost. -/
+structure LambdaAtom (Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ) (T : ℝ) (c : Fin 2 → ℝ → ℂ) (x : Fin 3 → ℝ → ℂ) : Prop where
   c₀ : ∀ t ∈ Icc 0 T, HasDerivAt (c 0) (-(I * (E 0 * c 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (-(φ₁ - ω₁ * t)) * x 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (-(φ₂ - ω₂ * t)) * x 1 t))) t
   c₁ : ∀ t ∈ Icc 0 T, HasDerivAt (c 1) (-(I * (E 1 * c 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (-(φ₂ - ω₂ * t)) * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (-(φ₁ - ω₁ * t)) * x 2 t))) t
-  x₀ : ∀ t ∈ Icc 0 T, HasDerivAt (x 0) (-(I * (F 0 * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 1 t))) t
-  x₁ : ∀ t ∈ Icc 0 T, HasDerivAt (x 1) (-(I * (F 1 * x 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 0 t))) t
-  x₂ : ∀ t ∈ Icc 0 T, HasDerivAt (x 2) (-(I * (F 2 * x 2 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 1 t))) t
+  x₀ : ∀ t ∈ Icc 0 T, HasDerivAt (x 0) (-(I * ((F 0 - Γ / 2 * I) * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 1 t))) t
+  x₁ : ∀ t ∈ Icc 0 T, HasDerivAt (x 1) (-(I * ((F 1 - Γ / 2 * I) * x 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 0 t))) t
+  x₂ : ∀ t ∈ Icc 0 T, HasDerivAt (x 2) (-(I * ((F 2 - Γ / 2 * I) * x 2 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 1 t))) t
   start : ∀ k, x k 0 = 0
+  decay : 0 ≤ Γ
 
 /-- The slope of an amplitude with a phase that turns. -/
 lemma hasDerivAt_turning {c : ℝ → ℂ} {c' : ℂ} {t : ℝ} (α : ℝ) (h : HasDerivAt c c' t) : HasDerivAt (fun s => ph (α * s) * c s) (I * α * (ph (α * t) * c t) + ph (α * t) * c') t := by
@@ -175,15 +176,16 @@ lemma hasDerivAt_vector {n : ℕ} {f : Fin n → ℝ → ℂ} {f' : Fin n → �
 
 namespace LambdaAtom
 
-variable {Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ} {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
+variable {Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ} {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
 
-/-- **In the frame that turns with the energies they are the equations of `ExcitedState`.** `D` is the detuning of the light, and `ν` bounds how much the detunings of the four steps differ from it. -/
-theorem excitedAtom (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) {D ν : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν)
+/-- **In the frame that turns with the energies they are the equations of `ExcitedState`,** with `z = D + iΓ/2`. `D` is the detuning of the light, and `ν` bounds how much the detunings of the four steps differ from it. -/
+theorem excitedAtom (h : LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) {D ν : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν)
     (h3 : |D + F 2 - E 1 - ω₁| ≤ ν) :
     ExcitedAtom (beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁))
-      (beamsSlope Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁)) D ((|Ω₁| + |Ω₂|) / 2) ν T
+      (beamsSlope Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁)) (D + Γ / 2 * I) ((|Ω₁| + |Ω₂|) / 2) ν T
       (fun t => WithLp.toLp 2 fun i => ph (E i * t) * c i t) (fun t => WithLp.toLp 2 fun k => ph ((D + F k) * t) * x k t) where
-  detuned := hD
+  detuned := fun h => hD (by simpa using congrArg Complex.re h)
+  decay := by have := h.decay; simp; linarith
   w_nonneg := by positivity
   ν_nonneg := (abs_nonneg _).trans h0
   ground t ht := by
@@ -231,12 +233,13 @@ theorem excitedAtom (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c 
     ext k; simp [h.start k]
 
 /-- **The pulse of `BraggPulse` from the light.** After the time `t` the ground state is the pulse with the two-photon coupling `Ω₁Ω₂/(2D)`, the phase `φ₁ - φ₂` and the detuning `ω₁ - ω₂ - (E 1 - E 0)`, applied to the start.
-Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`. -/
-theorem norm_sub_pulse_le (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0) (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν)
+Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`. The
+part with `Γ` is from spontaneous emission. -/
+theorem norm_sub_pulse_le (h : LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0) (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν)
     (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν) {t : ℝ} (ht : t ∈ Icc 0 T) (hw : w = (|Ω₁| + |Ω₂|) / 2) (hs : s = (ν + w ^ 2 / |D|) * t) (hδ : δ = ω₁ - ω₂ - (E 1 - E 0))
     {q : State} (hq : q = pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t *ᵥ ![c 0 0, c 1 0]) :
     ‖(!₂[c 0 t - ph (-((E 0 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) - δ / 2) * t)) * q 0, c 1 t - ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + δ / 2) * t)) * q 1] : GroundPair)‖ ≤
-      (w / |D|) ^ 2 * ((1 + s) * (2 + s)) * ‖(!₂[c 0 0, c 1 0] : GroundPair)‖ := by
+      (w / |D|) ^ 2 * ((1 + s) * (2 + s) + Γ * t / 2) * ‖(!₂[c 0 0, c 1 0] : GroundPair)‖ := by
   have Dc : (D : ℂ) ≠ 0 := by exact_mod_cast hD
   have R0 : (Ω₁ * Ω₂ / (2 * D)) ^ 2 + δ ^ 2 ≠ 0 := by
     have : 0 < (Ω₁ * Ω₂ / (2 * D)) ^ 2 := by positivity
@@ -246,9 +249,11 @@ theorem norm_sub_pulse_le (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E 
   have du : ∀ r, HasDerivAt u (gen 1 (ham 1 (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂)) (u r)) r := fun r => by rw [hu]; exact hasDerivAt_pulse _ one_ne_zero R0 _ r
   obtain ⟨S, hS⟩ : ∃ S, S = (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) := ⟨_, rfl⟩
   have Sc : (S : ℂ) = (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) := by rw [hS]; push_cast; rfl
-  have dG : ∀ r ∈ Icc 0 T, HasDerivAt (fun r => WithLp.toLp 2 fun i => ph (![-S + δ / 2, -S - δ / 2] i * r) * u r i : ℝ → GroundPair)
+  obtain ⟨G, hG⟩ : ∃ G : ℝ → GroundPair, G = fun r => WithLp.toLp 2 fun i => ph (![-S + δ / 2, -S - δ / 2] i * r) * u r i := ⟨_, rfl⟩
+  have dG : ∀ r ∈ Icc 0 T, HasDerivAt G
       (-(I • (D : ℂ)⁻¹ • ContinuousLinearMap.adjoint (beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁) r)
-        (beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁) r (WithLp.toLp 2 fun i => ph (![-S + δ / 2, -S - δ / 2] i * r) * u r i)))) r := fun r _ => by
+        (beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁) r (G r)))) r := fun r _ => by
+    rw [hG]
     have p : ∀ a b c d : ℝ, a + b = c + d → ph a * ph b = ph c * ph d := fun a b c d h => by rw [← ph_add, ← ph_add, h]
     have v := hasDerivAt_pi.1 (du r)
     have k0 := hasDerivAt_turning (-S + δ / 2) (v 0)
@@ -266,10 +271,51 @@ theorem norm_sub_pulse_le (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E 
       push_cast
       linear_combination (-(I * (Ω₁ * Ω₂ / (4 * D) : ℂ) * u r 0)) * q1 + (-(I * ph ((-S - δ / 2) * r) * u r 1)) * Sc
   have u0 : u 0 = ![c 0 0, c 1 0] := by rw [hu]; simp
-  have k := at'.norm_ground_sub_le dG (by ext i; fin_cases i <;> simp [u0]) ht
-  rw [← hw, ← hs] at k
+  have G0 : G 0 = WithLp.toLp 2 fun i => ph (E i * 0) * c i 0 := by rw [hG]; ext i; fin_cases i <;> simp [u0]
+  have D0 : 0 < |D| := abs_pos.2 hD
+  have Dz : |D| ≤ ‖(D + Γ / 2 * I : ℂ)‖ := by simpa using Complex.abs_re_le_norm (D + Γ / 2 * I)
+  have z0 : (D + Γ / 2 * I : ℂ) ≠ 0 := at'.detuned
+  have w0 : 0 ≤ w := by rw [hw]; positivity
+  have Γ0 := h.decay
+  have ν0 := at'.ν_nonneg
+  set W := beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂) (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁) with hW
+  rw [← hw] at at'
+  have GG : ∀ r ∈ Icc 0 T, ‖ContinuousLinearMap.adjoint (W r) (W r (G r))‖ ≤ w ^ 2 * ‖G 0‖ := fun r hr => by
+    have g1 : ‖G r‖ ≤ ‖G 0‖ := by
+      have k := norm_le_of_source (y := G) (s := fun _ => 0) (A := fun r => -((D : ℂ)⁻¹ • (ContinuousLinearMap.adjoint (W r) ∘L W r))) (ε := 0) le_rfl
+        (fun r hr => (dG r hr).congr_deriv (by simp)) (fun r _ => ?_) (fun _ _ => by simp) hr
+      · simpa using k
+      · have q : inner ℂ (G r) ((-((D : ℂ)⁻¹ • (ContinuousLinearMap.adjoint (W r) ∘L W r))) (G r)) = ((-(D⁻¹ * ‖W r (G r)‖ ^ 2) : ℝ) : ℂ) := by
+          simp only [neg_apply, smul_apply, ContinuousLinearMap.comp_apply]
+          rw [inner_neg_right, inner_smul_right, ContinuousLinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K]
+          push_cast; rfl
+        rw [q, Complex.ofReal_im]
+    have a1 : ‖ContinuousLinearMap.adjoint (W r)‖ ≤ w := by rw [LinearIsometryEquiv.norm_map]; exact at'.le r hr
+    calc _ ≤ w * (w * ‖G 0‖) := ((ContinuousLinearMap.adjoint (W r)).le_opNorm _).trans (mul_le_mul a1 (((W r).le_opNorm _).trans (mul_le_mul (at'.le r hr) g1 (norm_nonneg _) w0)) (norm_nonneg _) w0)
+      _ = _ := by ring
+  have k := at'.norm_ground_sub_le_of_source (G := G) (r := fun r => (I * ((D : ℂ)⁻¹ - (D + Γ / 2 * I : ℂ)⁻¹)) • ContinuousLinearMap.adjoint (W r) (W r (G r)))
+    (ρ := Γ / 2 / |D| ^ 2 * (w ^ 2 * ‖G 0‖)) (fun r hr => (dG r hr).congr_deriv (by module)) (fun r hr => ?_) G0 ht
+  swap
+  · have e1 : (D : ℂ)⁻¹ - (D + Γ / 2 * I : ℂ)⁻¹ = (D : ℂ)⁻¹ * (D + Γ / 2 * I : ℂ)⁻¹ * ((Γ / 2 : ℝ) * I) := by
+      have g : ∀ a b : ℂ, a ≠ 0 → b ≠ 0 → a⁻¹ - b⁻¹ = a⁻¹ * b⁻¹ * (b - a) := fun a b ha hb => by field_simp
+      rw [g _ _ Dc z0]; congr 1; push_cast; ring
+    have e2 : ‖I * ((D : ℂ)⁻¹ - (D + Γ / 2 * I : ℂ)⁻¹)‖ ≤ Γ / 2 / |D| ^ 2 := by
+      rw [e1, norm_mul, norm_mul, norm_mul, norm_mul, norm_inv, norm_inv, Complex.norm_I, one_mul, mul_one, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg (by positivity : 0 ≤ Γ / 2)]
+      calc _ ≤ |D|⁻¹ * |D|⁻¹ * (Γ / 2) := by gcongr
+        _ = _ := by field_simp
+    rw [norm_smul]
+    exact mul_le_mul e2 (GG r hr) (norm_nonneg _) (by positivity)
+  have k2 : ‖(WithLp.toLp 2 fun i => ph (E i * t) * c i t : GroundPair) - G t‖ ≤ (w / |D|) ^ 2 * ((1 + s) * (2 + s) + Γ * t / 2) * ‖G 0‖ := by
+    have t0 := ht.1
+    have nG : ‖(WithLp.toLp 2 fun i => ph (E i * 0) * c i 0 : GroundPair)‖ = ‖G 0‖ := by rw [G0]
+    refine k.trans ?_
+    simp only [nG]
+    calc _ ≤ (w / |D|) ^ 2 * ((1 + (ν + w ^ 2 / |D|) * t) * (2 + (ν + w ^ 2 / |D|) * t)) * ‖G 0‖ + Γ / 2 / |D| ^ 2 * (w ^ 2 * ‖G 0‖) * t := by gcongr
+      _ = _ := by rw [← hs]; field_simp
   have ut : u t = q := by rw [hu, hq]
-  refine le_trans (le_of_eq ?_) (k.trans (le_of_eq ?_))
+  rw [hG] at k2
+  refine le_trans (le_of_eq ?_) (k2.trans (le_of_eq ?_))
   · rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Fin.sum_univ_two]
     have n : ∀ (a b : ℝ) (y z : ℂ), ‖y - ph (-((a + S - b) * t)) * z‖ = ‖ph (a * t) * y - ph ((-S + b) * t) * z‖ := fun a b y z => by
       have : ph (a * t) * y - ph ((-S + b) * t) * z = ph (a * t) * (y - ph (-((a + S - b) * t)) * z) := by
@@ -278,11 +324,11 @@ theorem norm_sub_pulse_le (h : LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E 
     have n0 := n (E 0) (δ / 2) (c 0 t) (q 0)
     have n1 := n (E 1) (-(δ / 2)) (c 1 t) (q 1)
     rw [sub_neg_eq_add, ← sub_eq_add_neg] at n1
-    rw [← hS, ut]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, PiLp.sub_apply]
+    rw [← hS]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, PiLp.sub_apply, ut]
     rw [n0, n1]
   · congr 2
-    ext i; fin_cases i <;> simp
+    ext i; fin_cases i <;> simp [u0]
 
 end LambdaAtom
 
