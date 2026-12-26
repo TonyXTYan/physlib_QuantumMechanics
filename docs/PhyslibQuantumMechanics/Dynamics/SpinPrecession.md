@@ -289,7 +289,7 @@ Hypotheses:
 `H = (ħω/2) n·σ` with `n` tilted by `δ` from `z` in the direction `φ`.
 
 ```lean
-def PhyslibQuantumMechanics.SpinPrecession.tiltedHam (ħ ω δ φ : ℝ) :
+def PhyslibQuantumMechanics.SpinPrecession.tiltedHam (ħ ω «δ» φ : ℝ) :
   PhyslibQuantumMechanics.SpinHalf.State →L[ℂ] PhyslibQuantumMechanics.SpinHalf.State
 ```
 
@@ -303,8 +303,8 @@ noncomputable def tiltedHam (ħ ω δ φ : ℝ) : State →L[ℂ] State :=
 ### `PhyslibQuantumMechanics.SpinPrecession.tilted_unit`
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.tilted_unit (δ φ : ℝ) :
-  (Real.sin δ * Real.cos φ) ^ 2 + (Real.sin δ * Real.sin φ) ^ 2 + Real.cos δ ^ 2 = 1
+theorem PhyslibQuantumMechanics.SpinPrecession.tilted_unit («δ» φ : ℝ) :
+  (Real.sin «δ» * Real.cos φ) ^ 2 + (Real.sin «δ» * Real.sin φ) ^ 2 + Real.cos «δ» ^ 2 = 1
 ```
 
 ### `PhyslibQuantumMechanics.SpinPrecession.energy_weights`
@@ -313,17 +313,18 @@ theorem PhyslibQuantumMechanics.SpinPrecession.tilted_unit (δ φ : ℝ) :
 probabilities `cos²(δ/2)` and `sin²(δ/2)`.
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.energy_weights (ħ ω δ φ : ℝ) :
-  (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ)
-        (PhyslibQuantumMechanics.SpinHalf.up δ φ) =
-      ↑(ħ * (ω / 2)) • PhyslibQuantumMechanics.SpinHalf.up δ φ ∧
-    (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ)
-          (PhyslibQuantumMechanics.SpinHalf.down δ φ) =
-        ↑(-(ħ * (ω / 2))) • PhyslibQuantumMechanics.SpinHalf.down δ φ ∧
-      PhyslibQuantumMechanics.SpinHalf.prob (PhyslibQuantumMechanics.SpinHalf.up δ φ) ![1, 0] =
-          Real.cos (δ / 2) ^ 2 ∧
-        PhyslibQuantumMechanics.SpinHalf.prob (PhyslibQuantumMechanics.SpinHalf.down δ φ) ![1, 0] =
-          Real.sin (δ / 2) ^ 2
+theorem PhyslibQuantumMechanics.SpinPrecession.energy_weights (ħ ω «δ» φ : ℝ) :
+  (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ)
+        (PhyslibQuantumMechanics.SpinHalf.up «δ» φ) =
+      ↑(ħ * (ω / 2)) • PhyslibQuantumMechanics.SpinHalf.up «δ» φ ∧
+    (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ)
+          (PhyslibQuantumMechanics.SpinHalf.down «δ» φ) =
+        ↑(-(ħ * (ω / 2))) • PhyslibQuantumMechanics.SpinHalf.down «δ» φ ∧
+      PhyslibQuantumMechanics.SpinHalf.prob (PhyslibQuantumMechanics.SpinHalf.up «δ» φ) ![1, 0] =
+          Real.cos («δ» / 2) ^ 2 ∧
+        PhyslibQuantumMechanics.SpinHalf.prob (PhyslibQuantumMechanics.SpinHalf.down «δ» φ)
+            ![1, 0] =
+          Real.sin («δ» / 2) ^ 2
 ```
 
 ### `PhyslibQuantumMechanics.SpinPrecession.mean_energy_tilted`
@@ -331,10 +332,10 @@ theorem PhyslibQuantumMechanics.SpinPrecession.energy_weights (ħ ω δ φ : ℝ
 `⟨H⟩ = (ħω/2) cos δ` in the state up along `z`.
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.mean_energy_tilted (ħ ω δ φ : ℝ) :
+theorem PhyslibQuantumMechanics.SpinPrecession.mean_energy_tilted (ħ ω «δ» φ : ℝ) :
   PhyslibQuantumMechanics.SpinHalf.amp ![1, 0]
-      ((PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ) ![1, 0]) =
-    ↑(ħ * ω / 2 * Real.cos δ)
+      ((PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ) ![1, 0]) =
+    ↑(ħ * ω / 2 * Real.cos «δ»)
 ```
 
 ### `PhyslibQuantumMechanics.SpinPrecession.spread_energy_tilted`
@@ -342,11 +343,11 @@ theorem PhyslibQuantumMechanics.SpinPrecession.mean_energy_tilted (ħ ω δ φ :
 `(ΔE)² = ((ħω/2) sin δ)²`: the squared length of `(H - ⟨H⟩)ψ` for up along `z`.
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.spread_energy_tilted (ħ ω δ φ : ℝ) :
+theorem PhyslibQuantumMechanics.SpinPrecession.spread_energy_tilted (ħ ω «δ» φ : ℝ) :
   PhyslibQuantumMechanics.SpinHalf.nsq
-      ((PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ) ![1, 0] -
-        ↑(ħ * ω / 2 * Real.cos δ) • ![1, 0]) =
-    (ħ * ω / 2 * Real.sin δ) ^ 2
+      ((PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ) ![1, 0] -
+        ↑(ħ * ω / 2 * Real.cos «δ») • ![1, 0]) =
+    (ħ * ω / 2 * Real.sin «δ») ^ 2
 ```
 
 ### `PhyslibQuantumMechanics.SpinPrecession.return_amplitude`
@@ -355,12 +356,12 @@ theorem PhyslibQuantumMechanics.SpinPrecession.spread_energy_tilted (ħ ω δ φ
 `cos(ωt/2) - i cos δ sin(ωt/2)`.
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.return_amplitude {ħ : ℝ} (hħ : ħ ≠ 0) (ω δ φ t : ℝ) :
+theorem PhyslibQuantumMechanics.SpinPrecession.return_amplitude {ħ : ℝ} (hħ : ħ ≠ 0) (ω «δ» φ t : ℝ) :
   PhyslibQuantumMechanics.SpinHalf.amp ![1, 0]
       ((PhyslibQuantumMechanics.Dynamics.evol ħ
-          (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ) t)
+          (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ) t)
         ![1, 0]) =
-    ↑(Real.cos (ω * t / 2)) - Complex.I * ↑(Real.cos δ) * ↑(Real.sin (ω * t / 2))
+    ↑(Real.cos (ω * t / 2)) - Complex.I * ↑(Real.cos «δ») * ↑(Real.sin (ω * t / 2))
 ```
 
 Hypotheses:
@@ -372,12 +373,12 @@ Hypotheses:
 **Return probability** `1 - sin²δ sin²(ωt/2)`.
 
 ```lean
-theorem PhyslibQuantumMechanics.SpinPrecession.return_probability {ħ : ℝ} (hħ : ħ ≠ 0) (ω δ φ t : ℝ) :
+theorem PhyslibQuantumMechanics.SpinPrecession.return_probability {ħ : ℝ} (hħ : ħ ≠ 0) (ω «δ» φ t : ℝ) :
   PhyslibQuantumMechanics.SpinHalf.prob ![1, 0]
       ((PhyslibQuantumMechanics.Dynamics.evol ħ
-          (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω δ φ) t)
+          (PhyslibQuantumMechanics.SpinPrecession.tiltedHam ħ ω «δ» φ) t)
         ![1, 0]) =
-    1 - Real.sin δ ^ 2 * Real.sin (ω * t / 2) ^ 2
+    1 - Real.sin «δ» ^ 2 * Real.sin (ω * t / 2) ^ 2
 ```
 
 Hypotheses:

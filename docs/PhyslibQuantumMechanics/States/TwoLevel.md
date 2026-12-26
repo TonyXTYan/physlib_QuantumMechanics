@@ -92,7 +92,7 @@ theorem PhyslibQuantumMechanics.TwoLevel.eigenvalue_iff (ε x y z μ : ℝ) :
 The matrix `((E₀+δ, g), (g, E₀-δ))`.
 
 ```lean
-def PhyslibQuantumMechanics.TwoLevel.realHam (E₀ δ g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ
+def PhyslibQuantumMechanics.TwoLevel.realHam (E₀ «δ» g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ
 ```
 
 Definition:
@@ -105,9 +105,9 @@ noncomputable def realHam (E₀ δ g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
 ### `PhyslibQuantumMechanics.TwoLevel.realHam_eq`
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.realHam_eq (E₀ δ g : ℝ) :
-  PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g =
-    PhyslibQuantumMechanics.TwoLevel.shifted E₀ g 0 δ
+theorem PhyslibQuantumMechanics.TwoLevel.realHam_eq (E₀ «δ» g : ℝ) :
+  PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g =
+    PhyslibQuantumMechanics.TwoLevel.shifted E₀ g 0 «δ»
 ```
 
 ### `PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper`
@@ -115,38 +115,38 @@ theorem PhyslibQuantumMechanics.TwoLevel.realHam_eq (E₀ δ g : ℝ) :
 The column `(g, W-δ)` has energy `E₀ + W`.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2)
+theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper {«δ» g W : ℝ} (hW : W ^ 2 = «δ» ^ 2 + g ^ 2)
   (E₀ : ℝ) :
-  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g).mulVec ![↑g, ↑(W - δ)] =
-    ↑(E₀ + W) • ![↑g, ↑(W - δ)]
+  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g).mulVec ![↑g, ↑(W - «δ»)] =
+    ↑(E₀ + W) • ![↑g, ↑(W - «δ»)]
 ```
 
 Hypotheses:
 
-- `hW : W ^ 2 = δ ^ 2 + g ^ 2`
+- `hW : W ^ 2 = «δ» ^ 2 + g ^ 2`
 
 ### `PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower`
 
 The column `(W-δ, -g)` has energy `E₀ - W`.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2)
+theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower {«δ» g W : ℝ} (hW : W ^ 2 = «δ» ^ 2 + g ^ 2)
   (E₀ : ℝ) :
-  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g).mulVec ![↑(W - δ), -↑g] =
-    ↑(E₀ - W) • ![↑(W - δ), -↑g]
+  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g).mulVec ![↑(W - «δ»), -↑g] =
+    ↑(E₀ - W) • ![↑(W - «δ»), -↑g]
 ```
 
 Hypotheses:
 
-- `hW : W ^ 2 = δ ^ 2 + g ^ 2`
+- `hW : W ^ 2 = «δ» ^ 2 + g ^ 2`
 
 ### `PhyslibQuantumMechanics.TwoLevel.amp_upper_lower`
 
 The two columns are orthogonal.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.amp_upper_lower (δ g W : ℝ) :
-  PhyslibQuantumMechanics.SpinHalf.amp ![↑g, ↑(W - δ)] ![↑(W - δ), -↑g] = 0
+theorem PhyslibQuantumMechanics.TwoLevel.amp_upper_lower («δ» g W : ℝ) :
+  PhyslibQuantumMechanics.SpinHalf.amp ![↑g, ↑(W - «δ»)] ![↑(W - «δ»), -↑g] = 0
 ```
 
 ### `PhyslibQuantumMechanics.TwoLevel.double_angle_coupling`

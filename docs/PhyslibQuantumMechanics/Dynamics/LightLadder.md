@@ -267,17 +267,17 @@ Hypotheses:
 The size of what stays of the ground state of the pulse, its neighbours on the ladder included.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_embed_add_chi_le {ω : ℤ → ℝ} {Ω δ : ℝ} (φ : ℝ) (hδ : 0 < δ)
-  (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
+theorem PhyslibQuantumMechanics.Bragg.norm_embed_add_chi_le {ω : ℤ → ℝ} {Ω «δ» : ℝ} (φ : ℝ) (hδ : 0 < «δ»)
+  (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
   ‖PhyslibQuantumMechanics.Bragg.embed a + PhyslibQuantumMechanics.Bragg.chi ω Ω φ a‖ ≤
-    (1 + |Ω| / (2 * δ)) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
+    (1 + |Ω| / (2 * «δ»)) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
 Hypotheses:
 
-- `hδ : 0 < δ`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hδ : 0 < «δ»`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 
 ### `PhyslibQuantumMechanics.Bragg.lightStep_support`
 
@@ -347,16 +347,16 @@ detuning `Δ` makes of it. The energies `ω` are those before the light shift `(
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.LadderAtom.norm_sub_pulse_le {ω κ : ℤ → ℝ} {D Γ Ω₁ Ω₂ φ₁ φ₂ T : ℝ}
   {g g' e e' : ℝ → ↥PhyslibQuantumMechanics.Bragg.Ladder}
-  (h : PhyslibQuantumMechanics.Bragg.LadderAtom ω κ D Γ Ω₁ Ω₂ φ₁ φ₂ T g g' e e') {Ω Δ S δ ν w : ℝ}
+  (h : PhyslibQuantumMechanics.Bragg.LadderAtom ω κ D Γ Ω₁ Ω₂ φ₁ φ₂ T g g' e e') {Ω Δ S «δ» ν w : ℝ}
   (hD : D ≠ 0) (hΩ : Ω = Ω₁ * Ω₂ / (2 * D)) (hS : S = (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D))
-  (hw : w = (|Ω₁| + |Ω₂|) / 2) (hW : Ω ^ 2 + Δ ^ 2 ≠ 0) (hδ : 0 < δ) (h0 : ω 0 + S = Δ / 2)
-  (h1 : ω 1 + S = -(Δ / 2)) (hm : δ ≤ |ω (-1) + S|) (h2 : δ ≤ |ω 2 + S|)
+  (hw : w = (|Ω₁| + |Ω₂|) / 2) (hW : Ω ^ 2 + Δ ^ 2 ≠ 0) (hδ : 0 < «δ») (h0 : ω 0 + S = Δ / 2)
+  (h1 : ω 1 + S = -(Δ / 2)) (hm : «δ» ≤ |ω (-1) + S|) (h2 : «δ» ≤ |ω 2 + S|)
   (hκ : ∀ m ∈ {-1, 0, 1, 2, 3}, |κ m| ≤ ν) {a q : PhyslibQuantumMechanics.Rabi.State}
   (g0 : g 0 = PhyslibQuantumMechanics.Bragg.embed a) (e0 : e 0 = 0) {t : ℝ} (ht : t ∈ Set.Icc 0 T)
   (hq : q = (PhyslibQuantumMechanics.Bragg.pulse Ω Δ (φ₁ - φ₂) t).mulVec a) :
   ‖WithLp.toLp 2 (g t - PhyslibQuantumMechanics.Bragg.embed q, e t)‖ ≤
-    (|Ω| / δ * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) +
-        w / |D| * (1 + |Ω| / (2 * δ)) * (2 + t * (√(Ω ^ 2 + Δ ^ 2) / 2 + ν + Γ / 2))) *
+    (|Ω| / «δ» * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) +
+        w / |D| * (1 + |Ω| / (2 * «δ»)) * (2 + t * (√(Ω ^ 2 + Δ ^ 2) / 2 + ν + Γ / 2))) *
       ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
@@ -368,11 +368,11 @@ Hypotheses:
 - `hS : S = (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D)`
 - `hw : w = (|Ω₁| + |Ω₂|) / 2`
 - `hW : Ω ^ 2 + Δ ^ 2 ≠ 0`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `h0 : ω 0 + S = Δ / 2`
 - `h1 : ω 1 + S = -(Δ / 2)`
-- `hm : δ ≤ |ω (-1) + S|`
-- `h2 : δ ≤ |ω 2 + S|`
+- `hm : «δ» ≤ |ω (-1) + S|`
+- `h2 : «δ» ≤ |ω 2 + S|`
 - `hκ : ∀ m ∈ {-1, 0, 1, 2, 3}, |κ m| ≤ ν`
 - `g0 : g 0 = PhyslibQuantumMechanics.Bragg.embed a`
 - `e0 : e 0 = 0`
