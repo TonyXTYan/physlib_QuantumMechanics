@@ -26,7 +26,9 @@ not an assumption.
 
     `‖ψ(t) - pulse(t) ψ(0)‖ ≤ (|Ω|/δ) (1 + t √(3Ω² + Δ²)/4) ‖ψ(0)‖`.
 
-  So the error is of order `Ω/δ` for a pulse of fixed area `Ωt`.
+  Here the common kinetic energy `C = ħ²(K²/4 + κ²)/(2m)` has been subtracted. The state in this
+  comparison is `exp(iCt/ħ) ψ_phys(t)`. At fixed pulse area the bound is of order `|Ω|/δ`
+  when `|Δ/Ω|` stays bounded, including resonance.
 * `leakage_le` : the total population outside `|0⟩, |1⟩` is at most the square of that bound.
 * `norm_sub_pulse_le_of_pi` : on resonance, for pulse area `|Ω| t ≤ π`, the bound is
   `(|Ω|/δ)(1 + π√3/4)`.
@@ -37,9 +39,8 @@ One-dimensional lattice at rest, with the internal excited state already elimina
 makes the light a potential `ħΩ cos(Kx + φ)`, see `PhyslibQuantumMechanics.Dynamics.ExcitedState`, and
 `PhyslibQuantumMechanics.Dynamics.LightLadder` for both together); constant `Ω` and `φ` during the pulse; no
 interactions between atoms; one momentum class `k₀` (each class is treated separately, with its own
-`Δ`). The theorems are about every solution of the ladder equations in `ℓ²(ℤ)`; that a solution
-exists for each initial state (a bounded perturbation of a self-adjoint operator) is standard and
-not proved here.
+`Δ`). The norm comparison uses the shifted energies. For a start on the two resonant rungs,
+`LadderExistence` supplies a strong solution and `LadderCutoff` proves uniqueness.
 
 ## A. The lattice Hamiltonian on plane waves
 
@@ -578,7 +579,7 @@ Hypotheses:
 
 **Two-level reduction of Bragg diffraction.** Let `ψ` be any solution of the infinite ladder
 equations that starts in the two resonant states, `ψ(0) = a₀|0⟩ + a₁|1⟩`. Let the resonant levels
-be at `±Δ/2` and the two neighbouring levels at least `δ` away. Then the two-level pulse is correct
+be at `±Δ/2` after subtracting the common energy and the two neighbouring frequencies have magnitude at least `δ`. Then the two-level pulse is correct
 up to `(|Ω|/δ)(1 + t√(3Ω² + Δ²)/4)`, in norm.
 
 ```lean

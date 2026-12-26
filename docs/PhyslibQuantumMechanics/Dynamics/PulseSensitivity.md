@@ -23,12 +23,13 @@ atom interferometry. The area `A` of the pulse need not be exactly `π` or `π/2
 * `PulseShape.abs_cos_area_le` : `|cos(A/2)| ≤ |A - π|/2` and `|cos A| ≤ |A - π/2|`.
 * `PulseShape.norm_turn_sub_le`, `PulseShape.norm_turn_sub_one_le` : the turn changes by at most the change of `Δ` times the duration, and from
   resonance by at most `|Δ| ∫ sin Θ dt`.
-* `PulseShape.norm_turn_sub_le_mismatch` : **two pulses of different shapes** have turns that differ by at most `∫ |Ω - Ω'| dt` more.
+* `PulseShape.norm_turn_sub_le_mismatch` : for equal durations `T` the turns differ by at most
+  `∫ |Ω - Ω'| dt + |Δ - Δ'| T`. At equal detuning only the envelope mismatch remains.
 * `PulseShape.missTime_sq_le`, `PulseShape.tipArea_le` : `missTime² ≤ A(A + sin A)/8` and `tipArea ≤ A²/2` times the mean square of the duration,
   for every shape. **Both factors are `π²/8` for the exact areas.**
 * `PulseShape.missTime_square`, `PulseShape.tipArea_square` : their values for a square pulse, `1/Ω` and `(1 - π/4)/Ω²`.
 * `PulseShape.end_sub_le_mismatch`, `PulseShape.continuous_end_scale` : **the whole pulse changes continuously with its strength and its detuning**, the
-  amplitudes by at most `½ ∫ |Ω - Ω'| dt + ½ |Δ - Δ'| T`.
+  amplitudes at equal duration `T` by at most `½ ∫ |Ω - Ω'| dt + ½ |Δ - Δ'| T`.
 * `PulseShape.scale` : the same shape with another strength. The mean square duration stays the same.
 * `PulseShape.gaussian`, `PulseShape.meanSquare_gaussian_le` : a Gaussian pulse of width `w`, cut off at any two times, has a mean square
   duration of at most `w²`.
@@ -386,7 +387,7 @@ Hypotheses:
 
 ### `PhyslibQuantumMechanics.Bragg.PulseShape.norm_turn_sub_le_mismatch`
 
-**Two pulses of different shapes and two detunings**: the turns differ by at most the mismatch of the pulses, and by the difference of the
+**Two pulses of equal duration with different shapes and detunings**. The turns differ by at most the mismatch of the pulses, and by the difference of the
 detunings times the duration.
 
 ```lean
