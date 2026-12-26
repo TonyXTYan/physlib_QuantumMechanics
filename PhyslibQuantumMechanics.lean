@@ -1,5 +1,7 @@
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
+import PhyslibQuantumMechanics.Dynamics.Dyson
+import PhyslibQuantumMechanics.Dynamics.DysonRamp
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
 import PhyslibQuantumMechanics.Dynamics.LightLadder
