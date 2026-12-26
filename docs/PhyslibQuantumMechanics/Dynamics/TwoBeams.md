@@ -22,7 +22,7 @@ and with the light shift `(Ω₁² + Ω₂²)/(4D)`, which is the same for both 
 * `LambdaAtom` : the equations of motion of the five amplitudes in the light.
 * `LambdaAtom.excitedAtom` : they are those of `ExcitedState`.
 * `LambdaAtom.norm_sub_pulse_le` : **the ground state after the time `t` is `pulse (Ω₁Ω₂/2D)` applied to the start**, up to the phases of free flight and the light shift, with an error of
-  the order `1/D` for a given two-photon coupling.
+  the order `1/D` for a given two-photon coupling. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
 
 ## Hypotheses
 
@@ -219,23 +219,24 @@ theorem PhyslibQuantumMechanics.Bragg.adjoint_beams_beams (Ω₁ Ω₂ φ₁ φ�
 
 **The equations of motion of the atom in the light of two beams**, in the rotating-wave approximation and during the time `T`. `c 0` and `c 1` are the amplitudes of the ground state with the momenta `p` and
 `p + ħ(k₁ - k₂)`, and `E` their energies over `ħ`. `x 0`, `x 1` and `x 2` are those of the excited state with the momenta `p + ħk₁`, `p + ħk₂` and `p + ħ(2k₁ - k₂)`, and `F` their energies over `ħ`,
-the kinetic energy and the energy of the excited state together.
+the kinetic energy and the energy of the excited state together. `Γ` is the rate at which an excited atom emits; such an atom is counted as lost.
 
 ```lean
-structure PhyslibQuantumMechanics.Bragg.LambdaAtom (Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ)
+structure PhyslibQuantumMechanics.Bragg.LambdaAtom (Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ)
   (T : ℝ) (c : Fin 2 → ℝ → ℂ) (x : Fin 3 → ℝ → ℂ) : Prop
 ```
 
 Definition:
 
 ```lean
-structure LambdaAtom (Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ) (T : ℝ) (c : Fin 2 → ℝ → ℂ) (x : Fin 3 → ℝ → ℂ) : Prop where
+structure LambdaAtom (Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ) (E : Fin 2 → ℝ) (F : Fin 3 → ℝ) (T : ℝ) (c : Fin 2 → ℝ → ℂ) (x : Fin 3 → ℝ → ℂ) : Prop where
   c₀ : ∀ t ∈ Icc 0 T, HasDerivAt (c 0) (-(I * (E 0 * c 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (-(φ₁ - ω₁ * t)) * x 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (-(φ₂ - ω₂ * t)) * x 1 t))) t
   c₁ : ∀ t ∈ Icc 0 T, HasDerivAt (c 1) (-(I * (E 1 * c 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (-(φ₂ - ω₂ * t)) * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (-(φ₁ - ω₁ * t)) * x 2 t))) t
-  x₀ : ∀ t ∈ Icc 0 T, HasDerivAt (x 0) (-(I * (F 0 * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 1 t))) t
-  x₁ : ∀ t ∈ Icc 0 T, HasDerivAt (x 1) (-(I * (F 1 * x 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 0 t))) t
-  x₂ : ∀ t ∈ Icc 0 T, HasDerivAt (x 2) (-(I * (F 2 * x 2 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 1 t))) t
+  x₀ : ∀ t ∈ Icc 0 T, HasDerivAt (x 0) (-(I * ((F 0 - Γ / 2 * I) * x 0 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 0 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 1 t))) t
+  x₁ : ∀ t ∈ Icc 0 T, HasDerivAt (x 1) (-(I * ((F 1 - Γ / 2 * I) * x 1 t + ((Ω₂ / 2 : ℝ) : ℂ) * ph (φ₂ - ω₂ * t) * c 0 t))) t
+  x₂ : ∀ t ∈ Icc 0 T, HasDerivAt (x 2) (-(I * ((F 2 - Γ / 2 * I) * x 2 t + ((Ω₁ / 2 : ℝ) : ℂ) * ph (φ₁ - ω₁ * t) * c 1 t))) t
   start : ∀ k, x k 0 = 0
+  decay : 0 ≤ Γ
 ```
 
 ### `PhyslibQuantumMechanics.Bragg.hasDerivAt_turning`
@@ -271,27 +272,27 @@ Hypotheses:
 
 ### `PhyslibQuantumMechanics.Bragg.LambdaAtom.excitedAtom`
 
-**In the frame that turns with the energies they are the equations of `ExcitedState`.** `D` is the detuning of the light, and `ν` bounds how much the detunings of the four steps differ from it.
+**In the frame that turns with the energies they are the equations of `ExcitedState`,** with `z = D + iΓ/2`. `D` is the detuning of the light, and `ν` bounds how much the detunings of the four steps differ from it.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.excitedAtom {Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
+theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.excitedAtom {Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
   {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
-  (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) {D ν : ℝ} (hD : D ≠ 0)
-  (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν)
-  (h3 : |D + F 2 - E 1 - ω₁| ≤ ν) :
+  (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) {D ν : ℝ}
+  (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν)
+  (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν) :
   PhyslibQuantumMechanics.Bragg.ExcitedAtom
     (PhyslibQuantumMechanics.Bragg.beams Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂)
       (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁))
     (PhyslibQuantumMechanics.Bragg.beamsSlope Ω₁ Ω₂ φ₁ φ₂ (D + F 0 - E 0 - ω₁) (D + F 0 - E 1 - ω₂)
       (D + F 1 - E 0 - ω₂) (D + F 2 - E 1 - ω₁))
-    D ((|Ω₁| + |Ω₂|) / 2) ν T
+    (↑D + ↑Γ / 2 * Complex.I) ((|Ω₁| + |Ω₂|) / 2) ν T
     (fun t => WithLp.toLp 2 fun i => PhyslibQuantumMechanics.Bragg.ph (E i * t) * c i t) fun t =>
     WithLp.toLp 2 fun k => PhyslibQuantumMechanics.Bragg.ph ((D + F k) * t) * x k t
 ```
 
 Hypotheses:
 
-- `h : PhyslibQuantumMechanics.Bragg.LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x`
+- `h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x`
 - `hD : D ≠ 0`
 - `h0 : |D + F 0 - E 0 - ω₁| ≤ ν`
 - `h1 : |D + F 0 - E 1 - ω₂| ≤ ν`
@@ -301,12 +302,13 @@ Hypotheses:
 ### `PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le`
 
 **The pulse of `BraggPulse` from the light.** After the time `t` the ground state is the pulse with the two-photon coupling `Ω₁Ω₂/(2D)`, the phase `φ₁ - φ₂` and the detuning `ω₁ - ω₂ - (E 1 - E 0)`, applied to the start.
-Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`.
+Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`. The
+part with `Γ` is from spontaneous emission.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le {Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
+theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le {Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
   {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
-  (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0)
+  (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0)
   (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν)
   (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν)
   {t : ℝ} (ht : t ∈ Set.Icc 0 T) (hw : w = (|Ω₁| + |Ω₂|) / 2) (hs : s = (ν + w ^ 2 / |D|) * t)
@@ -321,12 +323,12 @@ theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le {Ω₁ Ω₂ 
         c 1 t -
           PhyslibQuantumMechanics.Bragg.ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + δ / 2) * t)) *
             q 1]‖ ≤
-    (w / |D|) ^ 2 * ((1 + s) * (2 + s)) * ‖!₂[c 0 0, c 1 0]‖
+    (w / |D|) ^ 2 * ((1 + s) * (2 + s) + Γ * t / 2) * ‖!₂[c 0 0, c 1 0]‖
 ```
 
 Hypotheses:
 
-- `h : PhyslibQuantumMechanics.Bragg.LambdaAtom Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x`
+- `h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x`
 - `hΩ₁ : Ω₁ ≠ 0`
 - `hΩ₂ : Ω₂ ≠ 0`
 - `hD : D ≠ 0`
