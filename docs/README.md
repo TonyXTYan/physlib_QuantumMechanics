@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1384 theorems and 312 definitions (with structures and instances) in
-70 files.
+1404 theorems and 314 definitions (with structures and instances) in
+78 files.
 
 **How to find something**
 
@@ -48,14 +48,21 @@ they are out of date.
 - [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
 - [Transition bounds for an incoming energy eigenstate](PhyslibQuantumMechanics/Dynamics/IncomingState.md): `PhyslibQuantumMechanics.Dynamics.IncomingState`, 5 theorems, 0 definitions
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
+- [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
 - [Cancellation in the first Dyson correction](PhyslibQuantumMechanics/Dynamics/OscillatoryRemainder.md): `PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder`, 12 theorems, 2 definitions
 - [Phase weights from a rate bound](PhyslibQuantumMechanics/Dynamics/PhaseAverage.md): `PhyslibQuantumMechanics.Dynamics.PhaseAverage`, 5 theorems, 0 definitions
+- [Phase bounds from counts in energy windows](PhyslibQuantumMechanics/Dynamics/PhaseCounting.md): `PhyslibQuantumMechanics.Dynamics.PhaseCounting`, 2 theorems, 0 definitions
+- [Differences of integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseDifference.md): `PhyslibQuantumMechanics.Dynamics.PhaseDifference`, 2 theorems, 0 definitions
 - [Interference between integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseInterference.md): `PhyslibQuantumMechanics.Dynamics.PhaseInterference`, 7 theorems, 0 definitions
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
 - [A Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/ShapedPulse.md): `PhyslibQuantumMechanics.Dynamics.ShapedPulse`, 37 theorems, 12 definitions
 - [Normalisation of the squared sinc line shape](PhyslibQuantumMechanics/Dynamics/SincIntegral.md): `PhyslibQuantumMechanics.Dynamics.SincIntegral`, 2 theorems, 0 definitions
+- [Resolving the first Dyson error in the exact energy basis](PhyslibQuantumMechanics/Dynamics/SpectralDifference.md): `PhyslibQuantumMechanics.Dynamics.SpectralDifference`, 3 theorems, 0 definitions
+- [A spectral estimate for the first Dyson remainder](PhyslibQuantumMechanics/Dynamics/SpectralRemainder.md): `PhyslibQuantumMechanics.Dynamics.SpectralRemainder`, 5 theorems, 0 definitions
+- [The first Dyson error at large exact energy gaps](PhyslibQuantumMechanics/Dynamics/SpectralTail.md): `PhyslibQuantumMechanics.Dynamics.SpectralTail`, 2 theorems, 1 definition
 - [From a source correlation to a finite-time spectral integral](PhyslibQuantumMechanics/Dynamics/SpectralWeight.md): `PhyslibQuantumMechanics.Dynamics.SpectralWeight`, 1 theorem, 0 definitions
+- [A Dyson estimate from a bounded interval of energy shifts](PhyslibQuantumMechanics/Dynamics/SpectralWindow.md): `PhyslibQuantumMechanics.Dynamics.SpectralWindow`, 2 theorems, 0 definitions
 - [Spin precession and the rotating frame](PhyslibQuantumMechanics/Dynamics/SpinPrecession.md): `PhyslibQuantumMechanics.Dynamics.SpinPrecession`, 24 theorems, 5 definitions
 - [Stability of Schrödinger evolution](PhyslibQuantumMechanics/Dynamics/Stability.md): `PhyslibQuantumMechanics.Dynamics.Stability`, 7 theorems, 0 definitions
 - [Finite observation time at a square-root threshold](PhyslibQuantumMechanics/Dynamics/ThresholdRate.md): `PhyslibQuantumMechanics.Dynamics.ThresholdRate`, 4 theorems, 1 definition
@@ -115,6 +122,7 @@ they are out of date.
 
 - [Angular momentum from its commutators](PhyslibQuantumMechanics/Operators/AngularMomentum.md): `PhyslibQuantumMechanics.Operators.AngularMomentum`, 26 theorems, 4 definitions
 - [Commutators and shared eigenstates](PhyslibQuantumMechanics/Operators/Commutators.md): `PhyslibQuantumMechanics.Operators.Commutators`, 12 theorems, 3 definitions
+- [Summing a bound over an energy basis](PhyslibQuantumMechanics/Operators/ProjectionBound.md): `PhyslibQuantumMechanics.Operators.ProjectionBound`, 1 theorem, 0 definitions
 
 `States/`
 
