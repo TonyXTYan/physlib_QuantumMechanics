@@ -19,6 +19,8 @@ Hamiltonian drop out of the derivative of the squared distance.
 
 * `trial_error_le` bounds the distance to an exact solution by the initial error
   plus the integrated residual in units of inverse time.
+* `first_remainder_le_integral` and `first_remainder_le_of_residual` control
+  the state error by the Hamiltonian acting on the first correction.
 * `first_remainder_le` estimates the Dyson remainder using the actual size of
   the first correction throughout the interval.
 * `perturbation_le` compares two evolutions using the difference of Hamiltonians
@@ -82,14 +84,13 @@ theorem trial_error_le (hab : a ≤ b) (hH : ∀ s ∈ Icc a b, IsSelfAdjoint (H
   refine forced_le (φ := fun s => φ s - ψ s) (ħ := ħ) hab hH hr (fun s hs => ?_)
   exact ((hφ s hs).fun_sub (hψ s hs)).congr_deriv (by rw [map_sub]; abel)
 
-/-- Use the first Dyson approximation as the trial wave. If its correction
-has norm at most D over the interval, the error is at most t B D / ħ for
-an operator bound B. This retains cancellation in the first integral. -/
-theorem first_remainder_le (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H)
-    (hH : ∀ s, IsSelfAdjoint (H s)) (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s)
-    {B D : ℝ} (hB : ∀ s ∈ Icc 0 t, ‖H s‖ ≤ B)
-    (hD : ∀ s ∈ Icc 0 t, ‖Dyson.term ħ H (ψ 0) 1 s‖ ≤ D) :
-    ‖ψ t - (ψ 0 + Dyson.term ħ H (ψ 0) 1 t)‖ ≤ t * (B * D / ħ) := by
+/-- **Error of the first Dyson approximation.** Integrate the norm of
+H(s) acting on the first correction. This retains cancellation within
+the correction and allows a time-dependent bound on the residual. -/
+theorem first_remainder_le_integral (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H)
+    (hH : ∀ s, IsSelfAdjoint (H s)) (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s) :
+    ‖ψ t - (ψ 0 + Dyson.term ħ H (ψ 0) 1 t)‖ ≤
+      (∫ s in (0 : ℝ)..t, ‖H s (Dyson.term ħ H (ψ 0) 1 s)‖) / ħ := by
   let v := Dyson.term ħ H (ψ 0) 1
   let r := fun s => -(gen ħ (H s) (v s))
   have cv : Continuous v := Dyson.continuous_term cH ħ _ _
@@ -101,16 +102,37 @@ theorem first_remainder_le (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H)
   have h := trial_error_le ht (fun s _ => hH s) (fun s _ => hψ s) hd cr
   have hv : v 0 = 0 := by simp [v, Dyson.term_succ]
   rw [hv, add_zero, sub_self, norm_zero, zero_add, norm_sub_rev] at h
-  refine h.trans ?_
-  have hle (s : ℝ) (hs : s ∈ Icc 0 t) : ‖r s‖ ≤ B * D / ħ := by
-    unfold r
-    rw [norm_neg, gen, smul_apply, norm_smul, norm_neg, norm_div, Complex.norm_I,
-      Complex.norm_real, Real.norm_eq_abs, abs_of_pos hħ, one_div, inv_mul_eq_div]
-    exact div_le_div_of_nonneg_right (((H s).le_opNorm _).trans
-      (mul_le_mul (hB s hs) (hD s hs) (norm_nonneg _) ((norm_nonneg _).trans (hB s hs)))) hħ.le
+  rw [← intervalIntegral.integral_div]
+  simpa only [r, v, norm_neg, gen, smul_apply, norm_smul, norm_div, Complex.norm_I,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_pos hħ, one_div, inv_mul_eq_div] using h
+
+/-- **Residual of the first Dyson approximation.** If H(s) acting on the
+first correction has norm at most D throughout the interval, the error
+in the trial state is at most tD/ħ. This allows the second application of
+the Hamiltonian to be estimated directly. -/
+theorem first_remainder_le_of_residual (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H)
+    (hH : ∀ s, IsSelfAdjoint (H s)) (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s)
+    {D : ℝ} (hD : ∀ s ∈ Icc 0 t, ‖H s (Dyson.term ħ H (ψ 0) 1 s)‖ ≤ D) :
+    ‖ψ t - (ψ 0 + Dyson.term ħ H (ψ 0) 1 t)‖ ≤ t * (D / ħ) := by
+  refine (first_remainder_le_integral hħ ht cH hH hψ).trans ?_
+  rw [← mul_div_assoc]
+  apply div_le_div_of_nonneg_right _ hħ.le
+  have hc := (cH.clm_apply (Dyson.continuous_term cH ħ (ψ 0) 1)).norm
   simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul] using
-    intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) ht (cr.norm.intervalIntegrable _ _)
-      (continuous_const.intervalIntegrable _ _) hle
+    intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) ht (hc.intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _) hD
+
+/-- Use the first Dyson approximation as the trial wave. If its correction
+has norm at most D over the interval, the error is at most t B D / ħ for
+an operator bound B. This retains cancellation in the first integral. -/
+theorem first_remainder_le (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H)
+    (hH : ∀ s, IsSelfAdjoint (H s)) (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s)
+    {B D : ℝ} (hB : ∀ s ∈ Icc 0 t, ‖H s‖ ≤ B)
+    (hD : ∀ s ∈ Icc 0 t, ‖Dyson.term ħ H (ψ 0) 1 s‖ ≤ D) :
+    ‖ψ t - (ψ 0 + Dyson.term ħ H (ψ 0) 1 t)‖ ≤ t * (B * D / ħ) := by
+  refine first_remainder_le_of_residual hħ ht cH hH hψ (fun s hs => ?_)
+  exact ((H s).le_opNorm _).trans
+    (mul_le_mul (hB s hs) (hD s hs) (norm_nonneg _) ((norm_nonneg _).trans (hB s hs)))
 
 /-- Compare an evolution under H with one under K. The perturbation acts
 only on the wave φ evolved under K. -/

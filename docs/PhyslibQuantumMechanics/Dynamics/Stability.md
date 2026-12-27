@@ -14,6 +14,8 @@ Hamiltonian drop out of the derivative of the squared distance.
 
 * `trial_error_le` bounds the distance to an exact solution by the initial error
   plus the integrated residual in units of inverse time.
+* `first_remainder_le_integral` and `first_remainder_le_of_residual` control
+  the state error by the Hamiltonian acting on the first correction.
 * `first_remainder_le` estimates the Dyson remainder using the actual size of
   the first correction throughout the interval.
 * `perturbation_le` compares two evolutions using the difference of Hamiltonians
@@ -52,6 +54,57 @@ Hypotheses:
 - `hψ : ∀ s ∈ Set.Icc a b, HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s`
 - `hφ : ∀ s ∈ Set.Icc a b, HasDerivAt φ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (φ s) + r s) s`
 - `hr : Continuous r`
+
+### `PhyslibQuantumMechanics.Dynamics.Stability.first_remainder_le_integral`
+
+**Error of the first Dyson approximation.** Integrate the norm of
+H(s) acting on the first correction. This retains cancellation within
+the correction and allows a time-dependent bound on the residual.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Stability.first_remainder_le_integral.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {ħ t : ℝ} {H : ℝ → E →L[ℂ] E}
+  {ψ : ℝ → E} (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H) (hH : ∀ (s : ℝ), IsSelfAdjoint (H s))
+  (hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s) :
+  ‖ψ t - (ψ 0 + PhyslibQuantumMechanics.Dynamics.Dyson.term ħ H (ψ 0) 1 t)‖ ≤
+    (∫ (s : ℝ) in 0..t, ‖(H s) (PhyslibQuantumMechanics.Dynamics.Dyson.term ħ H (ψ 0) 1 s)‖) / ħ
+```
+
+Hypotheses:
+
+- `[CompleteSpace E]`
+- `hħ : 0 < ħ`
+- `ht : 0 ≤ t`
+- `cH : Continuous H`
+- `hH : ∀ (s : ℝ), IsSelfAdjoint (H s)`
+- `hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s`
+
+### `PhyslibQuantumMechanics.Dynamics.Stability.first_remainder_le_of_residual`
+
+**Residual of the first Dyson approximation.** If H(s) acting on the
+first correction has norm at most D throughout the interval, the error
+in the trial state is at most tD/ħ. This allows the second application of
+the Hamiltonian to be estimated directly.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Stability.first_remainder_le_of_residual.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {ħ t : ℝ} {H : ℝ → E →L[ℂ] E}
+  {ψ : ℝ → E} (hħ : 0 < ħ) (ht : 0 ≤ t) (cH : Continuous H) (hH : ∀ (s : ℝ), IsSelfAdjoint (H s))
+  (hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s) {D : ℝ}
+  (hD :
+    ∀ s ∈ Set.Icc 0 t, ‖(H s) (PhyslibQuantumMechanics.Dynamics.Dyson.term ħ H (ψ 0) 1 s)‖ ≤ D) :
+  ‖ψ t - (ψ 0 + PhyslibQuantumMechanics.Dynamics.Dyson.term ħ H (ψ 0) 1 t)‖ ≤ t * (D / ħ)
+```
+
+Hypotheses:
+
+- `[CompleteSpace E]`
+- `hħ : 0 < ħ`
+- `ht : 0 ≤ t`
+- `cH : Continuous H`
+- `hH : ∀ (s : ℝ), IsSelfAdjoint (H s)`
+- `hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s`
+- `hD : ∀ s ∈ Set.Icc 0 t, ‖(H s) (PhyslibQuantumMechanics.Dynamics.Dyson.term ħ H (ψ 0) 1 s)‖ ≤ D`
 
 ### `PhyslibQuantumMechanics.Dynamics.Stability.first_remainder_le`
 

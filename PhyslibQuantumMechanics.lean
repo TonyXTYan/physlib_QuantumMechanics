@@ -10,6 +10,7 @@ import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.IncomingState
 import PhyslibQuantumMechanics.Dynamics.LightLadder
+import PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder
 import PhyslibQuantumMechanics.Dynamics.PulseSensitivity
 import PhyslibQuantumMechanics.Dynamics.Rabi
 import PhyslibQuantumMechanics.Dynamics.ShapedPulse
