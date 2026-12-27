@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1265 theorems and 285 definitions (with structures and instances) in
-54 files.
+1309 theorems and 307 definitions (with structures and instances) in
+59 files.
 
 **How to find something**
 
@@ -32,6 +32,14 @@ These files are generated: do not edit them. After a change to a statement or a 
 they are out of date.
 
 **Files**
+
+`AtomicPhysics/`
+
+- [Calibration errors in a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/Calibration.md): `PhyslibQuantumMechanics.AtomicPhysics.Calibration`, 4 theorems, 1 definition
+- [From spontaneous emission to the optical Bloch equations](PhyslibQuantumMechanics/AtomicPhysics/DrivenAtom.md): `PhyslibQuantumMechanics.AtomicPhysics.DrivenAtom`, 21 theorems, 12 definitions
+- [Relaxation of a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/OpticalBloch.md): `PhyslibQuantumMechanics.AtomicPhysics.OpticalBloch`, 10 theorems, 7 definitions
+- [Rabi flopping as the zero-linewidth limit](PhyslibQuantumMechanics/AtomicPhysics/RabiLimit.md): `PhyslibQuantumMechanics.AtomicPhysics.RabiLimit`, 2 theorems, 0 definitions
+- [The transient in the integrated decay rate](PhyslibQuantumMechanics/AtomicPhysics/Transient.md): `PhyslibQuantumMechanics.AtomicPhysics.Transient`, 7 theorems, 2 definitions
 
 `Dynamics/`
 
