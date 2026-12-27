@@ -14,6 +14,8 @@ exact channel, since the cone of positive Choi matrices is closed.
 
 ## Key results
 
+* `isCompletelyPositive_exp_of_drift_gain` allows a general drift and completely
+  positive gain, including conditional dynamics with loss of trace.
 * `isCompletelyPositive_evolve` includes an untouched ancillary system of
   any finite size.
 * `posSemidef_evolve` applies to a single input, normalised or otherwise.
@@ -58,6 +60,26 @@ theorem PhyslibQuantumMechanics.Lindblad.generator_eq_drift.{u_1, u_2} {ι : Typ
 Hypotheses:
 
 - `hH : H.IsHermitian`
+
+### `PhyslibQuantumMechanics.Lindblad.isCompletelyPositive_exp_of_drift_gain`
+
+A drift on both sides and a completely positive gain generate a
+completely positive evolution for nonnegative times. This also covers
+conditional evolutions that lose trace on an observed event.
+
+```lean
+theorem PhyslibQuantumMechanics.Lindblad.isCompletelyPositive_exp_of_drift_gain.{u_1} {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] (D : Matrix ι ι ℂ →L[ℂ] Matrix ι ι ℂ) (G : Matrix ι ι ℂ)
+  (A : Matrix ι ι ℂ →L[ℂ] Matrix ι ι ℂ) (ha : MatrixMap.IsCompletelyPositive ↑A)
+  (hd : ∀ (ρ : Matrix ι ι ℂ), D ρ = G * ρ + ρ * G.conjTranspose + A ρ) {t : ℝ} (ht : 0 ≤ t) :
+  MatrixMap.IsCompletelyPositive ↑(NormedSpace.exp (↑t • D))
+```
+
+Hypotheses:
+
+- `ha : MatrixMap.IsCompletelyPositive ↑A`
+- `hd : ∀ (ρ : Matrix ι ι ℂ), D ρ = G * ρ + ρ * G.conjTranspose + A ρ`
+- `ht : 0 ≤ t`
 
 ### `PhyslibQuantumMechanics.Lindblad.isCompletelyPositive_evolve`
 
