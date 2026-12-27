@@ -17,6 +17,7 @@ import PhyslibQuantumMechanics.ManyParticles.FockSpace
 import PhyslibQuantumMechanics.ManyParticles.GaussianClusters
 import PhyslibQuantumMechanics.ManyParticles.GaussianStates
 import PhyslibQuantumMechanics.ManyParticles.Modes
+import PhyslibQuantumMechanics.ManyParticles.NormalOrdering
 import PhyslibQuantumMechanics.ManyParticles.PairedState
 import PhyslibQuantumMechanics.ManyParticles.ThermalState
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
