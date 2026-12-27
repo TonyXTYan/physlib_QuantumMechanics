@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1366 theorems and 312 definitions (with structures and instances) in
-67 files.
+1384 theorems and 312 definitions (with structures and instances) in
+70 files.
 
 **How to find something**
 
@@ -37,6 +37,7 @@ they are out of date.
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
+- [Interference between free modes in the Dyson remainder](PhyslibQuantumMechanics/Dynamics/CoherentRemainder.md): `PhyslibQuantumMechanics.Dynamics.CoherentRemainder`, 6 theorems, 0 definitions
 - [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
 - [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
@@ -48,6 +49,8 @@ they are out of date.
 - [Transition bounds for an incoming energy eigenstate](PhyslibQuantumMechanics/Dynamics/IncomingState.md): `PhyslibQuantumMechanics.Dynamics.IncomingState`, 5 theorems, 0 definitions
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
 - [Cancellation in the first Dyson correction](PhyslibQuantumMechanics/Dynamics/OscillatoryRemainder.md): `PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder`, 12 theorems, 2 definitions
+- [Phase weights from a rate bound](PhyslibQuantumMechanics/Dynamics/PhaseAverage.md): `PhyslibQuantumMechanics.Dynamics.PhaseAverage`, 5 theorems, 0 definitions
+- [Interference between integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseInterference.md): `PhyslibQuantumMechanics.Dynamics.PhaseInterference`, 7 theorems, 0 definitions
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
 - [A Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/ShapedPulse.md): `PhyslibQuantumMechanics.Dynamics.ShapedPulse`, 37 theorems, 12 definitions

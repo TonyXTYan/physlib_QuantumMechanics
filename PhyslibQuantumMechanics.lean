@@ -1,5 +1,6 @@
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
+import PhyslibQuantumMechanics.Dynamics.CoherentRemainder
 import PhyslibQuantumMechanics.Dynamics.Dyson
 import PhyslibQuantumMechanics.Dynamics.DysonRamp
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
@@ -11,6 +12,8 @@ import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.IncomingState
 import PhyslibQuantumMechanics.Dynamics.LightLadder
 import PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder
+import PhyslibQuantumMechanics.Dynamics.PhaseAverage
+import PhyslibQuantumMechanics.Dynamics.PhaseInterference
 import PhyslibQuantumMechanics.Dynamics.PulseSensitivity
 import PhyslibQuantumMechanics.Dynamics.Rabi
 import PhyslibQuantumMechanics.Dynamics.ShapedPulse
