@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1344 theorems and 310 definitions (with structures and instances) in
-65 files.
+1352 theorems and 310 definitions (with structures and instances) in
+66 files.
 
 **How to find something**
 
@@ -37,7 +37,7 @@ they are out of date.
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
-- [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 17 theorems, 4 definitions
+- [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
 - [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
@@ -45,6 +45,7 @@ they are out of date.
 - [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
 - [Fermi's golden rule for a continuum of final energies](PhyslibQuantumMechanics/Dynamics/GoldenRule.md): `PhyslibQuantumMechanics.Dynamics.GoldenRule`, 5 theorems, 1 definition
 - [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
+- [Transition bounds for an incoming energy eigenstate](PhyslibQuantumMechanics/Dynamics/IncomingState.md): `PhyslibQuantumMechanics.Dynamics.IncomingState`, 5 theorems, 0 definitions
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
@@ -56,7 +57,7 @@ they are out of date.
 - [Finite observation time at a square-root threshold](PhyslibQuantumMechanics/Dynamics/ThresholdRate.md): `PhyslibQuantumMechanics.Dynamics.ThresholdRate`, 4 theorems, 1 definition
 - [A linear equation of motion whose generator changes in time](PhyslibQuantumMechanics/Dynamics/TimeDependent.md): `PhyslibQuantumMechanics.Dynamics.TimeDependent`, 3 theorems, 0 definitions
 - [Time evolution for a bounded Hamiltonian](PhyslibQuantumMechanics/Dynamics/TimeEvolution.md): `PhyslibQuantumMechanics.Dynamics.TimeEvolution`, 23 theorems, 4 definitions
-- [Transition probabilities under a constant perturbation](PhyslibQuantumMechanics/Dynamics/Transitions.md): `PhyslibQuantumMechanics.Dynamics.Transitions`, 12 theorems, 3 definitions
+- [Transition probabilities under a constant perturbation](PhyslibQuantumMechanics/Dynamics/Transitions.md): `PhyslibQuantumMechanics.Dynamics.Transitions`, 14 theorems, 3 definitions
 - [The two-photon coupling of a Bragg pulse from two laser beams and an excited state](PhyslibQuantumMechanics/Dynamics/TwoBeams.md): `PhyslibQuantumMechanics.Dynamics.TwoBeams`, 13 theorems, 6 definitions
 - [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
 - [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions

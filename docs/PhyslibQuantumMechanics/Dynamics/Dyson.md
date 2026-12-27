@@ -16,12 +16,16 @@ an exponential factor.
 * `summable_norm` and `hasSum_solution` give absolute convergence to the solution for `t ≥ 0`.
 * `norm_error_le` bounds the error after order `m` by `‖ψ(0)‖ A(t)^(m+1)/(m+1)!`,
   where `A(t) = ∫₀ᵗ ‖H(s)‖/ħ ds`.
+* `norm_error_le_of_first` replaces `‖ψ(0)‖` by B at every order when
+  `‖ψ(s) - ψ(0)‖ ≤ B A(s)` for all nonnegative s.
 
 ## Hypotheses
 
 On a complex Hilbert space take each `H(t)` bounded and self-adjoint, with
 `H` continuous in operator norm and `ħ > 0`. The operator norms may grow without
 bound as time increases. The construction uses boundedness on compact intervals.
+Once a bound on departure from the initial state is supplied, its propagation
+to higher orders uses only norm continuity and the evolution equation.
 
 ### `PhyslibQuantumMechanics.Dynamics.Dyson.action`
 
@@ -317,6 +321,34 @@ Hypotheses:
 
 - `hħ : 0 < ħ`
 - `cH : Continuous H`
+- `ht : 0 ≤ t`
+
+### `PhyslibQuantumMechanics.Dynamics.Dyson.norm_error_le_of_first`
+
+**Propagating a bound on departure from the initial state.** If the
+distance to the initial state is at most B times the action at every
+nonnegative time, the same B enters the factorial remainder estimate
+at every order. No self-adjointness is needed for this step.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Dyson.norm_error_le_of_first.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] {ħ : ℝ} {H : ℝ → E →L[ℂ] E} {ψ : ℝ → E} {t : ℝ}
+  [CompleteSpace E] (hħ : 0 < ħ) (cH : Continuous H)
+  (hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s) {B : ℝ}
+  (hfirst :
+    ∀ (s : ℝ), 0 ≤ s → ‖ψ s - ψ 0‖ ≤ B * PhyslibQuantumMechanics.Dynamics.Dyson.action ħ H s)
+  (m : ℕ) (ht : 0 ≤ t) :
+  ‖ψ t - PhyslibQuantumMechanics.Dynamics.Dyson.partialSum ħ H (ψ 0) m t‖ ≤
+    B * PhyslibQuantumMechanics.Dynamics.Dyson.action ħ H t ^ (m + 1) / ↑(m + 1).factorial
+```
+
+Hypotheses:
+
+- `[CompleteSpace E]`
+- `hħ : 0 < ħ`
+- `cH : Continuous H`
+- `hψ : ∀ (s : ℝ), HasDerivAt ψ ((PhyslibQuantumMechanics.Dynamics.gen ħ (H s)) (ψ s)) s`
+- `hfirst : ∀ (s : ℝ), 0 ≤ s → ‖ψ s - ψ 0‖ ≤ B * PhyslibQuantumMechanics.Dynamics.Dyson.action ħ H s`
 - `ht : 0 ≤ t`
 
 ### `PhyslibQuantumMechanics.Dynamics.Dyson.norm_error_le`

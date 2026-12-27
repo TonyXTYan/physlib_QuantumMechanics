@@ -8,6 +8,7 @@ import PhyslibQuantumMechanics.Dynamics.FlatBand
 import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
+import PhyslibQuantumMechanics.Dynamics.IncomingState
 import PhyslibQuantumMechanics.Dynamics.LightLadder
 import PhyslibQuantumMechanics.Dynamics.PulseSensitivity
 import PhyslibQuantumMechanics.Dynamics.Rabi

@@ -22,12 +22,16 @@ an exponential factor.
 * `summable_norm` and `hasSum_solution` give absolute convergence to the solution for `t ≥ 0`.
 * `norm_error_le` bounds the error after order `m` by `‖ψ(0)‖ A(t)^(m+1)/(m+1)!`,
   where `A(t) = ∫₀ᵗ ‖H(s)‖/ħ ds`.
+* `norm_error_le_of_first` replaces `‖ψ(0)‖` by B at every order when
+  `‖ψ(s) - ψ(0)‖ ≤ B A(s)` for all nonnegative s.
 
 ## Hypotheses
 
 On a complex Hilbert space take each `H(t)` bounded and self-adjoint, with
 `H` continuous in operator norm and `ħ > 0`. The operator norms may grow without
 bound as time increases. The construction uses boundedness on compact intervals.
+Once a bound on departure from the initial state is supplied, its propagation
+to higher orders uses only norm continuity and the evolution equation.
 -/
 
 namespace PhyslibQuantumMechanics.Dynamics.Dyson
@@ -271,6 +275,20 @@ private lemma remainder_step (cH : Continuous H)
     term_zero]
   simp_rw [term_succ]
   abel
+
+/-- **Propagating a bound on departure from the initial state.** If the
+distance to the initial state is at most B times the action at every
+nonnegative time, the same B enters the factorial remainder estimate
+at every order. No self-adjointness is needed for this step. -/
+theorem norm_error_le_of_first (hħ : 0 < ħ) (cH : Continuous H)
+    (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s) {B : ℝ}
+    (hfirst : ∀ s, 0 ≤ s → ‖ψ s - ψ 0‖ ≤ B * action ħ H s) (m : ℕ) (ht : 0 ≤ t) :
+    ‖ψ t - partialSum ħ H (ψ 0) m t‖ ≤ B * action ħ H t ^ (m + 1) / (m + 1).factorial := by
+  induction m generalizing t with
+  | zero => simpa [partialSum] using hfirst t ht
+  | succ m ih =>
+    rw [remainder_step cH hψ]
+    exact step_le hħ cH (fun _ hs => ih hs) ht
 
 private lemma norm_error_range (hħ : 0 < ħ) (cH : Continuous H) (hH : ∀ s, IsSelfAdjoint (H s))
     (hψ : ∀ s, HasDerivAt ψ (gen ħ (H s) (ψ s)) s) (n : ℕ) (ht : 0 ≤ t) :

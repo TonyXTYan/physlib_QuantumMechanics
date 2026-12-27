@@ -178,13 +178,12 @@ theorem interaction_error_le (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSe
   simpa only [Dyson.partialSum, Finset.sum_range_succ, Finset.sum_range_zero,
     zero_add, Dyson.term_zero] using hd
 
-/-- **Amplitude error.** For orthogonal unit vectors the term of order zero vanishes.
-The remainder estimate depends on the norm of the perturbation alone. -/
-theorem amplitude_error_le (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSelfAdjoint V)
-    (nx : ‖x‖ = 1) (ny : ‖y‖ = 1) (horth : ⟪y, x⟫_ℂ = 0) (ht : 0 ≤ t) :
-    ‖⟪y, interaction ħ H₀ V x t⟫_ℂ - firstAmplitude ħ H₀ V x y t‖ ≤
-      (t * ‖V‖ / ħ) ^ 2 / 2 := by
-  have hd := interaction_error_le hħ hH hV nx ht
+omit [CompleteSpace E] in
+/-- Project a bound on the first-order state error onto an orthogonal
+unit vector. The zeroth-order term then drops out. -/
+theorem amplitude_error_of_state (ny : ‖y‖ = 1) (horth : ⟪y, x⟫_ℂ = 0) {δ : ℝ}
+    (hd : ‖interaction ħ H₀ V x t - (x + Dyson.term ħ (heisenberg ħ H₀ V) x 1 t)‖ ≤ δ) :
+    ‖⟪y, interaction ħ H₀ V x t⟫_ℂ - firstAmplitude ħ H₀ V x y t‖ ≤ δ := by
   let p := x + Dyson.term ħ (heisenberg ħ H₀ V) x 1 t
   have hp : ⟪y, p⟫_ℂ = firstAmplitude ħ H₀ V x y t := by
     unfold p
@@ -192,12 +191,33 @@ theorem amplitude_error_le (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSelf
   rw [← hp, ← inner_sub_right]
   exact (norm_inner_le_norm _ _).trans (by rw [ny, one_mul]; exact hd)
 
+/-- **Amplitude error.** For orthogonal unit vectors the term of order zero vanishes.
+The remainder estimate depends on the norm of the perturbation alone. -/
+theorem amplitude_error_le (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSelfAdjoint V)
+    (nx : ‖x‖ = 1) (ny : ‖y‖ = 1) (horth : ⟪y, x⟫_ℂ = 0) (ht : 0 ≤ t) :
+    ‖⟪y, interaction ħ H₀ V x t⟫_ℂ - firstAmplitude ħ H₀ V x y t‖ ≤
+      (t * ‖V‖ / ħ) ^ 2 / 2 :=
+  amplitude_error_of_state ny horth (interaction_error_le hħ hH hV nx ht)
+
 private lemma probability_error {a b : ℂ} {ε : ℝ} (h : ‖a - b‖ ≤ ε) :
     |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ ε * (2 * ‖b‖ + ε) := by
   have he := (norm_nonneg _).trans h
   have h' := (abs_norm_sub_norm_le a b).trans h
   rw [sq_sub_sq, abs_mul, abs_of_nonneg (add_nonneg (norm_nonneg a) (norm_nonneg b)), mul_comm]
   exact mul_le_mul h' (by linarith [(abs_le.mp h').2]) (by positivity) he
+
+/-- **Probability error from a state bound.** For a unit final eigenstate
+orthogonal to the initial eigenstate, any bound δ on the first-order
+remainder controls the error in the squared sinc formula. -/
+theorem transition_error_of_state (hH : IsSelfAdjoint H₀) (hx : H₀ x = (e : ℂ) • x)
+    (hy : H₀ y = (e' : ℂ) • y) (ny : ‖y‖ = 1) (horth : ⟪y, x⟫_ℂ = 0) {δ : ℝ}
+    (hd : ‖interaction ħ H₀ V x t - (x + Dyson.term ħ (heisenberg ħ H₀ V) x 1 t)‖ ≤ δ) :
+    let P₁ := firstProbability ħ t (e' - e) (‖⟪y, V x⟫_ℂ‖ ^ 2)
+    |‖⟪y, evol ħ (H₀ + V) t x⟫_ℂ‖ ^ 2 - P₁| ≤ δ * (2 * √P₁ + δ) := by
+  have h := probability_error (amplitude_error_of_state ny horth hd)
+  dsimp only
+  rw [← firstOrder_norm_sq hH hx hy, Real.sqrt_sq (norm_nonneg _)]
+  simpa only [interaction, norm_inner_eigenvector_evol ħ hH hy] using h
 
 /-- **Finite-time transition probability with error.** For orthogonal normalised
 eigenstates of the free Hamiltonian the squared sinc formula controls the exact
@@ -207,11 +227,8 @@ theorem transition_error_le (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSel
     (horth : ⟪y, x⟫_ℂ = 0) (ht : 0 ≤ t) :
     let P₁ := firstProbability ħ t (e' - e) (‖⟪y, V x⟫_ℂ‖ ^ 2)
     let ε := (t * ‖V‖ / ħ) ^ 2 / 2
-    |‖⟪y, evol ħ (H₀ + V) t x⟫_ℂ‖ ^ 2 - P₁| ≤ ε * (2 * √P₁ + ε) := by
-  have h := probability_error (amplitude_error_le hħ hH hV nx ny horth ht)
-  dsimp only
-  rw [← firstOrder_norm_sq hH hx hy, Real.sqrt_sq (norm_nonneg _)]
-  simpa only [interaction, norm_inner_eigenvector_evol ħ hH hy] using h
+    |‖⟪y, evol ħ (H₀ + V) t x⟫_ℂ‖ ^ 2 - P₁| ≤ ε * (2 * √P₁ + ε) :=
+  transition_error_of_state hH hx hy ny horth (interaction_error_le hħ hH hV nx ht)
 
 end
 end PhyslibQuantumMechanics.Dynamics.Transitions

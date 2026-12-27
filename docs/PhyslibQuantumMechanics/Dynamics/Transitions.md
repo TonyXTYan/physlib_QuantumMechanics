@@ -235,6 +235,32 @@ Hypotheses:
 - `nx : ‖x‖ = 1`
 - `ht : 0 ≤ t`
 
+### `PhyslibQuantumMechanics.Dynamics.Transitions.amplitude_error_of_state`
+
+Project a bound on the first-order state error onto an orthogonal
+unit vector. The zeroth-order term then drops out.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.amplitude_error_of_state.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] {ħ t : ℝ} {H₀ V : E →L[ℂ] E} {x y : E}
+  (ny : ‖y‖ = 1) (horth : inner ℂ y x = 0) {δ : ℝ}
+  (hd :
+    ‖PhyslibQuantumMechanics.Dynamics.Transitions.interaction ħ H₀ V x t -
+          (x +
+            PhyslibQuantumMechanics.Dynamics.Dyson.term ħ
+              (PhyslibQuantumMechanics.Dynamics.heisenberg ħ H₀ V) x 1 t)‖ ≤
+      δ) :
+  ‖inner ℂ y (PhyslibQuantumMechanics.Dynamics.Transitions.interaction ħ H₀ V x t) -
+        PhyslibQuantumMechanics.Dynamics.Transitions.firstAmplitude ħ H₀ V x y t‖ ≤
+    δ
+```
+
+Hypotheses:
+
+- `ny : ‖y‖ = 1`
+- `horth : inner ℂ y x = 0`
+- `hd : ‖PhyslibQuantumMechanics.Dynamics.Transitions.interaction ħ H₀ V x t - (x + PhyslibQuantumMechanics.Dynamics.Dyson.term ħ (PhyslibQuantumMechanics.Dynamics.heisenberg ħ H₀ V) x 1 t)‖ ≤ δ`
+
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.amplitude_error_le`
 
 **Amplitude error.** For orthogonal unit vectors the term of order zero vanishes.
@@ -260,6 +286,40 @@ Hypotheses:
 - `ny : ‖y‖ = 1`
 - `horth : inner ℂ y x = 0`
 - `ht : 0 ≤ t`
+
+### `PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_of_state`
+
+**Probability error from a state bound.** For a unit final eigenstate
+orthogonal to the initial eigenstate, any bound δ on the first-order
+remainder controls the error in the squared sinc formula.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_of_state.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {ħ t : ℝ} {H₀ V : E →L[ℂ] E}
+  {x y : E} {e e' : ℝ} (hH : IsSelfAdjoint H₀) (hx : H₀ x = ↑e • x) (hy : H₀ y = ↑e' • y)
+  (ny : ‖y‖ = 1) (horth : inner ℂ y x = 0) {δ : ℝ}
+  (hd :
+    ‖PhyslibQuantumMechanics.Dynamics.Transitions.interaction ħ H₀ V x t -
+          (x +
+            PhyslibQuantumMechanics.Dynamics.Dyson.term ħ
+              (PhyslibQuantumMechanics.Dynamics.heisenberg ħ H₀ V) x 1 t)‖ ≤
+      δ) :
+  have P₁ :=
+    PhyslibQuantumMechanics.Dynamics.Transitions.firstProbability ħ t (e' - e)
+      (‖inner ℂ y (V x)‖ ^ 2);
+  |‖inner ℂ y ((PhyslibQuantumMechanics.Dynamics.evol ħ (H₀ + V) t) x)‖ ^ 2 - P₁| ≤
+    δ * (2 * √P₁ + δ)
+```
+
+Hypotheses:
+
+- `[CompleteSpace E]`
+- `hH : IsSelfAdjoint H₀`
+- `hx : H₀ x = ↑e • x`
+- `hy : H₀ y = ↑e' • y`
+- `ny : ‖y‖ = 1`
+- `horth : inner ℂ y x = 0`
+- `hd : ‖PhyslibQuantumMechanics.Dynamics.Transitions.interaction ħ H₀ V x t - (x + PhyslibQuantumMechanics.Dynamics.Dyson.term ħ (PhyslibQuantumMechanics.Dynamics.heisenberg ħ H₀ V) x 1 t)‖ ≤ δ`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_le`
 
