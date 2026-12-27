@@ -149,7 +149,9 @@ theorem norm_right_sub_idealRight_le :
   rw [right, idealRight, ← map_sub, TensorProduct.norm_comm]
   exact norm_left_sub_idealLeft_le q u w
 
-private lemma observe_matrix (i j : Fin 2) :
+/-- Matrix entries of the signed observable between the two input modes.
+The negative-port amplitudes come from the entire ladder. -/
+lemma observe_matrix (i j : Fin 2) :
     ⟪ket i, p.observe (ket j)⟫_ℂ = ⟪ket i, ket j⟫_ℂ - 2 * p.negative j * conj (p.negative i) := by
   have h : ⟪ket i, p.port⟫_ℂ = conj (p.negative i) := by
     rw [← inner_conj_symm, ← p.path_zero i, p.port_inner (p.path_spec i).1]

@@ -1,5 +1,6 @@
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggObservation
+import PhyslibQuantumMechanics.Dynamics.BraggPhase
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
 import PhyslibQuantumMechanics.Dynamics.BraggSplitter
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
@@ -33,8 +34,11 @@ import PhyslibQuantumMechanics.ManyParticles.ThermalState
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
 import PhyslibQuantumMechanics.ManyParticles.Wick
 import PhyslibQuantumMechanics.Nonlocality.BellPulses
+import PhyslibQuantumMechanics.Nonlocality.BraggContrast
+import PhyslibQuantumMechanics.Nonlocality.BraggFringe
 import PhyslibQuantumMechanics.Nonlocality.BraggPair
 import PhyslibQuantumMechanics.Nonlocality.CHSH
+import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket

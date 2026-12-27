@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1336 theorems and 315 definitions (with structures and instances) in
-62 files.
+1366 theorems and 323 definitions (with structures and instances) in
+66 files.
 
 **How to find something**
 
@@ -37,6 +37,7 @@ they are out of date.
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
 - [A two-outcome measurement on the whole Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggObservation.md): `PhyslibQuantumMechanics.Dynamics.BraggObservation`, 17 theorems, 9 definitions
+- [Changing the drive phase on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggPhase.md): `PhyslibQuantumMechanics.Dynamics.BraggPhase`, 5 theorems, 2 definitions
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
 - [A Bragg splitter with errors in strength, phase and detuning](PhyslibQuantumMechanics/Dynamics/BraggSplitter.md): `PhyslibQuantumMechanics.Dynamics.BraggSplitter`, 8 theorems, 0 definitions
 - [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
@@ -79,8 +80,11 @@ they are out of date.
 `Nonlocality/`
 
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
-- [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 23 theorems, 11 definitions
+- [Contrast bounds for fixed Bragg phase scans](PhyslibQuantumMechanics/Nonlocality/BraggContrast.md): `PhyslibQuantumMechanics.Nonlocality.BraggContrast`, 5 theorems, 0 definitions
+- [The exact two-atom fringe from two infinite Bragg ladders](PhyslibQuantumMechanics/Nonlocality/BraggFringe.md): `PhyslibQuantumMechanics.Nonlocality.BraggFringe`, 7 theorems, 4 definitions
+- [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 24 theorems, 11 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 
 `OneDimension/`

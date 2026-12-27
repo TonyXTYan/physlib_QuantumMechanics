@@ -232,6 +232,21 @@ theorem PhyslibQuantumMechanics.Bragg.BraggPair.norm_right_sub_idealRight_le {β
     199e-4 * √(‖u‖ ^ 2 + ‖w‖ ^ 2)
 ```
 
+### `PhyslibQuantumMechanics.Bragg.BraggPair.observe_matrix`
+
+Matrix entries of the signed observable between the two input modes.
+The negative-port amplitudes come from the entire ladder.
+
+```lean
+theorem PhyslibQuantumMechanics.Bragg.BraggPair.observe_matrix {α : ℝ}
+  (p : PhyslibQuantumMechanics.Bragg.CertifiedPulse α) (i j : Fin 2) :
+  inner ℂ (PhyslibQuantumMechanics.Bragg.CertifiedPulse.ket i)
+      (p.observe (PhyslibQuantumMechanics.Bragg.CertifiedPulse.ket j)) =
+    inner ℂ (PhyslibQuantumMechanics.Bragg.CertifiedPulse.ket i)
+        (PhyslibQuantumMechanics.Bragg.CertifiedPulse.ket j) -
+      2 * p.negative j * (starRingEnd ℂ) (p.negative i)
+```
+
 ### `PhyslibQuantumMechanics.Bragg.BraggPair.inner_input_left`
 
 The inner product with the input gives the first local score.
