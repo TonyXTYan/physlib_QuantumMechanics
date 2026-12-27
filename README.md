@@ -22,4 +22,16 @@ These numerical examples count every momentum rung. A direct calculation with 19
 
 Extract the archive and follow `bragg-pair/README.md` to regenerate the chart and data.
 
+## Phase scans and the maximum signed Bell score
+
+For an equally weighted input with relative phase π/3, shifting both of Bob’s phases by 0.331186π raises the calculated signed CHSH value from 1.43069 to 2.82841. Alice’s phases stay fixed. Three correlations determine the whole scan. Over 1,444 scanned points, this prediction agrees with direct propagation to within 5.72 × 10⁻¹³.
+
+The chart uses two 14-rung ladders. [The infinite-ladder proof](https://github.com/TonyXTYan/physlib_QuantumMechanics/blob/35dffc6d6bfd665c467e63b83715efdda2dd5e3e/PhyslibQuantumMechanics/Nonlocality/BraggFringe.lean#L132) finds the optimum at fixed drive, frequencies and phase calibration offset on each arm. For a balanced input it [guarantees a value above 2.826](https://github.com/TonyXTYan/physlib_QuantumMechanics/blob/35dffc6d6bfd665c467e63b83715efdda2dd5e3e/PhyslibQuantumMechanics/Nonlocality/BraggContrast.lean#L238) after optimisation. Every rung counts before detector losses.
+
+![A joint phase shift raises the signed CHSH value above two for a balanced pair. Changing the input weights can reduce the maximum below two.](nonlocality/bragg-fringe/bragg-fringe.png)
+
+[Chart](nonlocality/bragg-fringe/bragg-fringe.png) · [Phase scans](nonlocality/bragg-fringe/comparison.csv) · [Optimal phases](nonlocality/bragg-fringe/optimum.csv) · [Reproduction archive](nonlocality/bragg-fringe/bragg-fringe.zip)
+
+Extract the archive and follow `bragg-fringe/README.md` to run the direct propagations, compare the predictions and regenerate the figure.
+
 These files use the library’s [Apache 2.0 licence](LICENSE).
