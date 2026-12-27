@@ -20,6 +20,8 @@ exact channel, since the cone of positive Choi matrices is closed.
 
 ## Key results
 
+* `isCompletelyPositive_exp_of_drift_gain` allows a general drift and completely
+  positive gain, including conditional dynamics with loss of trace.
 * `isCompletelyPositive_evolve` includes an untouched ancillary system of
   any finite size.
 * `posSemidef_evolve` applies to a single input, normalised or otherwise.
@@ -133,26 +135,37 @@ theorem generator_eq_drift {H : M} (hH : H.IsHermitian) (J : κ → M) (ρ : M) 
   simp only [neg_smul]
   abel
 
-private theorem cp_step {H : M} (hH : H.IsHermitian) (J : κ → M) (h : ℝ) (hh : 0 < h) :
-    1 + (h : ℂ) • (generator H J + (h : ℂ) • jump (drift H J)) ∈ cp ι := by
-  let G := drift H J
-  have eq : 1 + (h : ℂ) • (generator H J + (h : ℂ) • jump G) =
-      jump (1 + (h : ℂ) • G) + (h : ℂ) • ∑ k, jump (J k) := by
+/-- A drift on both sides and a completely positive gain generate a
+completely positive evolution for nonnegative times. This also covers
+conditional evolutions that lose trace on an observed event. -/
+theorem isCompletelyPositive_exp_of_drift_gain
+    (D : S) (G : M) (A : S)
+    (ha : MatrixMap.IsCompletelyPositive A.toLinearMap)
+    (hd : ∀ ρ, D ρ = G * ρ + ρ * Gᴴ + A ρ)
+    {t : ℝ} (ht : 0 ≤ t) :
+    MatrixMap.IsCompletelyPositive (exp ((t : ℂ) • D)).toLinearMap := by
+  refine exp_mem_of_step (cp ι) cp_closed cp_smul D (jump G) ?_ ht
+  intro h hh
+  have eq : 1 + (h : ℂ) • (D + (h : ℂ) • jump G) =
+      jump (1 + (h : ℂ) • G) + (h : ℂ) • A := by
     ext1 ρ
-    simp only [add_apply, smul_apply, one_apply_eq_self, _root_.sum_apply,
-      generator_eq_drift hH, jump, ContinuousLinearMap.mulLeftRight_apply, conjTranspose_add,
-      conjTranspose_one, conjTranspose_smul, Complex.star_def, Complex.conj_ofReal,
+    simp only [add_apply, smul_apply, one_apply_eq_self, hd, jump,
+      ContinuousLinearMap.mulLeftRight_apply, conjTranspose_add, conjTranspose_one,
+      conjTranspose_smul, Complex.star_def, Complex.conj_ofReal,
       Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one,
-      smul_add, G]
+      smul_add]
     abel
   rw [eq]
-  exact (cp ι).add_mem (cp_jump _) (cp_smul hh.le ((cp ι).sum_mem fun k _ => cp_jump _))
+  exact (cp ι).add_mem (cp_jump _) (cp_smul hh.le ha)
 
 /-- The exponential is completely positive for nonnegative time. -/
 theorem isCompletelyPositive_evolve {H : M} (hH : H.IsHermitian) (J : κ → M)
-    {t : ℝ} (ht : 0 ≤ t) : MatrixMap.IsCompletelyPositive (evolve H J t).toLinearMap :=
-  exp_mem_of_step (cp ι) cp_closed cp_smul (generator H J) (jump (drift H J))
-    (cp_step hH J) ht
+    {t : ℝ} (ht : 0 ≤ t) : MatrixMap.IsCompletelyPositive (evolve H J t).toLinearMap := by
+  refine isCompletelyPositive_exp_of_drift_gain (generator H J) (drift H J)
+    (∑ k, jump (J k)) ((cp ι).sum_mem fun k _ => cp_jump _) ?_ ht
+  intro ρ
+  rw [generator_eq_drift hH, _root_.sum_apply]
+  rfl
 
 /-- Every positive input remains positive for forward time. -/
 theorem posSemidef_evolve {H : M} (hH : H.IsHermitian) (J : κ → M) {t : ℝ} (ht : 0 ≤ t)
