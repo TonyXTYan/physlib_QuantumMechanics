@@ -280,6 +280,46 @@ theorem PhyslibQuantumMechanics.Network.Weights.abs_mean_sign.{u_1} {ι : Type u
   |w.mean fun i => PhyslibQuantumMechanics.Network.sign (f i)| ≤ 1
 ```
 
+### `PhyslibQuantumMechanics.Network.Weights.mean_sum`
+
+Finite sums of observables commute with a weighted mean.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Weights.mean_sum.{u_1, u_3} {ι : Type u_1} [Fintype ι]
+  (w : PhyslibQuantumMechanics.Network.Weights ι) {T : Type u_3} [Fintype T] (f : T → ι → ℝ) :
+  ∑ t, w.mean (f t) = w.mean fun i => ∑ t, f t i
+```
+
+### `PhyslibQuantumMechanics.Network.Weights.mean_mul`
+
+A constant right factor may be brought inside a weighted mean.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Weights.mean_mul.{u_1} {ι : Type u_1} [Fintype ι]
+  (w : PhyslibQuantumMechanics.Network.Weights ι) (f : ι → ℝ) (r : ℝ) :
+  w.mean f * r = w.mean fun i => f i * r
+```
+
+### `PhyslibQuantumMechanics.Network.Weights.mul_mean`
+
+A constant left factor may be brought inside a weighted mean.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Weights.mul_mean.{u_1} {ι : Type u_1} [Fintype ι]
+  (w : PhyslibQuantumMechanics.Network.Weights ι) (r : ℝ) (f : ι → ℝ) :
+  r * w.mean f = w.mean fun i => r * f i
+```
+
+### `PhyslibQuantumMechanics.Network.Weights.mean_add`
+
+Weighted means are additive.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Weights.mean_add.{u_1} {ι : Type u_1} [Fintype ι]
+  (w : PhyslibQuantumMechanics.Network.Weights ι) (f g : ι → ℝ) :
+  w.mean f + w.mean g = w.mean fun i => f i + g i
+```
+
 ### `PhyslibQuantumMechanics.Network.Model`
 
 Two independent hidden variables and the three conditional response laws.
@@ -344,6 +384,29 @@ theorem PhyslibQuantumMechanics.Network.Model.noSignalling.{u_1, u_2} {ι : Type
   PhyslibQuantumMechanics.Network.NoSignalling M.table
 ```
 
+### `PhyslibQuantumMechanics.Network.Model.corr_fixed`
+
+For fixed source values the three local responses factorise.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Model.corr_fixed
+  (A : PhyslibQuantumMechanics.Network.Weights PhyslibQuantumMechanics.Network.Bit)
+  (B : PhyslibQuantumMechanics.Network.Weights PhyslibQuantumMechanics.Network.Bits)
+  (C : PhyslibQuantumMechanics.Network.Weights PhyslibQuantumMechanics.Network.Bit)
+  (k : PhyslibQuantumMechanics.Network.Bit) :
+  ∑ a,
+      ∑ b,
+        ∑ c,
+          A.mass a * B.mass b * C.mass c *
+            (PhyslibQuantumMechanics.Network.sign a *
+                PhyslibQuantumMechanics.Network.sign (PhyslibQuantumMechanics.Network.middle b k) *
+              PhyslibQuantumMechanics.Network.sign c) =
+    (A.mean PhyslibQuantumMechanics.Network.sign *
+        B.mean fun b =>
+          PhyslibQuantumMechanics.Network.sign (PhyslibQuantumMechanics.Network.middle b k)) *
+      C.mean PhyslibQuantumMechanics.Network.sign
+```
+
 ### `PhyslibQuantumMechanics.Network.Model.corr_eq`
 
 Condition on both sources. The three local signed means then multiply.
@@ -378,6 +441,35 @@ Definition:
 ```lean
 def split (A : Bit → Weights Bit) (k : Bit) : ℝ :=
   ((A 0).mean sign + sign k * (A 1).mean sign) / 2
+```
+
+### `PhyslibQuantumMechanics.Network.Model.split_le`
+
+The two absolute half-combinations of a local response sum to at most one.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Model.split_le
+  (A :
+    PhyslibQuantumMechanics.Network.Bit →
+      PhyslibQuantumMechanics.Network.Weights PhyslibQuantumMechanics.Network.Bit) :
+  |PhyslibQuantumMechanics.Network.Model.split A 0| +
+      |PhyslibQuantumMechanics.Network.Model.split A 1| ≤
+    1
+```
+
+### `PhyslibQuantumMechanics.Network.Model.split_mean_le`
+
+The split bound also holds after averaging over a source.
+
+```lean
+theorem PhyslibQuantumMechanics.Network.Model.split_mean_le.{u_3} {α : Type u_3} [Fintype α]
+  (w : PhyslibQuantumMechanics.Network.Weights α)
+  (A :
+    PhyslibQuantumMechanics.Network.Bit →
+      α → PhyslibQuantumMechanics.Network.Weights PhyslibQuantumMechanics.Network.Bit) :
+  ((w.mean fun i => |PhyslibQuantumMechanics.Network.Model.split (fun x => A x i) 0|) +
+      w.mean fun i => |PhyslibQuantumMechanics.Network.Model.split (fun x => A x i) 1|) ≤
+    1
 ```
 
 ### `PhyslibQuantumMechanics.Network.Model.bilocal`

@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2220 theorems and 737 definitions (with structures and instances) in
-168 files.
+2241 theorems and 742 definitions (with structures and instances) in
+170 files.
 
 **How to find something**
 
@@ -170,10 +170,12 @@ they are out of date.
 - [Quantum upper bounds and their three-qubit realisation](PhyslibQuantumMechanics/Nonlocality/MultipartiteQuantum.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteQuantum`, 6 theorems, 7 definitions
 - [Which GHZ experiments rule out which local models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteTests.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteTests`, 9 theorems, 1 definition
 - [Sharp visibility threshold for the swapping experiment](PhyslibQuantumMechanics/Nonlocality/Network.md): `PhyslibQuantumMechanics.Nonlocality.Network`, 11 theorems, 7 definitions
-- [A Bell inequality for two independent sources](PhyslibQuantumMechanics/Nonlocality/NetworkBilocal.md): `PhyslibQuantumMechanics.Nonlocality.NetworkBilocal`, 13 theorems, 16 definitions
+- [A Bell inequality for two independent sources](PhyslibQuantumMechanics/Nonlocality/NetworkBilocal.md): `PhyslibQuantumMechanics.Nonlocality.NetworkBilocal`, 20 theorems, 16 definitions
+- [How much dependence between two sources can the swapping test tolerate?](PhyslibQuantumMechanics/Nonlocality/NetworkDependence.md): `PhyslibQuantumMechanics.Nonlocality.NetworkDependence`, 6 theorems, 2 definitions
 - [Reducing measurable independent sources to four response plans per side](PhyslibQuantumMechanics/Nonlocality/NetworkReduction.md): `PhyslibQuantumMechanics.Nonlocality.NetworkReduction`, 10 theorems, 10 definitions
 - [Two Bell pairs and entanglement swapping](PhyslibQuantumMechanics/Nonlocality/NetworkSwap.md): `PhyslibQuantumMechanics.Nonlocality.NetworkSwap`, 22 theorems, 8 definitions
 - [The full entanglement-swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkTable.md): `PhyslibQuantumMechanics.Nonlocality.NetworkTable`, 13 theorems, 4 definitions
+- [Exact dependence cost of the full swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkThreshold.md): `PhyslibQuantumMechanics.Nonlocality.NetworkThreshold`, 8 theorems, 3 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 - [Pure pairs and the determinant of the amplitude matrix](PhyslibQuantumMechanics/Nonlocality/PurePair.md): `PhyslibQuantumMechanics.Nonlocality.PurePair`, 8 theorems, 6 definitions
 - [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions

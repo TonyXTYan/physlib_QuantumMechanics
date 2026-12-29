@@ -114,20 +114,24 @@ theorem abs_mean_le (f : ι → ℝ) : |w.mean f| ≤ w.mean (fun i => |f i|) :=
 theorem abs_mean_sign (f : ι → Bit) : |w.mean (fun i => sign (f i))| ≤ 1 := by
   simpa only [abs_sign, mean_const] using w.abs_mean_le (fun i => sign (f i))
 
-private lemma mean_sum {T : Type*} [Fintype T] (f : T → ι → ℝ) :
+/-- Finite sums of observables commute with a weighted mean. -/
+theorem mean_sum {T : Type*} [Fintype T] (f : T → ι → ℝ) :
     ∑ t, w.mean (f t) = w.mean (fun i => ∑ t, f t i) := by
   simp only [mean, Finset.mul_sum]
   rw [Finset.sum_comm]
 
-private lemma mean_mul (f : ι → ℝ) (r : ℝ) :
+/-- A constant right factor may be brought inside a weighted mean. -/
+theorem mean_mul (f : ι → ℝ) (r : ℝ) :
     w.mean f * r = w.mean (fun i => f i * r) := by
   simp only [mean, Finset.sum_mul, mul_assoc]
 
-private lemma mul_mean (r : ℝ) (f : ι → ℝ) :
+/-- A constant left factor may be brought inside a weighted mean. -/
+theorem mul_mean (r : ℝ) (f : ι → ℝ) :
     r * w.mean f = w.mean (fun i => r * f i) := by
   simp only [mean, Finset.mul_sum, mul_left_comm r]
 
-private lemma mean_add (f g : ι → ℝ) :
+/-- Weighted means are additive. -/
+theorem mean_add (f g : ι → ℝ) :
     w.mean f + w.mean g = w.mean (fun i => f i + g i) := by
   simp only [mean, mul_add, Finset.sum_add_distrib]
 
@@ -174,7 +178,8 @@ theorem noSignalling : NoSignalling M.table := by
   · intro x x' z b c
     simp only [table, mean_sum, ← Finset.sum_mul, total, one_mul]
 
-private lemma corr_fixed (A : Weights Bit) (B : Weights Bits) (C : Weights Bit) (k : Bit) :
+/-- For fixed source values the three local responses factorise. -/
+theorem corr_fixed (A : Weights Bit) (B : Weights Bits) (C : Weights Bit) (k : Bit) :
     ∑ a, ∑ b, ∑ c, A.mass a * B.mass b * C.mass c * (sign a * sign (middle b k) * sign c) =
       A.mean sign * B.mean (fun b => sign (middle b k)) * C.mean sign := by
   simp only [mean, mul_assoc, Finset.sum_mul]
@@ -199,7 +204,8 @@ theorem corr_eq (k x z : Bit) :
 def split (A : Bit → Weights Bit) (k : Bit) : ℝ :=
   ((A 0).mean sign + sign k * (A 1).mean sign) / 2
 
-private lemma split_le (A : Bit → Weights Bit) : |split A 0| + |split A 1| ≤ 1 := by
+/-- The two absolute half-combinations of a local response sum to at most one. -/
+theorem split_le (A : Bit → Weights Bit) : |split A 0| + |split A 1| ≤ 1 := by
   have ha := abs_le.mp ((A 0).abs_mean_sign id)
   have hb := abs_le.mp ((A 1).abs_mean_sign id)
   change -1 ≤ (A 0).mean sign ∧ (A 0).mean sign ≤ 1 at ha
@@ -255,7 +261,8 @@ private lemma root_bound (k : Bit) :
   have h (x y : ℝ) : x * y ≤ ((x + y) / 2) ^ 2 := by nlinarith only [sq_nonneg (x - y)]
   exact h _ _
 
-private lemma split_mean_le {α : Type*} [Fintype α] (w : Weights α)
+/-- The split bound also holds after averaging over a source. -/
+theorem split_mean_le {α : Type*} [Fintype α] (w : Weights α)
     (A : Bit → α → Weights Bit) :
     w.mean (fun i => |split (fun x => A x i) 0|) +
     w.mean (fun i => |split (fun x => A x i) 1|) ≤ 1 := by
