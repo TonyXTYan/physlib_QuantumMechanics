@@ -86,6 +86,7 @@ import PhyslibQuantumMechanics.Nonlocality.BraggContrast
 import PhyslibQuantumMechanics.Nonlocality.BraggFringe
 import PhyslibQuantumMechanics.Nonlocality.BraggPair
 import PhyslibQuantumMechanics.Nonlocality.CHSH
+import PhyslibQuantumMechanics.Nonlocality.CHSHTrial
 import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
