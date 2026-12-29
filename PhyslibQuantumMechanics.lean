@@ -146,6 +146,10 @@ import PhyslibQuantumMechanics.Nonlocality.Rigidity
 import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit
 import PhyslibQuantumMechanics.Nonlocality.RigidityQubits
 import PhyslibQuantumMechanics.Nonlocality.RigiditySwap
+import PhyslibQuantumMechanics.Nonlocality.SchmidtAccess
+import PhyslibQuantumMechanics.Nonlocality.SchmidtBlock
+import PhyslibQuantumMechanics.Nonlocality.SchmidtCopies
+import PhyslibQuantumMechanics.Nonlocality.SchmidtPair
 import PhyslibQuantumMechanics.Nonlocality.SpinBell
 import PhyslibQuantumMechanics.Nonlocality.SpinTensor
 import PhyslibQuantumMechanics.Nonlocality.Transmon

@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2314 theorems and 774 definitions (with structures and instances) in
-180 files.
+2332 theorems and 784 definitions (with structures and instances) in
+184 files.
 
 **How to find something**
 
@@ -195,6 +195,10 @@ they are out of date.
 - [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
 - [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
 - [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
+- [Exactly when pure mode entanglement can violate CHSH](PhyslibQuantumMechanics/Nonlocality/SchmidtAccess.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtAccess`, 6 theorems, 1 definition
+- [Analysing two Schmidt modes without discarding the others](PhyslibQuantumMechanics/Nonlocality/SchmidtBlock.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtBlock`, 3 theorems, 3 definitions
+- [Two coherent copies as a number reference for one another](PhyslibQuantumMechanics/Nonlocality/SchmidtCopies.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtCopies`, 4 theorems, 2 definitions
+- [A two-mode witness in a number-resolved Schmidt basis](PhyslibQuantumMechanics/Nonlocality/SchmidtPair.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtPair`, 5 theorems, 4 definitions
 - [Stern–Gerlach analysers on a pair of spins](PhyslibQuantumMechanics/Nonlocality/SpinBell.md): `PhyslibQuantumMechanics.Nonlocality.SpinBell`, 13 theorems, 10 definitions
 - [Singlet projectors and Stern–Gerlach readout](PhyslibQuantumMechanics/Nonlocality/SpinTensor.md): `PhyslibQuantumMechanics.Nonlocality.SpinTensor`, 5 theorems, 3 definitions
 - [Relaxation and loss of phase coherence during a superconducting qubit idle](PhyslibQuantumMechanics/Nonlocality/Transmon.md): `PhyslibQuantumMechanics.Nonlocality.Transmon`, 12 theorems, 8 definitions
