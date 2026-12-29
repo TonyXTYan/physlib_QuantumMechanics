@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2077 theorems and 635 definitions (with structures and instances) in
-152 files.
+2126 theorems and 668 definitions (with structures and instances) in
+157 files.
 
 **How to find something**
 
@@ -129,6 +129,7 @@ they are out of date.
 
 `Nonlocality/`
 
+- [Local fluorescence decisions for Bell pairs](PhyslibQuantumMechanics/Nonlocality/AtomicBell.md): `PhyslibQuantumMechanics.Nonlocality.AtomicBell`, 13 theorems, 11 definitions
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
 - [Stability of coincidence correlations under amplitude errors](PhyslibQuantumMechanics/Nonlocality/BellStability.md): `PhyslibQuantumMechanics.Nonlocality.BellStability`, 8 theorems, 0 definitions
 - [Contrast bounds for fixed Bragg phase scans](PhyslibQuantumMechanics/Nonlocality/BraggContrast.md): `PhyslibQuantumMechanics.Nonlocality.BraggContrast`, 5 theorems, 0 definitions
@@ -168,10 +169,14 @@ they are out of date.
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 - [Pure pairs and the determinant of the amplitude matrix](PhyslibQuantumMechanics/Nonlocality/PurePair.md): `PhyslibQuantumMechanics.Nonlocality.PurePair`, 8 theorems, 6 definitions
 - [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions
+- [Ramsey analysis of two entangled internal states](PhyslibQuantumMechanics/Nonlocality/Ramsey.md): `PhyslibQuantumMechanics.Nonlocality.Ramsey`, 9 theorems, 4 definitions
+- [Field tolerance of an internal-state Bell test](PhyslibQuantumMechanics/Nonlocality/RamseyField.md): `PhyslibQuantumMechanics.Nonlocality.RamseyField`, 9 theorems, 5 definitions
 - [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
 - [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
 - [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
 - [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
+- [Stern–Gerlach analysers on a pair of spins](PhyslibQuantumMechanics/Nonlocality/SpinBell.md): `PhyslibQuantumMechanics.Nonlocality.SpinBell`, 13 theorems, 10 definitions
+- [Singlet projectors and Stern–Gerlach readout](PhyslibQuantumMechanics/Nonlocality/SpinTensor.md): `PhyslibQuantumMechanics.Nonlocality.SpinTensor`, 5 theorems, 3 definitions
 - [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
 - [White noise, Werner states and controls](PhyslibQuantumMechanics/Nonlocality/Werner.md): `PhyslibQuantumMechanics.Nonlocality.Werner`, 18 theorems, 5 definitions
 

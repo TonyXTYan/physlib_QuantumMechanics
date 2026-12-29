@@ -80,6 +80,7 @@ import PhyslibQuantumMechanics.ManyParticles.PairedState
 import PhyslibQuantumMechanics.ManyParticles.ThermalState
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
 import PhyslibQuantumMechanics.ManyParticles.Wick
+import PhyslibQuantumMechanics.Nonlocality.AtomicBell
 import PhyslibQuantumMechanics.Nonlocality.BellPulses
 import PhyslibQuantumMechanics.Nonlocality.BellStability
 import PhyslibQuantumMechanics.Nonlocality.BraggContrast
@@ -119,10 +120,14 @@ import PhyslibQuantumMechanics.Nonlocality.NetworkTable
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.Nonlocality.PurePair
 import PhyslibQuantumMechanics.Nonlocality.QubitBorn
+import PhyslibQuantumMechanics.Nonlocality.Ramsey
+import PhyslibQuantumMechanics.Nonlocality.RamseyField
 import PhyslibQuantumMechanics.Nonlocality.Rigidity
 import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit
 import PhyslibQuantumMechanics.Nonlocality.RigidityQubits
 import PhyslibQuantumMechanics.Nonlocality.RigiditySwap
+import PhyslibQuantumMechanics.Nonlocality.SpinBell
+import PhyslibQuantumMechanics.Nonlocality.SpinTensor
 import PhyslibQuantumMechanics.Nonlocality.Ville
 import PhyslibQuantumMechanics.Nonlocality.Werner
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
