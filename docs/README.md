@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2196 theorems and 723 definitions (with structures and instances) in
-165 files.
+2220 theorems and 737 definitions (with structures and instances) in
+168 files.
 
 **How to find something**
 
@@ -157,6 +157,9 @@ they are out of date.
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [Gisin's theorem for pure two-qubit states](PhyslibQuantumMechanics/Nonlocality/Gisin.md): `PhyslibQuantumMechanics.Nonlocality.Gisin`, 4 theorems, 1 definition
 - [Optimal CHSH measurements on a real correlation tensor](PhyslibQuantumMechanics/Nonlocality/Horodecki.md): `PhyslibQuantumMechanics.Nonlocality.Horodecki`, 9 theorems, 6 definitions
+- [Trapped-ion CHSH with state-selective fluorescence](PhyslibQuantumMechanics/Nonlocality/IonBell.md): `PhyslibQuantumMechanics.Nonlocality.IonBell`, 14 theorems, 5 definitions
+- [Spin measurements with the motional mode unobserved](PhyslibQuantumMechanics/Nonlocality/IonMotion.md): `PhyslibQuantumMechanics.Nonlocality.IonMotion`, 4 theorems, 4 definitions
+- [Entangling two ions through one shared vibrational mode](PhyslibQuantumMechanics/Nonlocality/IonSideband.md): `PhyslibQuantumMechanics.Nonlocality.IonSideband`, 6 theorems, 5 definitions
 - [Local changes of basis](PhyslibQuantumMechanics/Nonlocality/LocalAxes.md): `PhyslibQuantumMechanics.Nonlocality.LocalAxes`, 8 theorems, 3 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [Exactly which quadrature fringes admit local and hybrid models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteFringe.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe`, 5 theorems, 1 definition

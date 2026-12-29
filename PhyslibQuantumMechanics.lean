@@ -108,6 +108,9 @@ import PhyslibQuantumMechanics.Nonlocality.FinePolytope
 import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.Gisin
 import PhyslibQuantumMechanics.Nonlocality.Horodecki
+import PhyslibQuantumMechanics.Nonlocality.IonBell
+import PhyslibQuantumMechanics.Nonlocality.IonMotion
+import PhyslibQuantumMechanics.Nonlocality.IonSideband
 import PhyslibQuantumMechanics.Nonlocality.LocalAxes
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe
