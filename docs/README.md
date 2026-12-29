@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1921 theorems and 542 definitions (with structures and instances) in
-138 files.
+1987 theorems and 591 definitions (with structures and instances) in
+145 files.
 
 **How to find something**
 
@@ -149,6 +149,13 @@ they are out of date.
 - [The binary local polytope](PhyslibQuantumMechanics/Nonlocality/FinePolytope.md): `PhyslibQuantumMechanics.Nonlocality.FinePolytope`, 4 theorems, 12 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
+- [Exactly which quadrature fringes admit local and hybrid models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteFringe.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe`, 5 theorems, 1 definition
+- [Greenberger–Horne–Zeilinger predictions from three local analysers](PhyslibQuantumMechanics/Nonlocality/MultipartiteGHZ.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteGHZ`, 15 theorems, 10 definitions
+- [Win probabilities in the GHZ and Svetlichny games](PhyslibQuantumMechanics/Nonlocality/MultipartiteGames.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteGames`, 8 theorems, 4 definitions
+- [From three-party probabilities to full correlations](PhyslibQuantumMechanics/Nonlocality/MultipartiteLaw.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteLaw`, 12 theorems, 14 definitions
+- [Three stations and two notions of locality](PhyslibQuantumMechanics/Nonlocality/MultipartiteLocal.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteLocal`, 11 theorems, 12 definitions
+- [Quantum upper bounds and their three-qubit realisation](PhyslibQuantumMechanics/Nonlocality/MultipartiteQuantum.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteQuantum`, 6 theorems, 7 definitions
+- [Which GHZ experiments rule out which local models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteTests.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteTests`, 9 theorems, 1 definition
 - [Sharp visibility threshold for the swapping experiment](PhyslibQuantumMechanics/Nonlocality/Network.md): `PhyslibQuantumMechanics.Nonlocality.Network`, 11 theorems, 7 definitions
 - [A Bell inequality for two independent sources](PhyslibQuantumMechanics/Nonlocality/NetworkBilocal.md): `PhyslibQuantumMechanics.Nonlocality.NetworkBilocal`, 13 theorems, 16 definitions
 - [Reducing measurable independent sources to four response plans per side](PhyslibQuantumMechanics/Nonlocality/NetworkReduction.md): `PhyslibQuantumMechanics.Nonlocality.NetworkReduction`, 10 theorems, 10 definitions
