@@ -6,14 +6,14 @@ Keep the three station responses local but allow the two finite sources
 to have a joint law p. Its distance d from the product of its own
 marginals is measured in total variation. The two marginal constraints
 are essential. Centring each end response at 1/2 costs d/2 in a product
-average, rather than the d available for a general bounded observable.
+average. For a general observable in [0,1] the bound is d.
 
 * `product_bound` gives the centred bound.
 * `balanced_bound` gives 2 min(|I|, |J|) ≤ 1/2 + d for every such model.
 
-Use the full four-output experiment with the same joint source law for
+Retain all four middle outcomes with the same joint source law for
 all settings. No central result is selected. This bound concerns the
-unobserved source law, not the distance between measured marginals.
+unobserved source law. The measured marginals may be identical.
 
 ### `PhyslibQuantumMechanics.Network.Model.Marginals`
 

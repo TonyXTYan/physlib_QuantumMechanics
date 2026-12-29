@@ -3,7 +3,7 @@
 Module `PhyslibQuantumMechanics.Nonlocality.RepeaterBell`, source [`PhyslibQuantumMechanics/Nonlocality/RepeaterBell.lean`](../../../PhyslibQuantumMechanics/Nonlocality/RepeaterBell.lean).
 
 For a chain of visibility product v, the corrected score 2√2 v
-attains the optimum over projective qubit analysers. The positive
+attains the optimum over non-degenerate spin measurements. The positive
 CHSH orientation agrees with the circuit implementation. Locality
 here refers to the two-input endpoint table, conditional on a ready
 pair. The two-setting threshold does not test source independence.
