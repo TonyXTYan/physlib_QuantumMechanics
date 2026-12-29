@@ -184,7 +184,7 @@ with the part `g` of one of them outside the axis.
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.PulseShape.Turns.sub_le {Ω Ω' b c d b' c' d' G g : ℝ → ℝ}
-  {δ δ' x y : ℝ} (h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω δ b c d x y)
+  {«δ» δ' x y : ℝ} (h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω «δ» b c d x y)
   (h' : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω' δ' b' c' d' x y) (hxy : x ≤ y)
   (cG : Continuous G) (hG : ∀ s ∈ Set.Icc x y, |Ω s - Ω' s| ≤ G s) (G0 : ∀ (s : ℝ), 0 ≤ G s)
   (cg : Continuous g) (g0 : ∀ (s : ℝ), 0 ≤ g s)
@@ -192,12 +192,12 @@ theorem PhyslibQuantumMechanics.Bragg.PulseShape.Turns.sub_le {Ω Ω' b c d b' c
   (hu : ∀ s ∈ Set.Icc x y, b' s ^ 2 + c' s ^ 2 ≤ 1) :
   √((b x - b' x) ^ 2 + (c x - c' x) ^ 2 + (d x - d' x) ^ 2) ≤
     √((b y - b' y) ^ 2 + (c y - c' y) ^ 2 + (d y - d' y) ^ 2) +
-      ((∫ (s : ℝ) in x..y, G s) + |δ - δ'| * ∫ (s : ℝ) in x..y, g s)
+      ((∫ (s : ℝ) in x..y, G s) + |«δ» - δ'| * ∫ (s : ℝ) in x..y, g s)
 ```
 
 Hypotheses:
 
-- `h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω δ b c d x y`
+- `h : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω «δ» b c d x y`
 - `h' : PhyslibQuantumMechanics.Bragg.PulseShape.Turns Ω' δ' b' c' d' x y`
 - `hxy : x ≤ y`
 - `cG : Continuous G`

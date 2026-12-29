@@ -309,19 +309,19 @@ Each amplitude also has the phase of its energy and of the light shift `(Ω₁²
 theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le {Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
   {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
   (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0)
-  (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν)
+  (hΩ₂ : Ω₂ ≠ 0) {D ν w s «δ» : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν)
   (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν)
   {t : ℝ} (ht : t ∈ Set.Icc 0 T) (hw : w = (|Ω₁| + |Ω₂|) / 2) (hs : s = (ν + w ^ 2 / |D|) * t)
-  (hδ : δ = ω₁ - ω₂ - (E 1 - E 0)) {q : PhyslibQuantumMechanics.Rabi.State}
+  (hδ : «δ» = ω₁ - ω₂ - (E 1 - E 0)) {q : PhyslibQuantumMechanics.Rabi.State}
   (hq :
     q =
-      (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t).mulVec
+      (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) «δ» (φ₁ - φ₂) t).mulVec
         ![c 0 0, c 1 0]) :
   ‖!₂[c 0 t -
-          PhyslibQuantumMechanics.Bragg.ph (-((E 0 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) - δ / 2) * t)) *
+          PhyslibQuantumMechanics.Bragg.ph (-((E 0 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) - «δ» / 2) * t)) *
             q 0,
         c 1 t -
-          PhyslibQuantumMechanics.Bragg.ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + δ / 2) * t)) *
+          PhyslibQuantumMechanics.Bragg.ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + «δ» / 2) * t)) *
             q 1]‖ ≤
     (w / |D|) ^ 2 * ((1 + s) * (2 + s) + Γ * t / 2) * ‖!₂[c 0 0, c 1 0]‖
 ```
@@ -339,5 +339,5 @@ Hypotheses:
 - `ht : t ∈ Set.Icc 0 T`
 - `hw : w = (|Ω₁| + |Ω₂|) / 2`
 - `hs : s = (ν + w ^ 2 / |D|) * t`
-- `hδ : δ = ω₁ - ω₂ - (E 1 - E 0)`
-- `hq : q = (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t).mulVec ![c 0 0, c 1 0]`
+- `hδ : «δ» = ω₁ - ω₂ - (E 1 - E 0)`
+- `hq : q = (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) «δ» (φ₁ - φ₂) t).mulVec ![c 0 0, c 1 0]`

@@ -24,6 +24,7 @@ import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.IncomingState
+import PhyslibQuantumMechanics.Dynamics.HarmonicDrive
 import PhyslibQuantumMechanics.Dynamics.LightLadder
 import PhyslibQuantumMechanics.Dynamics.Lindblad
 import PhyslibQuantumMechanics.Dynamics.LindbladBounds

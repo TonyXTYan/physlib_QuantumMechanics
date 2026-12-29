@@ -409,29 +409,29 @@ theorem PhyslibQuantumMechanics.Bragg.chi_apply (ω : ℤ → ℝ) (Ω φ : ℝ)
 Coefficients of size `(|Ω|/2)/δ`.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_coef_le {Ω φ δ x : ℝ} (hδ : 0 < δ) (hx : δ ≤ |x|) :
-  ‖-(↑(Ω / 2) * PhyslibQuantumMechanics.Bragg.ph φ / ↑x)‖ ≤ |Ω| / (2 * δ)
+theorem PhyslibQuantumMechanics.Bragg.norm_coef_le {Ω φ «δ» x : ℝ} (hδ : 0 < «δ») (hx : «δ» ≤ |x|) :
+  ‖-(↑(Ω / 2) * PhyslibQuantumMechanics.Bragg.ph φ / ↑x)‖ ≤ |Ω| / (2 * «δ»)
 ```
 
 Hypotheses:
 
-- `hδ : 0 < δ`
-- `hx : δ ≤ |x|`
+- `hδ : 0 < «δ»`
+- `hx : «δ» ≤ |x|`
 
 ### `PhyslibQuantumMechanics.Bragg.norm_chi_le`
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_chi_le {ω : ℤ → ℝ} {Ω δ : ℝ} (φ : ℝ) (hδ : 0 < δ)
-  (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
+theorem PhyslibQuantumMechanics.Bragg.norm_chi_le {ω : ℤ → ℝ} {Ω «δ» : ℝ} (φ : ℝ) (hδ : 0 < «δ»)
+  (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
   ‖PhyslibQuantumMechanics.Bragg.chi ω Ω φ a‖ ≤
-    |Ω| / (2 * δ) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
+    |Ω| / (2 * «δ») * ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
 Hypotheses:
 
-- `hδ : 0 < δ`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hδ : 0 < «δ»`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 
 ### `PhyslibQuantumMechanics.Bragg.resid`
 
@@ -527,18 +527,18 @@ theorem PhyslibQuantumMechanics.Bragg.norm_embed_gen_sq (Ω Δ φ : ℝ)
 ### `PhyslibQuantumMechanics.Bragg.norm_resid_le`
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_resid_le {ω : ℤ → ℝ} {Ω δ : ℝ} (Δ φ : ℝ) (hδ : 0 < δ)
-  (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
+theorem PhyslibQuantumMechanics.Bragg.norm_resid_le {ω : ℤ → ℝ} {Ω «δ» : ℝ} (Δ φ : ℝ) (hδ : 0 < «δ»)
+  (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|) (a : PhyslibQuantumMechanics.Rabi.State) :
   ‖PhyslibQuantumMechanics.Bragg.resid ω Ω φ a
         ((PhyslibQuantumMechanics.Dynamics.gen 1 (PhyslibQuantumMechanics.Bragg.ham 1 Ω Δ φ)) a)‖ ≤
-    |Ω| / (2 * δ) * (√(3 * Ω ^ 2 + Δ ^ 2) / 2) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
+    |Ω| / (2 * «δ») * (√(3 * Ω ^ 2 + Δ ^ 2) / 2) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
 Hypotheses:
 
-- `hδ : 0 < δ`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hδ : 0 < «δ»`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 
 ## E. The two-level reduction
 
@@ -583,8 +583,8 @@ be at `±Δ/2` after subtracting the common energy and the two neighbouring freq
 up to `(|Ω|/δ)(1 + t√(3Ω² + Δ²)/4)`, in norm.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le {ω : ℤ → ℝ} {Ω Δ φ δ : ℝ} (hW : Ω ^ 2 + Δ ^ 2 ≠ 0)
-  (hδ : 0 < δ) (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|)
+theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le {ω : ℤ → ℝ} {Ω Δ φ «δ» : ℝ} (hW : Ω ^ 2 + Δ ^ 2 ≠ 0)
+  (hδ : 0 < «δ») (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|)
   {ψ : ℝ → ↥PhyslibQuantumMechanics.Bragg.Ladder}
   (hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ)
   {a : PhyslibQuantumMechanics.Rabi.State} (hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a)
@@ -592,17 +592,17 @@ theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le {ω : ℤ → ℝ} {Ω �
   ‖ψ t -
         PhyslibQuantumMechanics.Bragg.embed
           ((PhyslibQuantumMechanics.Bragg.pulse Ω Δ φ t).mulVec a)‖ ≤
-    |Ω| / δ * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
+    |Ω| / «δ» * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
 Hypotheses:
 
 - `hW : Ω ^ 2 + Δ ^ 2 ≠ 0`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `h0 : ω 0 = Δ / 2`
 - `h1 : ω 1 = -(Δ / 2)`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 - `hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ`
 - `hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a`
 - `ht : 0 ≤ t`
@@ -613,24 +613,24 @@ Hypotheses:
 bound of `norm_sub_pulse_le`.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.leakage_le {ω : ℤ → ℝ} {Ω Δ φ δ : ℝ} (hW : Ω ^ 2 + Δ ^ 2 ≠ 0)
-  (hδ : 0 < δ) (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|)
+theorem PhyslibQuantumMechanics.Bragg.leakage_le {ω : ℤ → ℝ} {Ω Δ φ «δ» : ℝ} (hW : Ω ^ 2 + Δ ^ 2 ≠ 0)
+  (hδ : 0 < «δ») (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|)
   {ψ : ℝ → ↥PhyslibQuantumMechanics.Bragg.Ladder}
   (hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ)
   {a : PhyslibQuantumMechanics.Rabi.State} (hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a)
   {t : ℝ} (ht : 0 ≤ t) :
   (∑' (n : ℤ), if n = 0 ∨ n = 1 then 0 else ‖↑(ψ t) n‖ ^ 2) ≤
-    (|Ω| / δ * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖) ^ 2
+    (|Ω| / «δ» * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖) ^ 2
 ```
 
 Hypotheses:
 
 - `hW : Ω ^ 2 + Δ ^ 2 ≠ 0`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `h0 : ω 0 = Δ / 2`
 - `h1 : ω 1 = -(Δ / 2)`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 - `hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ`
 - `hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a`
 - `ht : 0 ≤ t`
@@ -642,8 +642,8 @@ pulse is at most `(|Ω|/δ)(1 + π√3/4)`: small when the Rabi frequency is sma
 distance `δ` to the neighbouring levels (Bragg regime).
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le_of_pi {ω : ℤ → ℝ} {Ω φ δ : ℝ} (hΩ : Ω ≠ 0)
-  (hδ : 0 < δ) (h0 : ω 0 = 0) (h1 : ω 1 = 0) (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|)
+theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le_of_pi {ω : ℤ → ℝ} {Ω φ «δ» : ℝ} (hΩ : Ω ≠ 0)
+  (hδ : 0 < «δ») (h0 : ω 0 = 0) (h1 : ω 1 = 0) (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|)
   {ψ : ℝ → ↥PhyslibQuantumMechanics.Bragg.Ladder}
   (hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ)
   {a : PhyslibQuantumMechanics.Rabi.State} (hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a)
@@ -651,17 +651,17 @@ theorem PhyslibQuantumMechanics.Bragg.norm_sub_pulse_le_of_pi {ω : ℤ → ℝ}
   ‖ψ t -
         PhyslibQuantumMechanics.Bragg.embed
           ((PhyslibQuantumMechanics.Bragg.pulse Ω 0 φ t).mulVec a)‖ ≤
-    |Ω| / δ * (1 + Real.pi * √3 / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
+    |Ω| / «δ» * (1 + Real.pi * √3 / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖
 ```
 
 Hypotheses:
 
 - `hΩ : Ω ≠ 0`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `h0 : ω 0 = 0`
 - `h1 : ω 1 = 0`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 - `hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ`
 - `hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a`
 - `ht : 0 ≤ t`
