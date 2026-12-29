@@ -10,6 +10,8 @@ import PhyslibQuantumMechanics.AtomicPhysics.ShelvingState
 import PhyslibQuantumMechanics.AtomicPhysics.ShelvingSurvival
 import PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient
 import PhyslibQuantumMechanics.AtomicPhysics.Transient
+import PhyslibQuantumMechanics.AtomicPhysics.Zeeman
+import PhyslibQuantumMechanics.AtomicPhysics.ZeemanDynamics
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggObservation
 import PhyslibQuantumMechanics.Dynamics.BraggPhase

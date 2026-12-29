@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1698 theorems and 412 definitions (with structures and instances) in
-114 files.
+1725 theorems and 429 definitions (with structures and instances) in
+116 files.
 
 **How to find something**
 
@@ -47,6 +47,8 @@ they are out of date.
 - [Persistence of the dark state](PhyslibQuantumMechanics/AtomicPhysics/ShelvingSurvival.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingSurvival`, 4 theorems, 0 definitions
 - [Integrated brightness during shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingTransient.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient`, 7 theorems, 2 definitions
 - [The transient in the integrated decay rate](PhyslibQuantumMechanics/AtomicPhysics/Transient.md): `PhyslibQuantumMechanics.AtomicPhysics.Transient`, 7 theorems, 2 definitions
+- [Polarisation and branching between two Zeeman doublets](PhyslibQuantumMechanics/AtomicPhysics/Zeeman.md): `PhyslibQuantumMechanics.AtomicPhysics.Zeeman`, 18 theorems, 12 definitions
+- [Exact shelving dynamics inside a four-level Zeeman atom](PhyslibQuantumMechanics/AtomicPhysics/ZeemanDynamics.md): `PhyslibQuantumMechanics.AtomicPhysics.ZeemanDynamics`, 8 theorems, 5 definitions
 
 `Dynamics/`
 
@@ -76,7 +78,7 @@ they are out of date.
 - [Existence and uniqueness for an atom on two infinite momentum ladders](PhyslibQuantumMechanics/Dynamics/LightLadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LightLadderExistence`, 4 theorems, 0 definitions
 - [The finite-dimensional Lindblad equation](PhyslibQuantumMechanics/Dynamics/Lindblad.md): `PhyslibQuantumMechanics.Dynamics.Lindblad`, 12 theorems, 2 definitions
 - [Stability of open quantum dynamics](PhyslibQuantumMechanics/Dynamics/LindbladBounds.md): `PhyslibQuantumMechanics.Dynamics.LindbladBounds`, 6 theorems, 0 definitions
-- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 5 theorems, 2 definitions
+- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 6 theorems, 2 definitions
 - [Sensitivity to the Hamiltonian and jumps](PhyslibQuantumMechanics/Dynamics/LindbladPerturbation.md): `PhyslibQuantumMechanics.Dynamics.LindbladPerturbation`, 6 theorems, 1 definition
 - [Time integration of a square Bragg mirror pulse](PhyslibQuantumMechanics/Dynamics/MirrorIntegration.md): `PhyslibQuantumMechanics.Dynamics.MirrorIntegration`, 5 theorems, 3 definitions
 - [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
