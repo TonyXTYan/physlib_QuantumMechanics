@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1746 theorems and 445 definitions (with structures and instances) in
-120 files.
+1776 theorems and 455 definitions (with structures and instances) in
+125 files.
 
 **How to find something**
 
@@ -135,13 +135,18 @@ they are out of date.
 - [The exact two-atom fringe from two infinite Bragg ladders](PhyslibQuantumMechanics/Nonlocality/BraggFringe.md): `PhyslibQuantumMechanics.Nonlocality.BraggFringe`, 7 theorems, 4 definitions
 - [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 24 theorems, 11 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [Sequential CHSH tests with memory](PhyslibQuantumMechanics/Nonlocality/CHSHAnytime.md): `PhyslibQuantumMechanics.Nonlocality.CHSHAnytime`, 7 theorems, 6 definitions
+- [A score for trials with rare detections](PhyslibQuantumMechanics/Nonlocality/CHSHChange.md): `PhyslibQuantumMechanics.Nonlocality.CHSHChange`, 6 theorems, 1 definition
 - [CHSH conditional on the past and the hidden state](PhyslibQuantumMechanics/Nonlocality/CHSHConditional.md): `PhyslibQuantumMechanics.Nonlocality.CHSHConditional`, 3 theorems, 4 definitions
 - [The evidence from one CHSH trial](PhyslibQuantumMechanics/Nonlocality/CHSHFactor.md): `PhyslibQuantumMechanics.Nonlocality.CHSHFactor`, 6 theorems, 4 definitions
+- [Power of a monitored Bell test](PhyslibQuantumMechanics/Nonlocality/CHSHPower.md): `PhyslibQuantumMechanics.Nonlocality.CHSHPower`, 3 theorems, 1 definition
 - [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
 - [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
+- [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
+- [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
 
 `OneDimension/`
 
