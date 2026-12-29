@@ -100,6 +100,11 @@ import PhyslibQuantumMechanics.Nonlocality.FineHidden
 import PhyslibQuantumMechanics.Nonlocality.FinePolytope
 import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
+import PhyslibQuantumMechanics.Nonlocality.Network
+import PhyslibQuantumMechanics.Nonlocality.NetworkBilocal
+import PhyslibQuantumMechanics.Nonlocality.NetworkReduction
+import PhyslibQuantumMechanics.Nonlocality.NetworkSwap
+import PhyslibQuantumMechanics.Nonlocality.NetworkTable
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.Nonlocality.Rigidity
 import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit

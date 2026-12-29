@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1852 theorems and 497 definitions (with structures and instances) in
-133 files.
+1921 theorems and 542 definitions (with structures and instances) in
+138 files.
 
 **How to find something**
 
@@ -149,6 +149,11 @@ they are out of date.
 - [The binary local polytope](PhyslibQuantumMechanics/Nonlocality/FinePolytope.md): `PhyslibQuantumMechanics.Nonlocality.FinePolytope`, 4 theorems, 12 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
+- [Sharp visibility threshold for the swapping experiment](PhyslibQuantumMechanics/Nonlocality/Network.md): `PhyslibQuantumMechanics.Nonlocality.Network`, 11 theorems, 7 definitions
+- [A Bell inequality for two independent sources](PhyslibQuantumMechanics/Nonlocality/NetworkBilocal.md): `PhyslibQuantumMechanics.Nonlocality.NetworkBilocal`, 13 theorems, 16 definitions
+- [Reducing measurable independent sources to four response plans per side](PhyslibQuantumMechanics/Nonlocality/NetworkReduction.md): `PhyslibQuantumMechanics.Nonlocality.NetworkReduction`, 10 theorems, 10 definitions
+- [Two Bell pairs and entanglement swapping](PhyslibQuantumMechanics/Nonlocality/NetworkSwap.md): `PhyslibQuantumMechanics.Nonlocality.NetworkSwap`, 22 theorems, 8 definitions
+- [The full entanglement-swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkTable.md): `PhyslibQuantumMechanics.Nonlocality.NetworkTable`, 13 theorems, 4 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 - [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
 - [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
