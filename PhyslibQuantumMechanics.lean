@@ -100,6 +100,9 @@ import PhyslibQuantumMechanics.Nonlocality.FineBoxes
 import PhyslibQuantumMechanics.Nonlocality.FineHidden
 import PhyslibQuantumMechanics.Nonlocality.FinePolytope
 import PhyslibQuantumMechanics.Nonlocality.Fringe
+import PhyslibQuantumMechanics.Nonlocality.Gisin
+import PhyslibQuantumMechanics.Nonlocality.Horodecki
+import PhyslibQuantumMechanics.Nonlocality.LocalAxes
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe
 import PhyslibQuantumMechanics.Nonlocality.MultipartiteGHZ
@@ -114,11 +117,14 @@ import PhyslibQuantumMechanics.Nonlocality.NetworkReduction
 import PhyslibQuantumMechanics.Nonlocality.NetworkSwap
 import PhyslibQuantumMechanics.Nonlocality.NetworkTable
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
+import PhyslibQuantumMechanics.Nonlocality.PurePair
+import PhyslibQuantumMechanics.Nonlocality.QubitBorn
 import PhyslibQuantumMechanics.Nonlocality.Rigidity
 import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit
 import PhyslibQuantumMechanics.Nonlocality.RigidityQubits
 import PhyslibQuantumMechanics.Nonlocality.RigiditySwap
 import PhyslibQuantumMechanics.Nonlocality.Ville
+import PhyslibQuantumMechanics.Nonlocality.Werner
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
 import PhyslibQuantumMechanics.OneDimension.InfiniteSquareWell

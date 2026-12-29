@@ -1582,6 +1582,37 @@ PhyslibQuantumMechanics.Bell.fringeShift	def	docs/PhyslibQuantumMechanics/Nonloc
 PhyslibQuantumMechanics.Bell.bellS_fringe_optimal	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Fringe.md	PhyslibQuantumMechanics/Nonlocality/Fringe.lean	Both pairs of settings are in quadrature.
 PhyslibQuantumMechanics.Bell.fringe_max	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Fringe.md	PhyslibQuantumMechanics/Nonlocality/Fringe.lean	Exact maximum over a common shift, including a constant fringe.
 PhyslibQuantumMechanics.Bell.fringe_violation_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Fringe.md	PhyslibQuantumMechanics/Nonlocality/Fringe.lean	A common shift can give a signed CHSH value above two precisely when `B + √2 ‖K‖ > 1`.
+PhyslibQuantumMechanics.TwoQubit.Ket.Product	def	docs/PhyslibQuantumMechanics/Nonlocality/Gisin.md	PhyslibQuantumMechanics/Nonlocality/Gisin.lean	The computational amplitudes factor into one vector on each side.
+PhyslibQuantumMechanics.TwoQubit.Ket.product_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Gisin.md	PhyslibQuantumMechanics/Nonlocality/Gisin.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.spectrum	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Gisin.md	PhyslibQuantumMechanics/Nonlocality/Gisin.lean	Full spectrum, including product states and maximally entangled states.
+PhyslibQuantumMechanics.TwoQubit.Ket.maximum	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Gisin.md	PhyslibQuantumMechanics/Nonlocality/Gisin.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.gisin	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Gisin.md	PhyslibQuantumMechanics/Nonlocality/Gisin.lean	A pure two-qubit state violates some CHSH inequality iff entangled.
+PhyslibQuantumMechanics.TwoQubit.Axis	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Cartesian Bloch coordinates in X,Y,Z order.
+PhyslibQuantumMechanics.TwoQubit.Tensor	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	The real linear map from Bob's coordinates to Alice's.
+PhyslibQuantumMechanics.TwoQubit.score	def	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Signed CHSH score for four analyser directions.
+PhyslibQuantumMechanics.TwoQubit.scores	def	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Attainable absolute scores for non-degenerate binary projective measurements.
+PhyslibQuantumMechanics.TwoQubit.squaredGain	def	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Eigenvalues of TᵀT in decreasing order, with multiplicity.
+PhyslibQuantumMechanics.TwoQubit.frame	def	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	A frame of right singular directions, including zero singular values.
+PhyslibQuantumMechanics.TwoQubit.gain_antitone	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	
+PhyslibQuantumMechanics.TwoQubit.spectral	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	
+PhyslibQuantumMechanics.TwoQubit.gain_eq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	
+PhyslibQuantumMechanics.TwoQubit.plane_le	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Two perpendicular directions capture at most the leading two gains.
+PhyslibQuantumMechanics.TwoQubit.score_split	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	
+PhyslibQuantumMechanics.TwoQubit.score_le	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	
+PhyslibQuantumMechanics.TwoQubit.attain_plane	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Alice aligns with the two images.
+PhyslibQuantumMechanics.TwoQubit.horodecki	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Horodecki's formula, as a maximum with a witnessing quadruple.
+PhyslibQuantumMechanics.TwoQubit.violation_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Horodecki.md	PhyslibQuantumMechanics/Nonlocality/Horodecki.lean	Strict violation is possible precisely above the sum-of-squares boundary.
+PhyslibQuantumMechanics.TwoQubit.Gate	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.rotate	def	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	Local unitary evolution in the Schrödinger picture.
+PhyslibQuantumMechanics.TwoQubit.undo	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.pull	def	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	Pull an axis back through the local gate in the Heisenberg picture.
+PhyslibQuantumMechanics.TwoQubit.pull_pauli	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.pull_norm	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.pull_projector	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.rotate_mean	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.rotate_prob	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.rotate_score	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	
+PhyslibQuantumMechanics.TwoQubit.local_invariance	theorem	docs/PhyslibQuantumMechanics/Nonlocality/LocalAxes.md	PhyslibQuantumMechanics/Nonlocality/LocalAxes.lean	Local unitaries preserve the entire set of projective CHSH scores.
 PhyslibQuantumMechanics.Bell.Unresolved.counts	def	docs/PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md	PhyslibQuantumMechanics/Nonlocality/MultimodeBell.lean	Detected coincidence counts in the output ports `i` and `j`.
 PhyslibQuantumMechanics.Bell.Unresolved.total	def	docs/PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md	PhyslibQuantumMechanics/Nonlocality/MultimodeBell.lean	Total accepted intensity, expressed in terms of the incoming modes.
 PhyslibQuantumMechanics.Bell.Unresolved.observed	def	docs/PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md	PhyslibQuantumMechanics/Nonlocality/MultimodeBell.lean	Correlation of the four accumulated counts.
@@ -1859,6 +1890,58 @@ PhyslibQuantumMechanics.Bell.two_sqrt_two_sub_bellS	theorem	docs/PhyslibQuantumM
 PhyslibQuantumMechanics.Bell.pairTotal_nonneg	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md	PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.lean	
 PhyslibQuantumMechanics.Bell.bellS_pairCorr_le	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md	PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.lean	At these phases no state exceeds `2√2`, however many particles it has.
 PhyslibQuantumMechanics.Bell.exists_bellS_eq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md	PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.lean	With Alice's phase matched to the state, `S = 2√2 · 2 |⟨Φ₀₀, Φ₁₁⟩| / N`.
+PhyslibQuantumMechanics.TwoQubit.arrow	def	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	The vector of (unnormalised) spin averages of a Hermitian matrix.
+PhyslibQuantumMechanics.TwoQubit.dot_arrow	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.arrow_sq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli_arrow	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	A traceless Hermitian matrix is already a Pauli observable up to scale.
+PhyslibQuantumMechanics.TwoQubit.Ket	structure	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	Normalised amplitude matrix of a pure pair.
+PhyslibQuantumMechanics.TwoQubit.Ket.amp	def	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.state	def	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	Pure projector in the computational basis.
+PhyslibQuantumMechanics.TwoQubit.Ket.steer	def	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	Transpose on Bob's side comes from the coefficient ordering.
+PhyslibQuantumMechanics.TwoQubit.Ket.steer_star	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.mean	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.tensor_apply	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.tangle	def	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	Four times the squared modulus of the determinant, the squared concurrence of a pure two-qubit state.
+PhyslibQuantumMechanics.TwoQubit.Ket.image_sq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Ket.marginal_sq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/PurePair.md	PhyslibQuantumMechanics/Nonlocality/PurePair.lean	
+PhyslibQuantumMechanics.TwoQubit.Q	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.Pair	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.PairOp	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.State	structure	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	A physical two-qubit density matrix, in Alice then Bob order.
+PhyslibQuantumMechanics.TwoQubit.length_sq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	The Pauli observable is linear in the axis even off the sphere.
+PhyslibQuantumMechanics.TwoQubit.pauli_apply	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli_star	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli_trace	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli_det	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.pauli_square	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.sign	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	Bit false denotes the +1 eigenspace.
+PhyslibQuantumMechanics.TwoQubit.projector	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.projector_star	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.projector_square	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.expect	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	Real part of the expectation of a product operator.
+PhyslibQuantumMechanics.TwoQubit.expect_add_left	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.expect_add_right	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.expect_smul_left	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.expect_smul_right	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.expect_one	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.weighted	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	Alice's three spin averages weighted by a given Bob observable.
+PhyslibQuantumMechanics.TwoQubit.dot_weighted	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.tensor	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	Correlation tensor with the Bob index in the column.
+PhyslibQuantumMechanics.TwoQubit.dot_tensor	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.alice	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.bob	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.dot_bob	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.prob	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	The Born probability for the pair of projectors.
+PhyslibQuantumMechanics.TwoQubit.born	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.prob_nonneg	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.marginal_left	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.marginal_right	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.table	def	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.valid	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.noSignalling	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.corr	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
+PhyslibQuantumMechanics.TwoQubit.table_score	theorem	docs/PhyslibQuantumMechanics/Nonlocality/QubitBorn.md	PhyslibQuantumMechanics/Nonlocality/QubitBorn.lean	
 PhyslibQuantumMechanics.CHSH.Rigidity.Arm.op	def	docs/PhyslibQuantumMechanics/Nonlocality/Rigidity.md	PhyslibQuantumMechanics/Nonlocality/Rigidity.lean	The two measurements indexed by `false` and `true`, with `none` for the identity.
 PhyslibQuantumMechanics.CHSH.Rigidity.Test.stabiliser_bound	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Rigidity.md	PhyslibQuantumMechanics/Nonlocality/Rigidity.lean	Alignment of the output qubits in the two Pauli bases.
 PhyslibQuantumMechanics.CHSH.Rigidity.Test.act	def	docs/PhyslibQuantumMechanics/Nonlocality/Rigidity.md	PhyslibQuantumMechanics/Nonlocality/Rigidity.lean	Apply at most one observable at each station.
@@ -1937,6 +2020,29 @@ PhyslibQuantumMechanics.CHSH.Rigidity.Test.extract_second_b	theorem	docs/Physlib
 PhyslibQuantumMechanics.ville_finite	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	A uniform bound on the probability of any crossing by a fixed horizon.
 PhyslibQuantumMechanics.ville	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	Ville's inequality for all discrete times, with no terminal horizon.
 PhyslibQuantumMechanics.ville_family	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	Preallocate error levels to a finite family.
+PhyslibQuantumMechanics.TwoQubit.white	def	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	The maximally mixed pair.
+PhyslibQuantumMechanics.TwoQubit.depolarise	def	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	Global depolarising channel, parameterised by the retained fraction.
+PhyslibQuantumMechanics.TwoQubit.white_mean	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.white_prob	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.depolarise_mean	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.depolarise_prob	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.depolarise_dot	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.score_scale	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.depolarise_max	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.depolarise_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.zeroPair	def	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.zeroPair_max	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.zeroPair_corr	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.singlet	def	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	Antisymmetric pure state (|01⟩ − |10⟩)/√2.
+PhyslibQuantumMechanics.TwoQubit.singlet_steer	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.singlet_tensor	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.werner	def	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	Werner mixture of the singlet and the maximally mixed pair.
+PhyslibQuantumMechanics.TwoQubit.werner_tensor	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.werner_max	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.werner_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	The boundary v = 1/√2 does not suffice for strict violation.
+PhyslibQuantumMechanics.TwoQubit.white_max	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.singlet_cell	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
+PhyslibQuantumMechanics.TwoQubit.werner_cell	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Werner.md	PhyslibQuantumMechanics/Nonlocality/Werner.lean	
 PhyslibQuantumMechanics.FiniteWell.circle_condition	theorem	docs/PhyslibQuantumMechanics/OneDimension/FiniteWell.md	PhyslibQuantumMechanics/OneDimension/FiniteWell.lean	`(kb)² + (κb)² = D²` with `D² = 2mV₀b²/ħ²`, `E = ħ²k²/2m` and `V₀ - E = ħ²κ²/2m`.
 PhyslibQuantumMechanics.FiniteWell.even_matching	theorem	docs/PhyslibQuantumMechanics/OneDimension/FiniteWell.md	PhyslibQuantumMechanics/OneDimension/FiniteWell.lean	**Even states.** `A cos kx` inside and `B e^{-κ(x-b)}` outside match in value and slope at `b`, with a nonzero wave, exactly when `κ cos kb = k sin kb`.
 PhyslibQuantumMechanics.FiniteWell.odd_matching	theorem	docs/PhyslibQuantumMechanics/OneDimension/FiniteWell.md	PhyslibQuantumMechanics/OneDimension/FiniteWell.lean	**Odd states.** `A sin kx` inside and `B e^{-κ(x-b)}` outside match exactly when `κ sin kb = -k cos kb`.

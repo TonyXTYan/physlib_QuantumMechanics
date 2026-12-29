@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2006 theorems and 600 definitions (with structures and instances) in
-146 files.
+2077 theorems and 635 definitions (with structures and instances) in
+152 files.
 
 **How to find something**
 
@@ -149,6 +149,9 @@ they are out of date.
 - [Stochastic local responses and Fine's joint law](PhyslibQuantumMechanics/Nonlocality/FineHidden.md): `PhyslibQuantumMechanics.Nonlocality.FineHidden`, 4 theorems, 2 definitions
 - [The binary local polytope](PhyslibQuantumMechanics/Nonlocality/FinePolytope.md): `PhyslibQuantumMechanics.Nonlocality.FinePolytope`, 4 theorems, 12 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
+- [Gisin's theorem for pure two-qubit states](PhyslibQuantumMechanics/Nonlocality/Gisin.md): `PhyslibQuantumMechanics.Nonlocality.Gisin`, 4 theorems, 1 definition
+- [Optimal CHSH measurements on a real correlation tensor](PhyslibQuantumMechanics/Nonlocality/Horodecki.md): `PhyslibQuantumMechanics.Nonlocality.Horodecki`, 9 theorems, 6 definitions
+- [Local changes of basis](PhyslibQuantumMechanics/Nonlocality/LocalAxes.md): `PhyslibQuantumMechanics.Nonlocality.LocalAxes`, 8 theorems, 3 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [Exactly which quadrature fringes admit local and hybrid models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteFringe.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe`, 5 theorems, 1 definition
 - [Greenberger–Horne–Zeilinger predictions from three local analysers](PhyslibQuantumMechanics/Nonlocality/MultipartiteGHZ.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteGHZ`, 15 theorems, 10 definitions
@@ -163,11 +166,14 @@ they are out of date.
 - [Two Bell pairs and entanglement swapping](PhyslibQuantumMechanics/Nonlocality/NetworkSwap.md): `PhyslibQuantumMechanics.Nonlocality.NetworkSwap`, 22 theorems, 8 definitions
 - [The full entanglement-swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkTable.md): `PhyslibQuantumMechanics.Nonlocality.NetworkTable`, 13 theorems, 4 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
+- [Pure pairs and the determinant of the amplitude matrix](PhyslibQuantumMechanics/Nonlocality/PurePair.md): `PhyslibQuantumMechanics.Nonlocality.PurePair`, 8 theorems, 6 definitions
+- [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions
 - [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
 - [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
 - [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
 - [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
 - [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
+- [White noise, Werner states and controls](PhyslibQuantumMechanics/Nonlocality/Werner.md): `PhyslibQuantumMechanics.Nonlocality.Werner`, 18 theorems, 5 definitions
 
 `OneDimension/`
 
