@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1987 theorems and 591 definitions (with structures and instances) in
-145 files.
+2006 theorems and 600 definitions (with structures and instances) in
+146 files.
 
 **How to find something**
 
@@ -142,6 +142,7 @@ they are out of date.
 - [Power of a monitored Bell test](PhyslibQuantumMechanics/Nonlocality/CHSHPower.md): `PhyslibQuantumMechanics.Nonlocality.CHSHPower`, 3 theorems, 1 definition
 - [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
 - [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
+- [CHSH wins, setting weights and measurement independence](PhyslibQuantumMechanics/Nonlocality/CHSHWeights.md): `PhyslibQuantumMechanics.Nonlocality.CHSHWeights`, 19 theorems, 9 definitions
 - [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
 - [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
 - [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions

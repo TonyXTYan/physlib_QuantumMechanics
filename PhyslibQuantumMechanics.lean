@@ -93,6 +93,7 @@ import PhyslibQuantumMechanics.Nonlocality.CHSHFactor
 import PhyslibQuantumMechanics.Nonlocality.CHSHPower
 import PhyslibQuantumMechanics.Nonlocality.CHSHStream
 import PhyslibQuantumMechanics.Nonlocality.CHSHTrial
+import PhyslibQuantumMechanics.Nonlocality.CHSHWeights
 import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
 import PhyslibQuantumMechanics.Nonlocality.Fine
 import PhyslibQuantumMechanics.Nonlocality.FineBoxes
