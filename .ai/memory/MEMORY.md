@@ -11,3 +11,5 @@ Index of active memory files. One line per file.
 ## Work awaiting review
 
 - [Normal ordering](project_boson_normal_order.md) covers products of boson operators and number moments (27 Dec 2026).
+## Session handoffs
+- [27 Dec 2026 · Two-atom Bragg observations](../sessions/2026-12-27-bragg-pair/handoff.md) covers PR #28 and the exact phase scan and optimisation for #31.

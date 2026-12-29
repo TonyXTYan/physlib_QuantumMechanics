@@ -22,7 +22,7 @@ Wick's theorem gives it from the pair means, for bosons (`ε = 1`) and fermions 
   fermions keep apart over the distance on which `g₁` falls off. `norm_g1_le_one` : `|g₁| ≤ 1`;
   `g1_self` : `g₁(r, r) = 1`, so at one point `g₂` is `2` or `0`.
 * `IsThermal.correlation_boson`, `correlation_fermion` : correlations of order `m` are the
-  permanent or the determinant of `G₁(rᵢ, rⱼ)`; `correlation_boson_same` : `m!` at one point.
+  permanent or the determinant of `G₁(rᵢ, rⱼ)`; `correlation_boson_same` : `m!` at one point for thermal bosons.
 * `Fock.g2_bose`, `Fock.g2_fermi` : the same for the thermal state on the Fock space, and
   `Fock.tendsto_g2_bose`, `Fock.tendsto_g2_fermi` for a field with infinitely many modes, as the
   limit of fields with finitely many.
@@ -31,9 +31,11 @@ Wick's theorem gives it from the pair means, for bosons (`ε = 1`) and fermions 
   `IsPaired.g2_sameA` : on one side `g₂ = 1 ± |g₁|²`, as if the source were thermal.
 * `IsPaired.g2_whole` : both peaks in one field, for atoms that can't be told apart.
 * `IsPaired.tendsto_g2_cross`, `tendsto_g2_sameA` : the same with infinitely many pairs of modes.
-* `cauchySchwarz_violated_iff` : the classical bound `G_AB² ≤ G_AA G_BB` is broken exactly
-  when `|M|² > ρ_A ρ_B`; `cauchySchwarz_one_pair` : always for one pair of modes;
-  `IsPaired.dens_mul_dens_lt_partner` : and at the partner's place with any number of pairs.
+* `cauchySchwarz_violated_iff` : for bosons with same-side pair densities `2ρ²` the classical
+  bound `G_AB² ≤ G_AA G_BB` is broken exactly when `|M|² > ρ_A ρ_B`.
+  `cauchySchwarz_one_pair` proves this for one pair of boson modes with positive densities.
+  `IsPaired.dens_mul_dens_lt_partner` : for bosons at a point of positive density, when the waves
+  are conjugate and the nonzero pair amplitudes have a common phase and modulus below one.
 
 ## Hypotheses
 
@@ -1517,10 +1519,10 @@ Hypotheses:
 
 ### `PhyslibQuantumMechanics.ManyParticles.IsPaired.dens_mul_dens_lt_partner`
 
-**At the partner's place the pair term always exceeds the classical bound**, for bosons at any
-strength of the source: if the waves of the two sides are matched, `h_k(r') = conj f_k(r)`, and all pairs
-have one phase `c`, then `|M(r, r')|² > ρ_A(r) ρ_B(r')`. With `cauchySchwarz_violated_iff` the classical
-inequality for intensities is broken.
+**Violation of the classical intensity bound at the partner's place.** For bosons at positive
+density, assume matched waves `h_k(r') = conj f_k(r)` and a common phase `c` for all pairs with
+`0 < |t_k| < 1` on the selected modes. Then `|M(r, r')|² > ρ_A(r) ρ_B(r')`, the criterion of
+`cauchySchwarz_violated_iff`.
 
 ```lean
 theorem PhyslibQuantumMechanics.ManyParticles.IsPaired.dens_mul_dens_lt_partner.{u_2, u_3} {X : Type u_2}

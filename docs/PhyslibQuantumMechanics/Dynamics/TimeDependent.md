@@ -10,15 +10,35 @@ closed form.
 ## Key results
 
 * `exists_solution` : **`x' = A(t) x` has a solution for all times** and any start, if `A` is continuous and bounded.
+* `exists_solution_of_continuous_apply` : it suffices that `A(t) x(t)` is continuous along every
+  continuous path, as for the interaction picture of the infinite Bragg ladder.
 * `sqrt_le_add_integral`, `sqrt_le_integral` : the square root of a quantity whose rate is at most `2g√F` changes by at most `∫ g`.
 
 ## Hypotheses
 
 The generator is a bounded operator on a complete space, with one bound for all times.
 
+### `PhyslibQuantumMechanics.Dynamics.exists_solution_of_continuous_apply`
+
+A uniformly bounded linear generator continuous along paths gives a global solution.
+This includes generators whose dependence on time need not be continuous in operator norm.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.exists_solution_of_continuous_apply.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {A : ℝ → E →L[ℝ] E}
+  (cA : ∀ (x : ℝ → E), Continuous x → Continuous fun t => (A t) (x t)) {C : ℝ}
+  (hC : ∀ (t : ℝ), ‖A t‖ ≤ C) (x₀ : E) : ∃ α, α 0 = x₀ ∧ ∀ (t : ℝ), HasDerivAt α ((A t) (α t)) t
+```
+
+Hypotheses:
+
+- `[CompleteSpace E]`
+- `cA : ∀ (x : ℝ → E), Continuous x → Continuous fun t => (A t) (x t)`
+- `hC : ∀ (t : ℝ), ‖A t‖ ≤ C`
+
 ### `PhyslibQuantumMechanics.Dynamics.exists_solution`
 
-**A linear equation of motion with a bounded generator that changes in time has a solution for all times.**
+A linear equation with a bounded generator continuous in operator norm has a solution for all times.
 
 ```lean
 theorem PhyslibQuantumMechanics.Dynamics.exists_solution.{u_1} {E : Type u_1} [NormedAddCommGroup E]

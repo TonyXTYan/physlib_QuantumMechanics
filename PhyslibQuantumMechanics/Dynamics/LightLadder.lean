@@ -33,12 +33,17 @@ energies of the far states of the ladder, which have no bound, never enter the e
   times the size of the start. `δ` is the distance to the neighbours on the ladder, `w = (|Ω₁| + |Ω₂|)/2`, and `ν` bounds five of the numbers `κₘ`.
 * `LadderAtom.elsewhere_le` : the atoms in the excited state and in all other momentum states are at most the square of this.
 
-The second part of the error is the amplitude of the excited state, so it falls as `1/√D` for a given `Ω`. `TwoBeams` has `1/D` for the ground state alone.
+The second term is `O(1/√|D|)` for `w = O(√|D|)`, bounded `t, Δ, ν, Γ` and `δ` bounded away from zero.
+Fixing `Ω` alone allows one beam to grow like `D`. The first term need not fall with optical detuning.
+The separate two-momentum model in `TwoBeams` gives a ground-state bound of order `1/|D|` under the same scaling.
 
 ## Hypotheses
 
 Classical light in the rotating-wave approximation, plane waves of constant strength, the emission as a rate, one momentum `p` at the start (each is treated separately), and a start in the two resonant ground states. The theorems are about every
-solution of the equations with square-summable amplitudes. That there is one is standard and not proved here.
+solution of the equations with square-summable amplitudes. `LightLadderExistence` constructs such a solution with
+a norm derivative and proves uniqueness on the pulse interval. The approximation requires `D ≠ 0`,
+`Ω² + Δ² ≠ 0` and a common shift `S = (Ω₁² + Ω₂²)/(4D)` such that the ground frequencies plus `S`
+are `Δ/2` and `-Δ/2` on the resonant rungs and have magnitude at least `δ > 0` on their neighbours.
 -/
 
 namespace PhyslibQuantumMechanics.Bragg
@@ -239,7 +244,8 @@ namespace LadderAtom
 variable {ω κ : ℤ → ℝ} {D Γ Ω₁ Ω₂ φ₁ φ₂ T : ℝ} {g g' e e' : ℝ → Ladder}
 
 /-- **A Bragg pulse from the light, the excited state and every momentum of the atom.** `a` is the start in the two resonant ground states, and `q` is what the pulse with the coupling `Ω = Ω₁Ω₂/2D`, the phase `φ₁ - φ₂` and the
-detuning `Δ` makes of it. The energies `ω` are those before the light shift `(Ω₁² + Ω₂²)/4D`. -/
+detuning `Δ` makes of it. After adding the common light shift `S = (Ω₁² + Ω₂²)/4D`, the two frequencies must be
+`±Δ/2` and the neighbouring frequencies must have magnitude at least `δ > 0`. -/
 theorem norm_sub_pulse_le (h : LadderAtom ω κ D Γ Ω₁ Ω₂ φ₁ φ₂ T g g' e e') {Ω Δ S δ ν w : ℝ} (hD : D ≠ 0) (hΩ : Ω = Ω₁ * Ω₂ / (2 * D)) (hS : S = (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D)) (hw : w = (|Ω₁| + |Ω₂|) / 2)
     (hW : Ω ^ 2 + Δ ^ 2 ≠ 0) (hδ : 0 < δ) (h0 : ω 0 + S = Δ / 2) (h1 : ω 1 + S = -(Δ / 2)) (hm : δ ≤ |ω (-1) + S|) (h2 : δ ≤ |ω 2 + S|) (hκ : ∀ m ∈ ({-1, 0, 1, 2, 3} : Finset ℤ), |κ m| ≤ ν)
     {a q : State} (g0 : g 0 = embed a) (e0 : e 0 = 0) {t : ℝ} (ht : t ∈ Icc 0 T) (hq : q = pulse Ω Δ (φ₁ - φ₂) t *ᵥ a) :
