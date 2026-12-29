@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1237 theorems and 280 definitions (with structures and instances) in
-50 files.
+1354 theorems and 320 definitions (with structures and instances) in
+66 files.
 
 **How to find something**
 
@@ -33,6 +33,21 @@ they are out of date.
 
 **Files**
 
+`AtomicPhysics/`
+
+- [Calibration errors in a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/Calibration.md): `PhyslibQuantumMechanics.AtomicPhysics.Calibration`, 4 theorems, 1 definition
+- [From spontaneous emission to the optical Bloch equations](PhyslibQuantumMechanics/AtomicPhysics/DrivenAtom.md): `PhyslibQuantumMechanics.AtomicPhysics.DrivenAtom`, 21 theorems, 12 definitions
+- [Relaxation of a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/OpticalBloch.md): `PhyslibQuantumMechanics.AtomicPhysics.OpticalBloch`, 10 theorems, 7 definitions
+- [Rabi flopping as the zero-linewidth limit](PhyslibQuantumMechanics/AtomicPhysics/RabiLimit.md): `PhyslibQuantumMechanics.AtomicPhysics.RabiLimit`, 2 theorems, 0 definitions
+- [A driven transition with shelving and repumping](PhyslibQuantumMechanics/AtomicPhysics/Shelving.md): `PhyslibQuantumMechanics.AtomicPhysics.Shelving`, 8 theorems, 5 definitions
+- [The driven block of a shelved atom](PhyslibQuantumMechanics/AtomicPhysics/ShelvingBlocks.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingBlocks`, 6 theorems, 2 definitions
+- [Matching the brightness of a shelved emitter](PhyslibQuantumMechanics/AtomicPhysics/ShelvingRates.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingRates`, 6 theorems, 2 definitions
+- [Accuracy of a single exponential for shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingRelaxation.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingRelaxation`, 4 theorems, 0 definitions
+- [Stationary population and bright rate with shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingState.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingState`, 9 theorems, 2 definitions
+- [Persistence of the dark state](PhyslibQuantumMechanics/AtomicPhysics/ShelvingSurvival.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingSurvival`, 4 theorems, 0 definitions
+- [Integrated brightness during shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingTransient.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient`, 7 theorems, 2 definitions
+- [The transient in the integrated decay rate](PhyslibQuantumMechanics/AtomicPhysics/Transient.md): `PhyslibQuantumMechanics.AtomicPhysics.Transient`, 7 theorems, 2 definitions
+
 `Dynamics/`
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
@@ -40,6 +55,10 @@ they are out of date.
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
+- [The finite-dimensional Lindblad equation](PhyslibQuantumMechanics/Dynamics/Lindblad.md): `PhyslibQuantumMechanics.Dynamics.Lindblad`, 12 theorems, 2 definitions
+- [Stability of open quantum dynamics](PhyslibQuantumMechanics/Dynamics/LindbladBounds.md): `PhyslibQuantumMechanics.Dynamics.LindbladBounds`, 6 theorems, 0 definitions
+- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 5 theorems, 2 definitions
+- [Sensitivity to the Hamiltonian and jumps](PhyslibQuantumMechanics/Dynamics/LindbladPerturbation.md): `PhyslibQuantumMechanics.Dynamics.LindbladPerturbation`, 6 theorems, 1 definition
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
 - [A Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/ShapedPulse.md): `PhyslibQuantumMechanics.Dynamics.ShapedPulse`, 37 theorems, 12 definitions

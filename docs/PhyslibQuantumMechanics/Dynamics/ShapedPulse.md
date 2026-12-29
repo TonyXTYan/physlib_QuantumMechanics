@@ -279,7 +279,7 @@ theorem PhyslibQuantumMechanics.Bragg.PulseShape.matrix_mulVec
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.PulseShape.matrix_mem_unitaryGroup
   (S : PhyslibQuantumMechanics.Bragg.PulseShape) (Δ φ : ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 S.duration) :
-  S.matrix Δ φ t ∈ Matrix.unitaryGroup (Fin 2) ℂ
+  S.matrix Δ φ t ∈ 𝐔[Fin 2]
 ```
 
 Hypotheses:
