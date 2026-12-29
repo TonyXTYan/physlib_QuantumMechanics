@@ -83,6 +83,8 @@ import PhyslibQuantumMechanics.Nonlocality.BraggFringe
 import PhyslibQuantumMechanics.Nonlocality.BraggPair
 import PhyslibQuantumMechanics.Nonlocality.CHSH
 import PhyslibQuantumMechanics.Nonlocality.Fringe
+import PhyslibQuantumMechanics.Nonlocality.BellStability
+import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
