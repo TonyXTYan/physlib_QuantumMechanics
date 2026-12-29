@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1776 theorems and 455 definitions (with structures and instances) in
-125 files.
+1826 theorems and 480 definitions (with structures and instances) in
+129 files.
 
 **How to find something**
 
@@ -146,6 +146,10 @@ they are out of date.
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
+- [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
+- [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
+- [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
+- [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
 - [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
 
 `OneDimension/`

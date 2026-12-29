@@ -97,6 +97,10 @@ import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
 import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
+import PhyslibQuantumMechanics.Nonlocality.Rigidity
+import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit
+import PhyslibQuantumMechanics.Nonlocality.RigidityQubits
+import PhyslibQuantumMechanics.Nonlocality.RigiditySwap
 import PhyslibQuantumMechanics.Nonlocality.Ville
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
