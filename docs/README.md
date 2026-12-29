@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2126 theorems and 668 definitions (with structures and instances) in
-157 files.
+2166 theorems and 706 definitions (with structures and instances) in
+162 files.
 
 **How to find something**
 
@@ -144,6 +144,11 @@ they are out of date.
 - [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
 - [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
 - [CHSH wins, setting weights and measurement independence](PhyslibQuantumMechanics/Nonlocality/CHSHWeights.md): `PhyslibQuantumMechanics.Nonlocality.CHSHWeights`, 19 theorems, 9 definitions
+- [CHSH on a pair of circuit qubits](PhyslibQuantumMechanics/Nonlocality/Circuit.md): `PhyslibQuantumMechanics.Nonlocality.Circuit`, 8 theorems, 14 definitions
+- [From a four-setting table to a monitored CHSH experiment](PhyslibQuantumMechanics/Nonlocality/CircuitEvidence.md): `PhyslibQuantumMechanics.Nonlocality.CircuitEvidence`, 5 theorems, 3 definitions
+- [Noisy local operations and asymmetric computational readout](PhyslibQuantumMechanics/Nonlocality/CircuitNoise.md): `PhyslibQuantumMechanics.Nonlocality.CircuitNoise`, 7 theorems, 14 definitions
+- [CHSH scores of noisy circuits](PhyslibQuantumMechanics/Nonlocality/CircuitReadout.md): `PhyslibQuantumMechanics.Nonlocality.CircuitReadout`, 10 theorems, 6 definitions
+- [A monitored CHSH circuit with a certified shot count](PhyslibQuantumMechanics/Nonlocality/CircuitShots.md): `PhyslibQuantumMechanics.Nonlocality.CircuitShots`, 10 theorems, 1 definition
 - [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
 - [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
 - [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions

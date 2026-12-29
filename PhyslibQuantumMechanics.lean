@@ -95,6 +95,11 @@ import PhyslibQuantumMechanics.Nonlocality.CHSHPower
 import PhyslibQuantumMechanics.Nonlocality.CHSHStream
 import PhyslibQuantumMechanics.Nonlocality.CHSHTrial
 import PhyslibQuantumMechanics.Nonlocality.CHSHWeights
+import PhyslibQuantumMechanics.Nonlocality.Circuit
+import PhyslibQuantumMechanics.Nonlocality.CircuitEvidence
+import PhyslibQuantumMechanics.Nonlocality.CircuitNoise
+import PhyslibQuantumMechanics.Nonlocality.CircuitReadout
+import PhyslibQuantumMechanics.Nonlocality.CircuitShots
 import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
 import PhyslibQuantumMechanics.Nonlocality.Fine
 import PhyslibQuantumMechanics.Nonlocality.FineBoxes
