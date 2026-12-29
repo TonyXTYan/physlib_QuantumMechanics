@@ -80,6 +80,10 @@ import PhyslibQuantumMechanics.ManyParticles.PairedState
 import PhyslibQuantumMechanics.ManyParticles.ThermalState
 import PhyslibQuantumMechanics.ManyParticles.TwoIdentical
 import PhyslibQuantumMechanics.ManyParticles.Wick
+import PhyslibQuantumMechanics.Nonlocality.Activation
+import PhyslibQuantumMechanics.Nonlocality.ActivationFock
+import PhyslibQuantumMechanics.Nonlocality.ActivationNoise
+import PhyslibQuantumMechanics.Nonlocality.ActivationScore
 import PhyslibQuantumMechanics.Nonlocality.AtomicBell
 import PhyslibQuantumMechanics.Nonlocality.BellPulses
 import PhyslibQuantumMechanics.Nonlocality.BellStability

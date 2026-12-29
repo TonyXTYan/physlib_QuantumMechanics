@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2332 theorems and 784 definitions (with structures and instances) in
-184 files.
+2363 theorems and 814 definitions (with structures and instances) in
+188 files.
 
 **How to find something**
 
@@ -129,6 +129,10 @@ they are out of date.
 
 `Nonlocality/`
 
+- [A Bell violation from two copies of a delocalised particle](PhyslibQuantumMechanics/Nonlocality/Activation.md): `PhyslibQuantumMechanics.Nonlocality.Activation`, 9 theorems, 3 definitions
+- [Two delocalised excitations in four modes](PhyslibQuantumMechanics/Nonlocality/ActivationFock.md): `PhyslibQuantumMechanics.Nonlocality.ActivationFock`, 5 theorems, 17 definitions
+- [Independent random phases of the two copies](PhyslibQuantumMechanics/Nonlocality/ActivationNoise.md): `PhyslibQuantumMechanics.Nonlocality.ActivationNoise`, 8 theorems, 5 definitions
+- [CHSH with a partially coherent pair and deterministic trials](PhyslibQuantumMechanics/Nonlocality/ActivationScore.md): `PhyslibQuantumMechanics.Nonlocality.ActivationScore`, 9 theorems, 5 definitions
 - [Local fluorescence decisions for Bell pairs](PhyslibQuantumMechanics/Nonlocality/AtomicBell.md): `PhyslibQuantumMechanics.Nonlocality.AtomicBell`, 13 theorems, 11 definitions
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
 - [Stability of coincidence correlations under amplitude errors](PhyslibQuantumMechanics/Nonlocality/BellStability.md): `PhyslibQuantumMechanics.Nonlocality.BellStability`, 8 theorems, 0 definitions
