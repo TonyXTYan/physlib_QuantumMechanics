@@ -132,6 +132,11 @@ import PhyslibQuantumMechanics.Nonlocality.PurePair
 import PhyslibQuantumMechanics.Nonlocality.QubitBorn
 import PhyslibQuantumMechanics.Nonlocality.Ramsey
 import PhyslibQuantumMechanics.Nonlocality.RamseyField
+import PhyslibQuantumMechanics.Nonlocality.RepeaterBell
+import PhyslibQuantumMechanics.Nonlocality.RepeaterChain
+import PhyslibQuantumMechanics.Nonlocality.RepeaterReadout
+import PhyslibQuantumMechanics.Nonlocality.RepeaterSwap
+import PhyslibQuantumMechanics.Nonlocality.RepeaterWerner
 import PhyslibQuantumMechanics.Nonlocality.Rigidity
 import PhyslibQuantumMechanics.Nonlocality.RigidityDeficit
 import PhyslibQuantumMechanics.Nonlocality.RigidityQubits

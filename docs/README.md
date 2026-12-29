@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2241 theorems and 742 definitions (with structures and instances) in
-170 files.
+2280 theorems and 761 definitions (with structures and instances) in
+175 files.
 
 **How to find something**
 
@@ -181,6 +181,11 @@ they are out of date.
 - [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions
 - [Ramsey analysis of two entangled internal states](PhyslibQuantumMechanics/Nonlocality/Ramsey.md): `PhyslibQuantumMechanics.Nonlocality.Ramsey`, 9 theorems, 4 definitions
 - [Field tolerance of an internal-state Bell test](PhyslibQuantumMechanics/Nonlocality/RamseyField.md): `PhyslibQuantumMechanics.Nonlocality.RamseyField`, 9 theorems, 5 definitions
+- [CHSH thresholds after swapping independent Werner links](PhyslibQuantumMechanics/Nonlocality/RepeaterBell.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterBell`, 12 theorems, 3 definitions
+- [Independent links and corrected Bell errors](PhyslibQuantumMechanics/Nonlocality/RepeaterChain.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterChain`, 9 theorems, 9 definitions
+- [Projective readout at the endpoints of a repeater](PhyslibQuantumMechanics/Nonlocality/RepeaterReadout.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterReadout`, 8 theorems, 4 definitions
+- [Bell measurements and Pauli feedforward at a repeater](PhyslibQuantumMechanics/Nonlocality/RepeaterSwap.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterSwap`, 4 theorems, 2 definitions
+- [Werner links and the role of independence](PhyslibQuantumMechanics/Nonlocality/RepeaterWerner.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterWerner`, 6 theorems, 1 definition
 - [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
 - [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
 - [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
