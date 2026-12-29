@@ -104,6 +104,9 @@ import PhyslibQuantumMechanics.Nonlocality.CircuitEvidence
 import PhyslibQuantumMechanics.Nonlocality.CircuitNoise
 import PhyslibQuantumMechanics.Nonlocality.CircuitReadout
 import PhyslibQuantumMechanics.Nonlocality.CircuitShots
+import PhyslibQuantumMechanics.Nonlocality.Collective
+import PhyslibQuantumMechanics.Nonlocality.CollectiveSpin
+import PhyslibQuantumMechanics.Nonlocality.CollectiveWitness
 import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
 import PhyslibQuantumMechanics.Nonlocality.Fine
 import PhyslibQuantumMechanics.Nonlocality.FineBoxes

@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2363 theorems and 814 definitions (with structures and instances) in
-188 files.
+2389 theorems and 831 definitions (with structures and instances) in
+191 files.
 
 **How to find something**
 
@@ -153,6 +153,9 @@ they are out of date.
 - [Noisy local operations and asymmetric computational readout](PhyslibQuantumMechanics/Nonlocality/CircuitNoise.md): `PhyslibQuantumMechanics.Nonlocality.CircuitNoise`, 7 theorems, 14 definitions
 - [CHSH scores of noisy circuits](PhyslibQuantumMechanics/Nonlocality/CircuitReadout.md): `PhyslibQuantumMechanics.Nonlocality.CircuitReadout`, 10 theorems, 6 definitions
 - [A monitored CHSH circuit with a certified shot count](PhyslibQuantumMechanics/Nonlocality/CircuitShots.md): `PhyslibQuantumMechanics.Nonlocality.CircuitShots`, 10 theorems, 1 definition
+- [A two-body Bell inequality for any number of particles](PhyslibQuantumMechanics/Nonlocality/Collective.md): `PhyslibQuantumMechanics.Nonlocality.Collective`, 11 theorems, 8 definitions
+- [A collective-spin witness from two-body correlations](PhyslibQuantumMechanics/Nonlocality/CollectiveSpin.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveSpin`, 9 theorems, 9 definitions
+- [Optimising the collective witness](PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveWitness`, 6 theorems, 0 definitions
 - [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
 - [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
 - [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions
