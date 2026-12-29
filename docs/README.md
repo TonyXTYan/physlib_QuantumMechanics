@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1826 theorems and 480 definitions (with structures and instances) in
-129 files.
+1852 theorems and 497 definitions (with structures and instances) in
+133 files.
 
 **How to find something**
 
@@ -143,6 +143,10 @@ they are out of date.
 - [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
 - [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
 - [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
+- [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
+- [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions
+- [Stochastic local responses and Fine's joint law](PhyslibQuantumMechanics/Nonlocality/FineHidden.md): `PhyslibQuantumMechanics.Nonlocality.FineHidden`, 4 theorems, 2 definitions
+- [The binary local polytope](PhyslibQuantumMechanics/Nonlocality/FinePolytope.md): `PhyslibQuantumMechanics.Nonlocality.FinePolytope`, 4 theorems, 12 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions

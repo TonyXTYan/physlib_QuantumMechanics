@@ -94,6 +94,10 @@ import PhyslibQuantumMechanics.Nonlocality.CHSHPower
 import PhyslibQuantumMechanics.Nonlocality.CHSHStream
 import PhyslibQuantumMechanics.Nonlocality.CHSHTrial
 import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
+import PhyslibQuantumMechanics.Nonlocality.Fine
+import PhyslibQuantumMechanics.Nonlocality.FineBoxes
+import PhyslibQuantumMechanics.Nonlocality.FineHidden
+import PhyslibQuantumMechanics.Nonlocality.FinePolytope
 import PhyslibQuantumMechanics.Nonlocality.Fringe
 import PhyslibQuantumMechanics.Nonlocality.MultimodeBell
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
