@@ -127,6 +127,11 @@ import PhyslibQuantumMechanics.Nonlocality.NetworkReduction
 import PhyslibQuantumMechanics.Nonlocality.NetworkSwap
 import PhyslibQuantumMechanics.Nonlocality.NetworkTable
 import PhyslibQuantumMechanics.Nonlocality.NetworkThreshold
+import PhyslibQuantumMechanics.Nonlocality.NumberLocal
+import PhyslibQuantumMechanics.Nonlocality.NumberNOON
+import PhyslibQuantumMechanics.Nonlocality.NumberSSR
+import PhyslibQuantumMechanics.Nonlocality.NumberTable
+import PhyslibQuantumMechanics.Nonlocality.NumberTwirl
 import PhyslibQuantumMechanics.Nonlocality.PairAmplitudes
 import PhyslibQuantumMechanics.Nonlocality.PurePair
 import PhyslibQuantumMechanics.Nonlocality.QubitBorn

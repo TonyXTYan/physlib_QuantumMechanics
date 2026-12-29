@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2280 theorems and 761 definitions (with structures and instances) in
-175 files.
+2314 theorems and 774 definitions (with structures and instances) in
+180 files.
 
 **How to find something**
 
@@ -176,6 +176,11 @@ they are out of date.
 - [Two Bell pairs and entanglement swapping](PhyslibQuantumMechanics/Nonlocality/NetworkSwap.md): `PhyslibQuantumMechanics.Nonlocality.NetworkSwap`, 22 theorems, 8 definitions
 - [The full entanglement-swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkTable.md): `PhyslibQuantumMechanics.Nonlocality.NetworkTable`, 13 theorems, 4 definitions
 - [Exact dependence cost of the full swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkThreshold.md): `PhyslibQuantumMechanics.Nonlocality.NetworkThreshold`, 8 theorems, 3 definitions
+- [When a local particle number supplies a hidden variable](PhyslibQuantumMechanics/Nonlocality/NumberLocal.md): `PhyslibQuantumMechanics.Nonlocality.NumberLocal`, 6 theorems, 1 definition
+- [A delocalised particle and the NOON family](PhyslibQuantumMechanics/Nonlocality/NumberNOON.md): `PhyslibQuantumMechanics.Nonlocality.NumberNOON`, 8 theorems, 2 definitions
+- [Local particle-number superselection](PhyslibQuantumMechanics/Nonlocality/NumberSSR.md): `PhyslibQuantumMechanics.Nonlocality.NumberSSR`, 8 theorems, 5 definitions
+- [Born probabilities with local number sectors](PhyslibQuantumMechanics/Nonlocality/NumberTable.md): `PhyslibQuantumMechanics.Nonlocality.NumberTable`, 6 theorems, 2 definitions
+- [Exact finite phase averaging](PhyslibQuantumMechanics/Nonlocality/NumberTwirl.md): `PhyslibQuantumMechanics.Nonlocality.NumberTwirl`, 6 theorems, 3 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 - [Pure pairs and the determinant of the amplitude matrix](PhyslibQuantumMechanics/Nonlocality/PurePair.md): `PhyslibQuantumMechanics.Nonlocality.PurePair`, 8 theorems, 6 definitions
 - [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions
