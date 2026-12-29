@@ -82,13 +82,14 @@ alone bounds the leaked population. The second controls the calibration error on
 the two levels. Both comparisons use the same shifted energy reference.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.splitter_error {ω : ℤ → ℝ} {Ω Δ φ R δ t : ℝ}
+theorem PhyslibQuantumMechanics.Bragg.splitter_error {ω : ℤ → ℝ} {Ω Δ φ R «δ» t : ℝ}
   {ψ : ℝ → ↥PhyslibQuantumMechanics.Bragg.Ladder} {a : PhyslibQuantumMechanics.Rabi.State}
-  (hΩ : Ω ≠ 0) (hR : 0 < R) (ht : 0 ≤ t) (harea : R * t = Real.pi / 2) (hδ : 0 < δ)
-  (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : δ ≤ |ω (-1)|) (h2 : δ ≤ |ω 2|)
+  (hΩ : Ω ≠ 0) (hR : 0 < R) (ht : 0 ≤ t) (harea : R * t = Real.pi / 2) (hδ : 0 < «δ»)
+  (h0 : ω 0 = Δ / 2) (h1 : ω 1 = -(Δ / 2)) (hm : «δ» ≤ |ω (-1)|) (h2 : «δ» ≤ |ω 2|)
   (hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ)
   (hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a) (θ : ℝ) :
-  have L := |Ω| / δ * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖;
+  have L :=
+    |Ω| / «δ» * (1 + t * √(3 * Ω ^ 2 + Δ ^ 2) / 4) * ‖PhyslibQuantumMechanics.Bragg.embed a‖;
   ‖ψ t -
           PhyslibQuantumMechanics.Bragg.embed
             ((PhyslibQuantumMechanics.Bragg.splitter θ).mulVec a)‖ ≤
@@ -103,11 +104,11 @@ Hypotheses:
 - `hR : 0 < R`
 - `ht : 0 ≤ t`
 - `harea : R * t = Real.pi / 2`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `h0 : ω 0 = Δ / 2`
 - `h1 : ω 1 = -(Δ / 2)`
-- `hm : δ ≤ |ω (-1)|`
-- `h2 : δ ≤ |ω 2|`
+- `hm : «δ» ≤ |ω (-1)|`
+- `h2 : «δ» ≤ |ω 2|`
 - `hψ : PhyslibQuantumMechanics.Bragg.IsLadderSolution ω Ω φ ψ`
 - `hi : ψ 0 = PhyslibQuantumMechanics.Bragg.embed a`
 

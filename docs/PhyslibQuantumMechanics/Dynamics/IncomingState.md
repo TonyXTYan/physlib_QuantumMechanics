@@ -139,9 +139,9 @@ theorem PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_eigen_le.{
   have P₁ :=
     PhyslibQuantumMechanics.Dynamics.Transitions.firstProbability ħ t (e' - e)
       (‖inner ℂ y (V x)‖ ^ 2);
-  have δ := t * ‖V‖ / ħ * (t * ‖V x‖ / ħ) / 2;
+  have «δ» := t * ‖V‖ / ħ * (t * ‖V x‖ / ħ) / 2;
   |‖inner ℂ y ((PhyslibQuantumMechanics.Dynamics.evol ħ (H₀ + V) t) x)‖ ^ 2 - P₁| ≤
-    δ * (2 * √P₁ + δ)
+    «δ» * (2 * √P₁ + «δ»)
 ```
 
 Hypotheses:

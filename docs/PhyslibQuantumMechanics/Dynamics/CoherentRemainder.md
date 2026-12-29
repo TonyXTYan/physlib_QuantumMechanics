@@ -169,14 +169,14 @@ theorem PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_coherent_l
   have P₁ :=
     PhyslibQuantumMechanics.Dynamics.Transitions.firstProbability ħ t (e' - e)
       (‖inner ℂ y (V x)‖ ^ 2);
-  have δ :=
+  have «δ» :=
     (∫ (s : ℝ) in 0..t,
         ‖∑ j,
             PhyslibQuantumMechanics.Dynamics.Transitions.phaseIntegral ħ s (e - energy j) •
               V (w j)‖) /
       ħ;
   |‖inner ℂ y ((PhyslibQuantumMechanics.Dynamics.evol ħ (H₀ + V) t) x)‖ ^ 2 - P₁| ≤
-    δ * (2 * √P₁ + δ)
+    «δ» * (2 * √P₁ + «δ»)
 ```
 
 Hypotheses:

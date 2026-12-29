@@ -271,13 +271,13 @@ theorem PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_modes_le.{
   have P₁ :=
     PhyslibQuantumMechanics.Dynamics.Transitions.firstProbability ħ t (e' - e)
       (‖inner ℂ y (V x)‖ ^ 2);
-  have δ :=
+  have «δ» :=
     t / ħ *
       ∑ j,
         PhyslibQuantumMechanics.Dynamics.Transitions.phaseBound ħ (t / 2) (energy j - e) *
           ‖V (w j)‖;
   |‖inner ℂ y ((PhyslibQuantumMechanics.Dynamics.evol ħ (H₀ + V) t) x)‖ ^ 2 - P₁| ≤
-    δ * (2 * √P₁ + δ)
+    «δ» * (2 * √P₁ + «δ»)
 ```
 
 Hypotheses:

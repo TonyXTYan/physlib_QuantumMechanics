@@ -100,8 +100,9 @@ Taylor error bounds and the per-step discrepancy bounds. The comparison starts
 at the supplied initial state `y 0`.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_sub_ladderTaylor_steps_le {l u : ℤ} {ω : ℤ → ℝ} {Ω φ h K M δ : ℝ}
-  {p N : ℕ} {y : ℕ → PhyslibQuantumMechanics.Bragg.CutoffState l u} (hK₀ : 0 ≤ K)
+theorem PhyslibQuantumMechanics.Bragg.norm_sub_ladderTaylor_steps_le {l u : ℤ} {ω : ℤ → ℝ}
+  {Ω φ h K M «δ» : ℝ} {p N : ℕ} {y : ℕ → PhyslibQuantumMechanics.Bragg.CutoffState l u}
+  (hK₀ : 0 ≤ K)
   (hK :
     ∀ (x : PhyslibQuantumMechanics.Bragg.CutoffState l u),
       ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed
@@ -114,13 +115,13 @@ theorem PhyslibQuantumMechanics.Bragg.norm_sub_ladderTaylor_steps_le {l u : ℤ}
     ∀ n < N,
       ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed
             (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤
-        δ) :
+        «δ») :
   ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed
           ((PhyslibQuantumMechanics.Dynamics.evol 1
               (PhyslibQuantumMechanics.Bragg.cutoffHamiltonian ω Ω φ) (↑N * h))
             (y 0)) -
         PhyslibQuantumMechanics.Bragg.cutoffEmbed (y N)‖ ≤
-    ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * M + δ)
+    ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * M + «δ»)
 ```
 
 Hypotheses:
@@ -129,7 +130,7 @@ Hypotheses:
 - `hK : ∀ (x : PhyslibQuantumMechanics.Bragg.CutoffState l u), ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed ((PhyslibQuantumMechanics.Dynamics.gen 1 (PhyslibQuantumMechanics.Bragg.cutoffHamiltonian ω Ω φ)) x)‖ ≤ K * ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed x‖`
 - `hh : 0 ≤ h`
 - `hM : ∀ n < N, ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y n)‖ ≤ M`
-- `hstep : ∀ n < N, ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤ δ`
+- `hstep : ∀ n < N, ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤ «δ»`
 
 ### `PhyslibQuantumMechanics.Bragg.norm_sub_ladderIterate_le`
 

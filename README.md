@@ -1,9 +1,9 @@
 # physlib_QuantumMechanics
 
 Lean 4 formalisations of general (non-optics) quantum mechanics: time evolution under a bounded
-Hamiltonian, perturbation theory and Fermi’s golden rule, finite-dimensional open systems and their stability, wave mechanics on the line
-(infinite and finite wells, barriers, wave packets, the
-harmonic oscillator, Ehrenfest's theorem, uncertainty relations), spin one half, driven two-level
+Hamiltonian, perturbation theory and Fermi’s golden rule, finite-dimensional open systems and
+their stability, wave mechanics on the line (infinite and finite wells, barriers, wave packets,
+the harmonic oscillator, Ehrenfest's theorem, uncertainty relations), spin one half, driven two-level
 atoms with spontaneous emission, three-level atoms with shelving and repumping,
 Bragg pulses as atomic beam splitters, angular momentum, radial averages in hydrogen,
 identical particles, boson and fermion modes with bunching to every order, Wick's theorem and the

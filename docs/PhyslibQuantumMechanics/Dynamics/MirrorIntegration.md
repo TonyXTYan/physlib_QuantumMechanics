@@ -32,7 +32,7 @@ If the accumulated error budget for inputs of norm at most two is at most one,
 all intermediate inputs stay in that ball for a normalised initial state.
 
 ```lean
-theorem PhyslibQuantumMechanics.Bragg.norm_sub_steps_le_of_budget {l u : ℤ} {ω : ℤ → ℝ} {Ω φ h K δ : ℝ}
+theorem PhyslibQuantumMechanics.Bragg.norm_sub_steps_le_of_budget {l u : ℤ} {ω : ℤ → ℝ} {Ω φ h K «δ» : ℝ}
   {p N : ℕ} {y : ℕ → PhyslibQuantumMechanics.Bragg.CutoffState l u} (hK₀ : 0 ≤ K)
   (hK :
     ∀ (x : PhyslibQuantumMechanics.Bragg.CutoffState l u),
@@ -41,19 +41,19 @@ theorem PhyslibQuantumMechanics.Bragg.norm_sub_steps_le_of_budget {l u : ℤ} {�
                 (PhyslibQuantumMechanics.Bragg.cutoffHamiltonian ω Ω φ))
               x)‖ ≤
         K * ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed x‖)
-  (hh : 0 ≤ h) (hδ : 0 ≤ δ) (hn : ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y 0)‖ = 1)
+  (hh : 0 ≤ h) (hδ : 0 ≤ «δ») (hn : ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y 0)‖ = 1)
   (hstep :
     ∀ n < N,
       ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed
             (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤
-        δ)
-  (hb : ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + δ) ≤ 1) :
+        «δ»)
+  (hb : ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + «δ») ≤ 1) :
   ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed
           ((PhyslibQuantumMechanics.Dynamics.evol 1
               (PhyslibQuantumMechanics.Bragg.cutoffHamiltonian ω Ω φ) (↑N * h))
             (y 0)) -
         PhyslibQuantumMechanics.Bragg.cutoffEmbed (y N)‖ ≤
-    ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + δ)
+    ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + «δ»)
 ```
 
 Hypotheses:
@@ -61,10 +61,10 @@ Hypotheses:
 - `hK₀ : 0 ≤ K`
 - `hK : ∀ (x : PhyslibQuantumMechanics.Bragg.CutoffState l u), ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed ((PhyslibQuantumMechanics.Dynamics.gen 1 (PhyslibQuantumMechanics.Bragg.cutoffHamiltonian ω Ω φ)) x)‖ ≤ K * ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed x‖`
 - `hh : 0 ≤ h`
-- `hδ : 0 ≤ δ`
+- `hδ : 0 ≤ «δ»`
 - `hn : ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y 0)‖ = 1`
-- `hstep : ∀ n < N, ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤ δ`
-- `hb : ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + δ) ≤ 1`
+- `hstep : ∀ n < N, ‖PhyslibQuantumMechanics.Bragg.cutoffEmbed (y (n + 1) - PhyslibQuantumMechanics.Bragg.ladderTaylor ω Ω φ p h (y n))‖ ≤ «δ»`
+- `hb : ↑N * ((h * K) ^ (p + 1) / ↑(p + 1).factorial * 2 + «δ») ≤ 1`
 
 ### `PhyslibQuantumMechanics.Bragg.mirrorFreq`
 

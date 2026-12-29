@@ -207,12 +207,12 @@ theorem PhyslibQuantumMechanics.Dynamics.Transitions.transition_error_rankOne_le
   have P₁ :=
     PhyslibQuantumMechanics.Dynamics.Transitions.firstProbability ħ t (e' - e)
       (‖inner ℂ z (V x)‖ ^ 2);
-  have δ :=
+  have «δ» :=
     √(‖ρ‖ ^ 4 *
         (72 * A ^ 2 * ∑ j, PhyslibQuantumMechanics.Dynamics.Transitions.phaseBound ħ t (Δ j) ^ 2 +
           2 * B ^ 2 * ↑(Fintype.card ι)));
   |‖inner ℂ z ((PhyslibQuantumMechanics.Dynamics.evol ħ (H₀ + V) t) x)‖ ^ 2 - P₁| ≤
-    δ * (2 * √P₁ + δ)
+    «δ» * (2 * √P₁ + «δ»)
 ```
 
 Hypotheses:

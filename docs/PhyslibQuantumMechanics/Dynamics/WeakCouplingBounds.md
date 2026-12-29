@@ -66,20 +66,20 @@ from the finite observation time. The last term bounds higher orders in g.
 
 ```lean
 theorem PhyslibQuantumMechanics.Dynamics.Transitions.goldenRule_error_le.{u_1} {E : Type u_1}
-  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {ħ t g e C A δ η : ℝ}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {ħ t g e C A «δ» η : ℝ}
   {H₀ V : E →L[ℂ] E} {x : E} {W : ℝ → ℝ} (hħ : 0 < ħ) (hH : IsSelfAdjoint H₀) (hV : IsSelfAdjoint V)
   (hx : H₀ x = ↑e • x) (nx : ‖x‖ = 1) (hz : inner ℂ x (V x) = 0)
   (hw : PhyslibQuantumMechanics.Dynamics.Transitions.HasDensity ħ H₀ (V x) W)
   (hi : MeasureTheory.Integrable W MeasureTheory.volume) (hm : Measurable W)
-  (hb : ∀ (E : ℝ), W E ∈ Set.Icc 0 C) (ht : 0 < t) (hg : 0 < g) (hA : A ∈ Set.Icc 0 C) (hδ : 0 < δ)
-  (hη : 0 ≤ η)
+  (hb : ∀ (E : ℝ), W E ∈ Set.Icc 0 C) (ht : 0 < t) (hg : 0 < g) (hA : A ∈ Set.Icc 0 C)
+  (hδ : 0 < «δ») (hη : 0 ≤ η)
   (hloc :
     ∀ (r : ℝ),
-      0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight e W r - A| ≤ η) :
+      0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight e W r - A| ≤ η) :
   have d := g * t * ‖V‖ / ħ;
   |PhyslibQuantumMechanics.Dynamics.Transitions.departure ħ H₀ V x g t / (g ^ 2 * t) -
         2 * Real.pi / ħ * A| ≤
-    2 * Real.pi / ħ * η + 8 * C / (δ * t) + 2 * Real.pi / ħ * C * d * (2 + d)
+    2 * Real.pi / ħ * η + 8 * C / («δ» * t) + 2 * Real.pi / ħ * C * d * (2 + d)
 ```
 
 Hypotheses:
@@ -98,9 +98,9 @@ Hypotheses:
 - `ht : 0 < t`
 - `hg : 0 < g`
 - `hA : A ∈ Set.Icc 0 C`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `hη : 0 ≤ η`
-- `hloc : ∀ (r : ℝ), 0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight e W r - A| ≤ η`
+- `hloc : ∀ (r : ℝ), 0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight e W r - A| ≤ η`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.goldenRule_exact_of_sides`
 

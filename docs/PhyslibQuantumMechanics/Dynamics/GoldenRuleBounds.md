@@ -63,7 +63,7 @@ The tail integral of the difference from the target weight A, with the
 inverse square of the detuning as weight. The central interval has radius δ.
 
 ```lean
-def PhyslibQuantumMechanics.Dynamics.Transitions.rateTail (E₀ A δ : ℝ) (W : ℝ → ℝ) : ℝ
+def PhyslibQuantumMechanics.Dynamics.Transitions.rateTail (E₀ A «δ» : ℝ) (W : ℝ → ℝ) : ℝ
 ```
 
 Definition:
@@ -80,15 +80,15 @@ of resonance the mean of the two weights differs from A by at most η. Outside,
 the effect of the spectral tails falls at least as fast as 1/t.
 
 ```lean
-theorem PhyslibQuantumMechanics.Dynamics.Transitions.firstRate_error_le {ħ t E₀ A δ η : ℝ} {W : ℝ → ℝ}
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.firstRate_error_le {ħ t E₀ A «δ» η : ℝ} {W : ℝ → ℝ}
   (hħ : 0 < ħ) (ht : 0 < t) (hm : Measurable W)
-  (hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume) (hδ : 0 < δ)
+  (hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume) (hδ : 0 < «δ»)
   (hη : 0 ≤ η)
   (hloc :
     ∀ (r : ℝ),
-      0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η) :
+      0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η) :
   |PhyslibQuantumMechanics.Dynamics.Transitions.firstRate ħ E₀ W t - 2 * Real.pi / ħ * A| ≤
-    2 * Real.pi / ħ * η + 4 * PhyslibQuantumMechanics.Dynamics.Transitions.rateTail E₀ A δ W / t
+    2 * Real.pi / ħ * η + 4 * PhyslibQuantumMechanics.Dynamics.Transitions.rateTail E₀ A «δ» W / t
 ```
 
 Hypotheses:
@@ -97,9 +97,9 @@ Hypotheses:
 - `ht : 0 < t`
 - `hm : Measurable W`
 - `hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `hη : 0 ≤ η`
-- `hloc : ∀ (r : ℝ), 0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η`
+- `hloc : ∀ (r : ℝ), 0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.rateTail_le`
 
@@ -107,20 +107,20 @@ If the mean weight differs from A by at most C past the cutoff, integrating
 the inverse-square tail on both sides costs at most 2C/δ.
 
 ```lean
-theorem PhyslibQuantumMechanics.Dynamics.Transitions.rateTail_le {E₀ A C δ : ℝ} {W : ℝ → ℝ}
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.rateTail_le {E₀ A C «δ» : ℝ} {W : ℝ → ℝ}
   (hm : Measurable W)
-  (hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume) (hδ : 0 < δ)
+  (hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume) (hδ : 0 < «δ»)
   (hb :
-    ∀ (r : ℝ), δ < r → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ C) :
-  PhyslibQuantumMechanics.Dynamics.Transitions.rateTail E₀ A δ W ≤ 2 * C / δ
+    ∀ (r : ℝ), «δ» < r → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ C) :
+  PhyslibQuantumMechanics.Dynamics.Transitions.rateTail E₀ A «δ» W ≤ 2 * C / «δ»
 ```
 
 Hypotheses:
 
 - `hm : Measurable W`
 - `hw : MeasureTheory.Integrable (fun E => W E / (1 + E ^ 2)) MeasureTheory.volume`
-- `hδ : 0 < δ`
-- `hb : ∀ (r : ℝ), δ < r → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ C`
+- `hδ : 0 < «δ»`
+- `hb : ∀ (r : ℝ), «δ» < r → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ C`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.firstRate_error_le_of_bounded`
 
@@ -129,14 +129,14 @@ within η of A out to detuning δ and the density lies in [0,C], the rate differ
 from 2πA/ħ by at most 2πη/ħ + 8C/(δt).
 
 ```lean
-theorem PhyslibQuantumMechanics.Dynamics.Transitions.firstRate_error_le_of_bounded {ħ t E₀ A C δ η : ℝ}
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.firstRate_error_le_of_bounded {ħ t E₀ A C «δ» η : ℝ}
   {W : ℝ → ℝ} (hħ : 0 < ħ) (ht : 0 < t) (hm : Measurable W) (hb : ∀ (E : ℝ), W E ∈ Set.Icc 0 C)
-  (hA : A ∈ Set.Icc 0 C) (hδ : 0 < δ) (hη : 0 ≤ η)
+  (hA : A ∈ Set.Icc 0 C) (hδ : 0 < «δ») (hη : 0 ≤ η)
   (hloc :
     ∀ (r : ℝ),
-      0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η) :
+      0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η) :
   |PhyslibQuantumMechanics.Dynamics.Transitions.firstRate ħ E₀ W t - 2 * Real.pi / ħ * A| ≤
-    2 * Real.pi / ħ * η + 8 * C / (δ * t)
+    2 * Real.pi / ħ * η + 8 * C / («δ» * t)
 ```
 
 Hypotheses:
@@ -146,9 +146,9 @@ Hypotheses:
 - `hm : Measurable W`
 - `hb : ∀ (E : ℝ), W E ∈ Set.Icc 0 C`
 - `hA : A ∈ Set.Icc 0 C`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `hη : 0 ≤ η`
-- `hloc : ∀ (r : ℝ), 0 < r → r < δ → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η`
+- `hloc : ∀ (r : ℝ), 0 < r → r < «δ» → |PhyslibQuantumMechanics.Dynamics.Transitions.meanWeight E₀ W r - A| ≤ η`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.tendsto_firstRate_of_mean`
 
@@ -251,7 +251,7 @@ Hypotheses:
 A band of height C and width δ with its lower edge at E₀.
 
 ```lean
-def PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand (E₀ δ C : ℝ) : ℝ → ℝ
+def PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand (E₀ «δ» C : ℝ) : ℝ → ℝ
 ```
 
 Definition:
@@ -266,19 +266,19 @@ def rectangularBand (E₀ δ C : ℝ) : ℝ → ℝ := (Icc E₀ (E₀ + δ)).in
 and width δ gives a leading rate within 4C/(δt) of πC/ħ at its lower edge.
 
 ```lean
-theorem PhyslibQuantumMechanics.Dynamics.Transitions.bandEdge_error_le {ħ t C δ : ℝ} (hħ : 0 < ħ)
-  (ht : 0 < t) (E₀ : ℝ) (hδ : 0 < δ) (hC : 0 ≤ C) :
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.bandEdge_error_le {ħ t C «δ» : ℝ} (hħ : 0 < ħ)
+  (ht : 0 < t) (E₀ : ℝ) (hδ : 0 < «δ») (hC : 0 ≤ C) :
   |PhyslibQuantumMechanics.Dynamics.Transitions.firstRate ħ E₀
-          (PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand E₀ δ C) t -
+          (PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand E₀ «δ» C) t -
         Real.pi / ħ * C| ≤
-    4 * C / (δ * t)
+    4 * C / («δ» * t)
 ```
 
 Hypotheses:
 
 - `hħ : 0 < ħ`
 - `ht : 0 < t`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `hC : 0 ≤ C`
 
 ### `PhyslibQuantumMechanics.Dynamics.Transitions.tendsto_firstRate_bandEdge`
@@ -287,16 +287,16 @@ The long-time leading rate at a rectangular band's lower edge is πC/ħ,
 although the weight at the edge itself is C.
 
 ```lean
-theorem PhyslibQuantumMechanics.Dynamics.Transitions.tendsto_firstRate_bandEdge {ħ C δ : ℝ} (hħ : 0 < ħ)
-  (E₀ : ℝ) (hδ : 0 < δ) (hC : 0 ≤ C) :
+theorem PhyslibQuantumMechanics.Dynamics.Transitions.tendsto_firstRate_bandEdge {ħ C «δ» : ℝ} (hħ : 0 < ħ)
+  (E₀ : ℝ) (hδ : 0 < «δ») (hC : 0 ≤ C) :
   Filter.Tendsto
     (PhyslibQuantumMechanics.Dynamics.Transitions.firstRate ħ E₀
-      (PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand E₀ δ C))
+      (PhyslibQuantumMechanics.Dynamics.Transitions.rectangularBand E₀ «δ» C))
     Filter.atTop (nhds (Real.pi / ħ * C))
 ```
 
 Hypotheses:
 
 - `hħ : 0 < ħ`
-- `hδ : 0 < δ`
+- `hδ : 0 < «δ»`
 - `hC : 0 ≤ C`
