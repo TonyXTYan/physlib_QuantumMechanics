@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1730 theorems and 432 definitions (with structures and instances) in
-117 files.
+1746 theorems and 445 definitions (with structures and instances) in
+120 files.
 
 **How to find something**
 
@@ -135,6 +135,9 @@ they are out of date.
 - [The exact two-atom fringe from two infinite Bragg ladders](PhyslibQuantumMechanics/Nonlocality/BraggFringe.md): `PhyslibQuantumMechanics.Nonlocality.BraggFringe`, 7 theorems, 4 definitions
 - [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 24 theorems, 11 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [CHSH conditional on the past and the hidden state](PhyslibQuantumMechanics/Nonlocality/CHSHConditional.md): `PhyslibQuantumMechanics.Nonlocality.CHSHConditional`, 3 theorems, 4 definitions
+- [The evidence from one CHSH trial](PhyslibQuantumMechanics/Nonlocality/CHSHFactor.md): `PhyslibQuantumMechanics.Nonlocality.CHSHFactor`, 6 theorems, 4 definitions
+- [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
 - [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
