@@ -133,6 +133,9 @@ import PhyslibQuantumMechanics.Nonlocality.RigidityQubits
 import PhyslibQuantumMechanics.Nonlocality.RigiditySwap
 import PhyslibQuantumMechanics.Nonlocality.SpinBell
 import PhyslibQuantumMechanics.Nonlocality.SpinTensor
+import PhyslibQuantumMechanics.Nonlocality.Transmon
+import PhyslibQuantumMechanics.Nonlocality.TransmonAxes
+import PhyslibQuantumMechanics.Nonlocality.TransmonBell
 import PhyslibQuantumMechanics.Nonlocality.Ville
 import PhyslibQuantumMechanics.Nonlocality.Werner
 import PhyslibQuantumMechanics.OneDimension.FiniteWell

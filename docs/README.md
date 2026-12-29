@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2166 theorems and 706 definitions (with structures and instances) in
-162 files.
+2196 theorems and 723 definitions (with structures and instances) in
+165 files.
 
 **How to find something**
 
@@ -182,6 +182,9 @@ they are out of date.
 - [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
 - [Stern–Gerlach analysers on a pair of spins](PhyslibQuantumMechanics/Nonlocality/SpinBell.md): `PhyslibQuantumMechanics.Nonlocality.SpinBell`, 13 theorems, 10 definitions
 - [Singlet projectors and Stern–Gerlach readout](PhyslibQuantumMechanics/Nonlocality/SpinTensor.md): `PhyslibQuantumMechanics.Nonlocality.SpinTensor`, 5 theorems, 3 definitions
+- [Relaxation and loss of phase coherence during a superconducting qubit idle](PhyslibQuantumMechanics/Nonlocality/Transmon.md): `PhyslibQuantumMechanics.Nonlocality.Transmon`, 12 theorems, 8 definitions
+- [The best plane for a pair of superconducting qubits](PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md): `PhyslibQuantumMechanics.Nonlocality.TransmonAxes`, 8 theorems, 3 definitions
+- [A Bell experiment with finite relaxation and coherence times](PhyslibQuantumMechanics/Nonlocality/TransmonBell.md): `PhyslibQuantumMechanics.Nonlocality.TransmonBell`, 10 theorems, 6 definitions
 - [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
 - [White noise, Werner states and controls](PhyslibQuantumMechanics/Nonlocality/Werner.md): `PhyslibQuantumMechanics.Nonlocality.Werner`, 18 theorems, 5 definitions
 

@@ -2177,6 +2177,53 @@ PhyslibQuantumMechanics.SpinBell.rightAxis	def	docs/PhyslibQuantumMechanics/Nonl
 PhyslibQuantumMechanics.SpinBell.table_eq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/SpinTensor.md	PhyslibQuantumMechanics/Nonlocality/SpinTensor.lean	
 PhyslibQuantumMechanics.SpinBell.bisectors_optimal	theorem	docs/PhyslibQuantumMechanics/Nonlocality/SpinTensor.md	PhyslibQuantumMechanics/Nonlocality/SpinTensor.lean	A fixed choice of bisectors remains optimal after depolarisation.
 PhyslibQuantumMechanics.SpinBell.recorded	theorem	docs/PhyslibQuantumMechanics/Nonlocality/SpinTensor.md	PhyslibQuantumMechanics/Nonlocality/SpinTensor.lean	
+PhyslibQuantumMechanics.Transmon.Idle	structure	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Two dimensionless exposures, with a binary misclassification probability e for each computational basis input.
+PhyslibQuantumMechanics.Transmon.times_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Positive relaxation and coherence times admit a nonnegative pure dephasing rate exactly in the range T₂ ≤ 2T₁.
+PhyslibQuantumMechanics.Transmon.feasible_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	A phase flip can only reduce the coherence surviving amplitude damping.
+PhyslibQuantumMechanics.Transmon.Idle.q	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Excited-state survival.
+PhyslibQuantumMechanics.Transmon.Idle.c	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Coherence relative to the prepared value.
+PhyslibQuantumMechanics.Transmon.Idle.g	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Reduction of each recorded mean by symmetric bit confusion.
+PhyslibQuantumMechanics.Transmon.Idle.q_le	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.g_nonneg	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.coherence_bound	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.wire	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Assign every readout to one of the two bins.
+PhyslibQuantumMechanics.Transmon.Idle.response	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.damped	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	The effective measurement before classical assignment.
+PhyslibQuantumMechanics.Transmon.Idle.bias	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Signed contribution to the singles from relaxation.
+PhyslibQuantumMechanics.Transmon.Idle.zz	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Z correlation.
+PhyslibQuantumMechanics.Transmon.Idle.xx	def	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	X correlation.
+PhyslibQuantumMechanics.Transmon.Idle.zz_nonneg	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.xx_nonneg	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.offset	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.fringe	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	
+PhyslibQuantumMechanics.Transmon.Idle.cell	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Transmon.md	PhyslibQuantumMechanics/Nonlocality/Transmon.lean	Each of the four probabilities, including the two biased marginals.
+PhyslibQuantumMechanics.Transmon.Idle.tensor	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	The tensor of recorded correlations, ordered X, Y, Z.
+PhyslibQuantumMechanics.Transmon.Idle.tensor_fringe	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	All polar and azimuthal angles, with the local responses included.
+PhyslibQuantumMechanics.Transmon.Idle.settings	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	The four analysers are given by polar and azimuthal angles.
+PhyslibQuantumMechanics.Transmon.Idle.valid	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	
+PhyslibQuantumMechanics.Transmon.Idle.corr	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	
+PhyslibQuantumMechanics.Transmon.Idle.realised	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	Every score realised by the rotation gates is included in the tensor optimisation, even though the single-bit means may be biased.
+PhyslibQuantumMechanics.Transmon.Idle.tuned	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	Use opposite tilts for Bob in the ZX plane, or use four equatorial axes.
+PhyslibQuantumMechanics.Transmon.Idle.tuned_valid	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	
+PhyslibQuantumMechanics.Transmon.Idle.tuned_score	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	Score attained by the two explicit pairs of rotations.
+PhyslibQuantumMechanics.Transmon.Idle.optimal	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	Global optimum with the given noise and symmetric readout.
+PhyslibQuantumMechanics.Transmon.Idle.violation_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md	PhyslibQuantumMechanics/Nonlocality/TransmonAxes.lean	Necessary and sufficient condition for a violation with free axes.
+PhyslibQuantumMechanics.Transmon.Idle.fixed	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Keep the four original rotation circuits.
+PhyslibQuantumMechanics.Transmon.Idle.fixed_valid	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
+PhyslibQuantumMechanics.Transmon.Idle.fixed_score	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
+PhyslibQuantumMechanics.Transmon.Idle.fixed_local	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Exact criterion for a local model of the fixed four experiments.
+PhyslibQuantumMechanics.Transmon.Idle.fresh	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	No idle and perfect binary readout.
+PhyslibQuantumMechanics.Transmon.Idle.ideal	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
+PhyslibQuantumMechanics.Transmon.Idle.delayed	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Only energy relaxation, at t/T₁ = −log(0.72) on each wire.
+PhyslibQuantumMechanics.Transmon.Idle.delayed_gains	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
+PhyslibQuantumMechanics.Transmon.Idle.switch_plane	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	The original measurements admit a local model.
+PhyslibQuantumMechanics.Transmon.Idle.late	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	A longer idle with equal relaxation and coherence times.
+PhyslibQuantumMechanics.Transmon.Idle.late_control	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	A control for which no choice of projective axes suffices.
+PhyslibQuantumMechanics.Transmon.Idle.Window	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Each delay is at most two per cent of each lifetime.
+PhyslibQuantumMechanics.Transmon.Idle.margin	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
+PhyslibQuantumMechanics.Transmon.Idle.window_win	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Even the original settings achieve at least 82.5% wins throughout the window, under uniform sampling of setting pairs.
+PhyslibQuantumMechanics.Transmon.Idle.exampleIdle	def	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	Example at the three limits, such as a 1 μs wait with T₁ = T₂ = 50 μs.
+PhyslibQuantumMechanics.Transmon.Idle.example_window	theorem	docs/PhyslibQuantumMechanics/Nonlocality/TransmonBell.md	PhyslibQuantumMechanics/Nonlocality/TransmonBell.lean	
 PhyslibQuantumMechanics.ville_finite	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	A uniform bound on the probability of any crossing by a fixed horizon.
 PhyslibQuantumMechanics.ville	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	Ville's inequality for all discrete times, with no terminal horizon.
 PhyslibQuantumMechanics.ville_family	theorem	docs/PhyslibQuantumMechanics/Nonlocality/Ville.md	PhyslibQuantumMechanics/Nonlocality/Ville.lean	Preallocate error levels to a finite family.
