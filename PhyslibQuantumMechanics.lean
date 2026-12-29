@@ -107,6 +107,9 @@ import PhyslibQuantumMechanics.Nonlocality.CircuitShots
 import PhyslibQuantumMechanics.Nonlocality.Collective
 import PhyslibQuantumMechanics.Nonlocality.CollectiveSpin
 import PhyslibQuantumMechanics.Nonlocality.CollectiveWitness
+import PhyslibQuantumMechanics.Nonlocality.DickePair
+import PhyslibQuantumMechanics.Nonlocality.DickeTen
+import PhyslibQuantumMechanics.Nonlocality.DickeWitness
 import PhyslibQuantumMechanics.Nonlocality.EvidenceProcess
 import PhyslibQuantumMechanics.Nonlocality.Fine
 import PhyslibQuantumMechanics.Nonlocality.FineBoxes

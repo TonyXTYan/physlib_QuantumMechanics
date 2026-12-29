@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2389 theorems and 831 definitions (with structures and instances) in
-191 files.
+2415 theorems and 842 definitions (with structures and instances) in
+194 files.
 
 **How to find something**
 
@@ -156,6 +156,9 @@ they are out of date.
 - [A two-body Bell inequality for any number of particles](PhyslibQuantumMechanics/Nonlocality/Collective.md): `PhyslibQuantumMechanics.Nonlocality.Collective`, 11 theorems, 8 definitions
 - [A collective-spin witness from two-body correlations](PhyslibQuantumMechanics/Nonlocality/CollectiveSpin.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveSpin`, 9 theorems, 9 definitions
 - [Optimising the collective witness](PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveWitness`, 6 theorems, 0 definitions
+- [Two-spin states of a symmetric preparation](PhyslibQuantumMechanics/Nonlocality/DickePair.md): `PhyslibQuantumMechanics.Nonlocality.DickePair`, 7 theorems, 6 definitions
+- [A symmetric state of ten spins](PhyslibQuantumMechanics/Nonlocality/DickeTen.md): `PhyslibQuantumMechanics.Nonlocality.DickeTen`, 8 theorems, 4 definitions
+- [A collective violation with CHSH-local two-spin marginals](PhyslibQuantumMechanics/Nonlocality/DickeWitness.md): `PhyslibQuantumMechanics.Nonlocality.DickeWitness`, 11 theorems, 1 definition
 - [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
 - [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
 - [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions

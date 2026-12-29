@@ -1718,6 +1718,43 @@ PhyslibQuantumMechanics.Collective.interior	theorem	docs/PhyslibQuantumMechanics
 PhyslibQuantumMechanics.Collective.violation_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md	PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.lean	Exact threshold with X oriented along the mean spin.
 PhyslibQuantumMechanics.Collective.visibility	theorem	docs/PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md	PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.lean	Mix with a background of the same count, zero mean spins and zero distinct-pair correlations.
 PhyslibQuantumMechanics.Collective.visibility_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md	PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.lean	Exact fixed-axis visibility threshold for an initially negative score.
+PhyslibQuantumMechanics.Dicke.Bits	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.weight	def	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	Number of down spins.
+PhyslibQuantumMechanics.Dicke.sum_weight	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.Sites	abbrev	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	Two distinguished sites followed by n spectator sites.
+PhyslibQuantumMechanics.Dicke.size	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.choose_pair	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	Assign the first two positions to any two distinct labelled sites.
+PhyslibQuantumMechanics.Dicke.down	def	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.amplitudes	def	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	Rows are the selected pair and columns the remaining string.
+PhyslibQuantumMechanics.Dicke.amplitudes_eq	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.marginal	def	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	Unnormalised partial trace in the computational basis.
+PhyslibQuantumMechanics.Dicke.partial_trace	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.positive	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	
+PhyslibQuantumMechanics.Dicke.norm_sum	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickePair.md	PhyslibQuantumMechanics/Nonlocality/DickePair.lean	The trace fixes the normalisation on the full spin space.
+PhyslibQuantumMechanics.Dicke.profile	def	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	The unnormalised amplitude per string.
+PhyslibQuantumMechanics.Dicke.ten	def	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.ten_marginal	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.entry	def	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	Two-spin matrix in order 00, 01, 10, 11, before dividing by 192.
+PhyslibQuantumMechanics.Dicke.ten_entry	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.ten_trace	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.ten_unit	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.pair	def	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.all_pairs	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	This same two-spin state occurs at all 90 ordered pairs.
+PhyslibQuantumMechanics.Dicke.dot	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	Correlations along arbitrary axes, in X,Y,Z order.
+PhyslibQuantumMechanics.Dicke.image	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	
+PhyslibQuantumMechanics.Dicke.pair_local	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeTen.md	PhyslibQuantumMechanics/Nonlocality/DickeTen.lean	Every two-spin table is CHSH-local, even with pure projectors and independent choices of both unit axes at both sites.
+PhyslibQuantumMechanics.Dicke.moments	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Moments in Pauli units.
+PhyslibQuantumMechanics.Dicke.collective_moments	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	
+PhyslibQuantumMechanics.Dicke.experiment	def	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	All two-spin probabilities, including preparation noise.
+PhyslibQuantumMechanics.Dicke.probability	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	
+PhyslibQuantumMechanics.Dicke.valid_table	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	
+PhyslibQuantumMechanics.Dicke.noisy_pair_local	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Each isolated pair admits a local model, for any two projective axes per station, for the entire noise range.
+PhyslibQuantumMechanics.Dicke.collective_score	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Exact quadratic in the common X component of the two unit axes.
+PhyslibQuantumMechanics.Dicke.calibrated	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	
+PhyslibQuantumMechanics.Dicke.minimum	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Exact minimum within the common-axis family, including v = 0.
+PhyslibQuantumMechanics.Dicke.detects_iff	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Threshold for this witness.
+PhyslibQuantumMechanics.Dicke.separation	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	Opposite verdicts for the two questions about locality on the same measured pair table.
+PhyslibQuantumMechanics.Dicke.examples	theorem	docs/PhyslibQuantumMechanics/Nonlocality/DickeWitness.md	PhyslibQuantumMechanics/Nonlocality/DickeWitness.lean	
 PhyslibQuantumMechanics.capital	def	docs/PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md	PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.lean	Product after exactly n trials.
 PhyslibQuantumMechanics.capital_zero	theorem	docs/PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md	PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.lean	Initial wealth, independent of the outcome.
 PhyslibQuantumMechanics.capital_succ	theorem	docs/PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md	PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.lean	Multiplicative update by a single trial.
