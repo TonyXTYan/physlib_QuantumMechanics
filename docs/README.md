@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1237 theorems and 280 definitions (with structures and instances) in
-50 files.
+1241 theorems and 282 definitions (with structures and instances) in
+51 files.
 
 **How to find something**
 
@@ -54,6 +54,7 @@ they are out of date.
 
 `ManyParticles/`
 
+- [Noise of a beat between two bosonic modes](PhyslibQuantumMechanics/ManyParticles/Beat.md): `PhyslibQuantumMechanics.ManyParticles.Beat`, 4 theorems, 2 definitions
 - [Boson bunching and fermion antibunching to every order](PhyslibQuantumMechanics/ManyParticles/Bunching.md): `PhyslibQuantumMechanics.ManyParticles.Bunching`, 15 theorems, 3 definitions
 - [Correlation functions of thermal and paired states](PhyslibQuantumMechanics/ManyParticles/Correlations.md): `PhyslibQuantumMechanics.ManyParticles.Correlations`, 55 theorems, 19 definitions
 - [Fock space for bosons and fermions](PhyslibQuantumMechanics/ManyParticles/FockSpace.md): `PhyslibQuantumMechanics.ManyParticles.FockSpace`, 28 theorems, 18 definitions
