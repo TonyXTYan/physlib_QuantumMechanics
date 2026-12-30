@@ -11,6 +11,7 @@ import PhyslibQuantumMechanics.Dynamics.TimeDependent
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
 import PhyslibQuantumMechanics.Dynamics.TwoBeams
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
+import PhyslibQuantumMechanics.ManyParticles.Beat
 import PhyslibQuantumMechanics.ManyParticles.Bunching
 import PhyslibQuantumMechanics.ManyParticles.Correlations
 import PhyslibQuantumMechanics.ManyParticles.FockSpace
