@@ -43,7 +43,7 @@ theorem beat_product (h : p ≠ q) :
   ext v
   change M.cre p (M.ann q (M.cre q (M.ann p v))) =
     M.cre p (M.ann p (M.cre q (M.ann q v))) + M.cre p (M.ann p v)
-  rw [M.ann_cre_apply q q, if_pos rfl, map_add, M.ann_cre_apply p q, if_neg h, add_zero,
+  rw [M.ann_cre_apply q q, ite_eq_left rfl, map_add, M.ann_cre_apply p q, ite_eq_right h, add_zero,
     M.ann_ann_apply q p]
 
 /-- The two populations commute on the common domain. -/
@@ -51,7 +51,7 @@ theorem population_commute (h : p ≠ q) :
     M.population p * M.population q = M.population q * M.population p := by
   ext v
   change M.cre p (M.ann p (M.cre q (M.ann q v))) = M.cre q (M.ann q (M.cre p (M.ann p v)))
-  rw [M.ann_cre_apply p q, if_neg h, add_zero, M.ann_cre_apply q p, if_neg h.symm, add_zero,
+  rw [M.ann_cre_apply p q, ite_eq_right h, add_zero, M.ann_cre_apply q p, ite_eq_right h.symm, add_zero,
     M.ann_ann_apply p q, M.cre_cre_apply p q]
 
 variable (ω : Module.End ℂ E →ₗ[ℂ] ℂ)
@@ -71,8 +71,8 @@ theorem intensity_offset (h : p ≠ q) (hω : ω 1 = 1) :
     ω ((M.cre p * M.ann p + M.ann p * M.cre p) *
        (M.cre q * M.ann q + M.ann q * M.cre q)) / 4 =
     (ω (M.beat p q * M.beat q p) + ω (M.beat q p * M.beat p q)) / 2 + 1/4 := by
-  rw [M.beat_weight ω h, M.ann_cre p p, M.ann_cre q q]
-  simp only [population, if_pos rfl, add_mul, mul_add, one_mul, mul_one, map_add, hω]
+  rw [M.beat_weight ω h, M.ann_cre p p, ite_eq_left rfl, M.ann_cre q q, ite_eq_left rfl]
+  simp only [population, add_mul, mul_add, one_mul, mul_one, map_add, hω]
   ring
 
 end PhyslibQuantumMechanics.ManyParticles.BosonModes
