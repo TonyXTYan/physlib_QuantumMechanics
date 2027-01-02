@@ -32,8 +32,8 @@ sum of the two halves does, already with a cut-off.
 
 There are finitely many modes. For the equal-time result every momentum `k` comes with `-k`, and
 both have the same amplitude. A relativistic field has the amplitudes `1/√(2ω_p Ω)`, which fits.
-Commuting at any spacelike separation, and not only at equal times, is not claimed: a cut-off spoils
-it, because it is not the same for a moving observer.
+A cut-off spoils commuting at other spacelike separations, because it is not the same for a moving
+observer. `RelativisticCausality` has that result without a cut-off.
 -/
 
 namespace PhyslibQuantumMechanics.QuantumFields.Relativistic
