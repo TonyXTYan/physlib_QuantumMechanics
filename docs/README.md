@@ -256,9 +256,9 @@ they are out of date.
 - [A contact interaction in a cubic box](PhyslibQuantumMechanics/QuantumFields/ContactBox.md): `PhyslibQuantumMechanics.QuantumFields.ContactBox`, 11 theorems, 4 definitions
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
+- [One boson and one fermion, with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/PairSector.md): `PhyslibQuantumMechanics.QuantumFields.PairSector`, 29 theorems, 9 definitions
 - [A basis for functions of two positions](PhyslibQuantumMechanics/QuantumFields/ProductBasis.md): `PhyslibQuantumMechanics.QuantumFields.ProductBasis`, 8 theorems, 2 definitions
 - [Bound pairs of relativistic particles that meet at a point](PhyslibQuantumMechanics/QuantumFields/RelativisticBoundPair.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticBoundPair`, 8 theorems, 1 definition
-- [One boson and one fermion, with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/PairSector.md): `PhyslibQuantumMechanics.QuantumFields.PairSector`, 29 theorems, 9 definitions
 - [Measurements outside each other's light cones don't disturb each other](PhyslibQuantumMechanics/QuantumFields/RelativisticCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticCausality`, 12 theorems, 3 definitions
 - [A condensate and a cloud of fermions collide, with relativistic atoms](PhyslibQuantumMechanics/QuantumFields/RelativisticClouds.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticClouds`, 11 theorems, 5 definitions
 - [A slow relativistic particle follows Schrödinger's equation](PhyslibQuantumMechanics/QuantumFields/RelativisticEnergy.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticEnergy`, 10 theorems, 1 definition
@@ -266,8 +266,8 @@ they are out of date.
 - [The effective range of two relativistic particles that meet at a point](PhyslibQuantumMechanics/QuantumFields/RelativisticRange.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRange`, 25 theorems, 6 definitions
 - [Repeated collisions of two relativistic particles in a box](PhyslibQuantumMechanics/QuantumFields/RelativisticRepeated.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRepeated`, 8 theorems, 3 definitions
 - [A free relativistic field of spin ½ on a lattice, and why it needs antiparticles](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinor.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor`, 13 theorems, 6 definitions
-- [Fields with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/SmearedFields.md): `PhyslibQuantumMechanics.QuantumFields.SmearedFields`, 15 theorems, 7 definitions
 - [Light cones for particles of spin ½](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinorCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinorCausality`, 26 theorems, 12 definitions
+- [Fields with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/SmearedFields.md): `PhyslibQuantumMechanics.QuantumFields.SmearedFields`, 15 theorems, 7 definitions
 - [Non-relativistic fields aren't local](PhyslibQuantumMechanics/QuantumFields/Spreading.md): `PhyslibQuantumMechanics.QuantumFields.Spreading`, 18 theorems, 3 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
