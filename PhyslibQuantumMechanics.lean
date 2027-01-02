@@ -29,6 +29,7 @@ import PhyslibQuantumMechanics.Dynamics.DysonRamp
 import PhyslibQuantumMechanics.Dynamics.EnergyRays
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
+import PhyslibQuantumMechanics.Dynamics.FibreBound
 import PhyslibQuantumMechanics.Dynamics.FlatBand
 import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
 import PhyslibQuantumMechanics.Dynamics.FlowLimit
@@ -89,6 +90,7 @@ import PhyslibQuantumMechanics.Dynamics.UnitaryFlow
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
 import PhyslibQuantumMechanics.Dynamics.WeakReturn
+import PhyslibQuantumMechanics.Dynamics.WeakTrio
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
 import PhyslibQuantumMechanics.ManyParticles.Beat
 import PhyslibQuantumMechanics.ManyParticles.Bunching

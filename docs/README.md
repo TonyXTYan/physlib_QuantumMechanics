@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-3571 theorems and 1192 definitions (with structures and instances) in
-256 files.
+3647 theorems and 1211 definitions (with structures and instances) in
+258 files.
 
 **How to find something**
 
@@ -69,6 +69,7 @@ they are out of date.
 - [A wave as a function of its direction and its energy](PhyslibQuantumMechanics/Dynamics/EnergyRays.md): `PhyslibQuantumMechanics.Dynamics.EnergyRays`, 20 theorems, 7 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
+- [A bound for each place of the other particles is a bound for the whole](PhyslibQuantumMechanics/Dynamics/FibreBound.md): `PhyslibQuantumMechanics.Dynamics.FibreBound`, 13 theorems, 2 definitions
 - [A discrete state coupled to a band of constant spectral weight](PhyslibQuantumMechanics/Dynamics/FlatBand.md): `PhyslibQuantumMechanics.Dynamics.FlatBand`, 14 theorems, 6 definitions
 - [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
 - [Motions whose generators come close to each other](PhyslibQuantumMechanics/Dynamics/FlowLimit.md): `PhyslibQuantumMechanics.Dynamics.FlowLimit`, 3 theorems, 1 definition
@@ -129,6 +130,7 @@ they are out of date.
 - [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
 - [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions
 - [A state with no bound part leaves every other state again and again](PhyslibQuantumMechanics/Dynamics/WeakReturn.md): `PhyslibQuantumMechanics.Dynamics.WeakReturn`, 25 theorems, 3 definitions
+- [Three particles with weak forces always fly apart](PhyslibQuantumMechanics/Dynamics/WeakTrio.md): `PhyslibQuantumMechanics.Dynamics.WeakTrio`, 63 theorems, 17 definitions
 
 `Foundations/`
 
