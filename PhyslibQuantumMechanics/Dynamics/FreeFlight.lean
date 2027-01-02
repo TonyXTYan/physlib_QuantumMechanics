@@ -23,8 +23,8 @@ together, and every motion turns into a free one.
 * `Collision` : a free motion and a force.
 * `Collision.exists_motion`, `Collision.IsMotion.norm_eq`, `Collision.IsMotion.unique` : each state
   has one motion, and it keeps the norm.
-* `Collision.exists_motion_tendsto` : a free motion that leaves the reach of the force is the end
-  of some collision, for a force of any strength.
+* `Collision.exists_motion_tendsto`, `Collision.exists_motion_tendsto_of_strength` : a free motion
+  that leaves the reach of the force is the end of some collision, for a force of any strength.
 * `Collision.IsWeak.exists_tendsto` : **with a weak force every motion ends as a free one.**
 * `Collision.IsWeak.exists_scattering` : **each collision has one outcome**, and the map from the
   state before to the state after keeps all overlaps and reaches every state.
@@ -230,17 +230,15 @@ lemma IsMotion.norm_sub_sq_le {χ : ℝ → H} (h : C.IsMotion χ) {φ : H} {s t
   rw [h3, h4]
   nlinarith
 
-/-- **Every free motion on which the force acts only for a limited time is the end of a collision.**
-There is a motion that comes ever closer to it. -/
-theorem exists_motion_tendsto [CompleteSpace H] {φ : H}
-    (hφ : IntegrableOn (fun t => ‖C.reach (C.free t φ)‖) (Ioi 0)) :
-    ∃ χ, C.IsMotion χ ∧ Tendsto χ atTop (𝓝 φ) := by
+/-- **Every free motion that the force changes only by a limited amount is the end of a collision.**
+There is a motion that comes ever closer to it, and its state at the time `0` is close to `φ` if the
+force does little to `φ`. -/
+theorem exists_motion_tendsto_of_strength [CompleteSpace H] {φ : H}
+    (hg : IntegrableOn (C.strength φ) (Ioi 0)) :
+    ∃ χ, C.IsMotion χ ∧ Tendsto χ atTop (𝓝 φ) ∧
+      ‖χ 0 - φ‖ ^ 2 ≤ 2 * ‖φ‖ * ∫ t in Ioi (0 : ℝ), C.strength φ t := by
   have hcg := C.continuous_strength φ
   have hg0 : ∀ t, 0 ≤ C.strength φ t := fun t => norm_nonneg _
-  have hg : IntegrableOn (C.strength φ) (Ioi 0) :=
-    (hφ.const_mul ‖C.reach‖).mono' hcg.aestronglyMeasurable
-      (Eventually.of_forall fun t => by
-        rw [Real.norm_of_nonneg (hg0 t)]; exact C.norm_rate_le t φ)
   set L := ∫ t in Ioi (0 : ℝ), C.strength φ t with hL
   let ε : ℝ → ℝ := fun t => L - ∫ r in (0 : ℝ)..t, C.strength φ r
   have hlim : Tendsto ε atTop (𝓝 0) := by
@@ -279,21 +277,38 @@ theorem exists_motion_tendsto [CompleteSpace H] {φ : H}
     · simpa using (hβ.comp tendsto_natCast_atTop_atTop).const_mul 2
   obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete hcauchy
   obtain ⟨χ', hχ', hx0⟩ := C.exists_motion 0 x
-  refine ⟨χ', hχ', ?_⟩
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hβ
-  filter_upwards [eventually_ge_atTop 0] with t ht
-  have h1 : Tendsto (fun n => ‖x - χ n 0‖ + β t) atTop (𝓝 (0 + β t)) := by
-    refine Tendsto.add_const _ ?_
-    simpa [norm_sub_rev] using tendsto_iff_norm_sub_tendsto_zero.1 hx
-  rw [zero_add] at h1
-  refine ge_of_tendsto h1 ?_
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop t)] with n hn
-  have h2 : ‖χ' t - χ n t‖ = ‖x - χ n 0‖ := by rw [hχ'.norm_sub_eq (hχ n) t 0, hx0]
-  have h3 := hclose (hχ n) (hχs n) ht hn
-  have e : χ' t - φ = (χ' t - χ n t) + (χ n t - φ) := by abel
-  rw [e]
-  exact (norm_add_le _ _).trans (by linarith)
+  have hfin : ∀ t, 0 ≤ t → ‖χ' t - φ‖ ≤ β t := fun t ht => by
+    have h1 : Tendsto (fun n => ‖x - χ n 0‖ + β t) atTop (𝓝 (0 + β t)) := by
+      refine Tendsto.add_const _ ?_
+      simpa [norm_sub_rev] using tendsto_iff_norm_sub_tendsto_zero.1 hx
+    rw [zero_add] at h1
+    refine ge_of_tendsto h1 ?_
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop t)] with n hn
+    have h2 : ‖χ' t - χ n t‖ = ‖x - χ n 0‖ := by rw [hχ'.norm_sub_eq (hχ n) t 0, hx0]
+    have h3 := hclose (hχ n) (hχs n) ht hn
+    have e : χ' t - φ = (χ' t - χ n t) + (χ n t - φ) := by abel
+    rw [e]
+    exact (norm_add_le _ _).trans (by linarith)
+  refine ⟨χ', hχ', ?_, ?_⟩
+  · rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hβ
+    filter_upwards [eventually_ge_atTop 0] with t ht using hfin t ht
+  · have h1 := hfin 0 le_rfl
+    have h2 : β 0 = √(2 * ‖φ‖ * L) := by simp [β, ε]
+    have hL0 : 0 ≤ L := integral_nonneg hg0
+    rw [h2] at h1
+    exact (Real.le_sqrt (norm_nonneg _) (by positivity)).1 h1
+
+/-- **Every free motion on which the force acts only for a limited time is the end of a collision.**
+There is a motion that comes ever closer to it. -/
+theorem exists_motion_tendsto [CompleteSpace H] {φ : H}
+    (hφ : IntegrableOn (fun t => ‖C.reach (C.free t φ)‖) (Ioi 0)) :
+    ∃ χ, C.IsMotion χ ∧ Tendsto χ atTop (𝓝 φ) := by
+  obtain ⟨χ, h1, h2, -⟩ := C.exists_motion_tendsto_of_strength (φ := φ)
+    ((hφ.const_mul ‖C.reach‖).mono' (C.continuous_strength φ).aestronglyMeasurable
+      (Eventually.of_forall fun t => by
+        rw [strength, Real.norm_of_nonneg (norm_nonneg _)]; exact C.norm_rate_le t φ))
+  exact ⟨χ, h1, h2⟩
 
 /-! ### A weak force lets every motion fly apart -/
 

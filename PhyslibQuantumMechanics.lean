@@ -12,6 +12,7 @@ import PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient
 import PhyslibQuantumMechanics.AtomicPhysics.Transient
 import PhyslibQuantumMechanics.AtomicPhysics.Zeeman
 import PhyslibQuantumMechanics.AtomicPhysics.ZeemanDynamics
+import PhyslibQuantumMechanics.Dynamics.AtomAndPair
 import PhyslibQuantumMechanics.Dynamics.BraggLadder
 import PhyslibQuantumMechanics.Dynamics.BraggObservation
 import PhyslibQuantumMechanics.Dynamics.BraggPhase
@@ -25,13 +26,16 @@ import PhyslibQuantumMechanics.Dynamics.Copies
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
 import PhyslibQuantumMechanics.Dynamics.Dyson
 import PhyslibQuantumMechanics.Dynamics.DysonRamp
+import PhyslibQuantumMechanics.Dynamics.EnergyRays
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
+import PhyslibQuantumMechanics.Dynamics.FibreBound
 import PhyslibQuantumMechanics.Dynamics.FlatBand
 import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
 import PhyslibQuantumMechanics.Dynamics.FlowLimit
 import PhyslibQuantumMechanics.Dynamics.FreeFlight
 import PhyslibQuantumMechanics.Dynamics.FreeWaves
+import PhyslibQuantumMechanics.Dynamics.FullMotion
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.HarmonicDrive
@@ -48,10 +52,12 @@ import PhyslibQuantumMechanics.Dynamics.Lindblad
 import PhyslibQuantumMechanics.Dynamics.LindbladBounds
 import PhyslibQuantumMechanics.Dynamics.LindbladChannel
 import PhyslibQuantumMechanics.Dynamics.LindbladPerturbation
+import PhyslibQuantumMechanics.Dynamics.ManyParticles
 import PhyslibQuantumMechanics.Dynamics.MirrorIntegration
 import PhyslibQuantumMechanics.Dynamics.ModeResolvent
 import PhyslibQuantumMechanics.Dynamics.NestedCutoff
 import PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder
+import PhyslibQuantumMechanics.Dynamics.OutgoingWaves
 import PhyslibQuantumMechanics.Dynamics.PairContact
 import PhyslibQuantumMechanics.Dynamics.PairForce
 import PhyslibQuantumMechanics.Dynamics.PairMotion
@@ -71,6 +77,9 @@ import PhyslibQuantumMechanics.Dynamics.SpectralWeight
 import PhyslibQuantumMechanics.Dynamics.SpectralWindow
 import PhyslibQuantumMechanics.Dynamics.SpinPrecession
 import PhyslibQuantumMechanics.Dynamics.Stability
+import PhyslibQuantumMechanics.Dynamics.StrongCollision
+import PhyslibQuantumMechanics.Dynamics.StrongCopies
+import PhyslibQuantumMechanics.Dynamics.StrongForce
 import PhyslibQuantumMechanics.Dynamics.ThresholdRate
 import PhyslibQuantumMechanics.Dynamics.TimeDependent
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
@@ -80,6 +89,8 @@ import PhyslibQuantumMechanics.Dynamics.TwoWaves
 import PhyslibQuantumMechanics.Dynamics.UnitaryFlow
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
+import PhyslibQuantumMechanics.Dynamics.WeakReturn
+import PhyslibQuantumMechanics.Dynamics.WeakTrio
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
 import PhyslibQuantumMechanics.ManyParticles.Beat
 import PhyslibQuantumMechanics.ManyParticles.Bunching
@@ -225,6 +236,7 @@ import PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor
 import PhyslibQuantumMechanics.QuantumFields.RelativisticSpinorCausality
 import PhyslibQuantumMechanics.QuantumFields.SmearedFields
 import PhyslibQuantumMechanics.QuantumFields.Spreading
+import PhyslibQuantumMechanics.QuantumFields.StrongPair
 import PhyslibQuantumMechanics.QuantumFields.TwoBodySector
 import PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence
 import PhyslibQuantumMechanics.ReferenceFrames.FrameChange

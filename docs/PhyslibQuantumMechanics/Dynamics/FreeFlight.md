@@ -15,8 +15,8 @@ together, and every motion turns into a free one.
 * `Collision` : a free motion and a force.
 * `Collision.exists_motion`, `Collision.IsMotion.norm_eq`, `Collision.IsMotion.unique` : each state
   has one motion, and it keeps the norm.
-* `Collision.exists_motion_tendsto` : a free motion that leaves the reach of the force is the end
-  of some collision, for a force of any strength.
+* `Collision.exists_motion_tendsto`, `Collision.exists_motion_tendsto_of_strength` : a free motion
+  that leaves the reach of the force is the end of some collision, for a force of any strength.
 * `Collision.IsWeak.exists_tendsto` : **with a weak force every motion ends as a free one.**
 * `Collision.IsWeak.exists_scattering` : **each collision has one outcome**, and the map from the
   state before to the state after keeps all overlaps and reaches every state.
@@ -332,6 +332,28 @@ Hypotheses:
 - `h : C.IsMotion χ`
 - `hs : χ s = φ`
 - `hts : t ≤ s`
+
+### `PhyslibQuantumMechanics.Dynamics.Collision.exists_motion_tendsto_of_strength`
+
+**Every free motion that the force changes only by a limited amount is the end of a collision.**
+There is a motion that comes ever closer to it, and its state at the time `0` is close to `φ` if the
+force does little to `φ`.
+
+```lean
+theorem PhyslibQuantumMechanics.Dynamics.Collision.exists_motion_tendsto_of_strength.{u_1} {H : Type u_1}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] (C : PhyslibQuantumMechanics.Dynamics.Collision H)
+  [CompleteSpace H] {φ : H}
+  (hg : MeasureTheory.IntegrableOn (C.strength φ) (Set.Ioi 0) MeasureTheory.volume) :
+  ∃ χ,
+    C.IsMotion χ ∧
+      Filter.Tendsto χ Filter.atTop (nhds φ) ∧
+        ‖χ 0 - φ‖ ^ 2 ≤ 2 * ‖φ‖ * ∫ (t : ℝ) in Set.Ioi 0, C.strength φ t
+```
+
+Hypotheses:
+
+- `[CompleteSpace H]`
+- `hg : MeasureTheory.IntegrableOn (C.strength φ) (Set.Ioi 0) MeasureTheory.volume`
 
 ### `PhyslibQuantumMechanics.Dynamics.Collision.exists_motion_tendsto`
 

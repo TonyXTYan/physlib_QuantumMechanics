@@ -15,7 +15,8 @@ and after a collision. This file answers both for a weak force of short range be
 
 ## Key results
 
-* `hasDerivAt_state` : Schrödinger's equation for the wave function.
+* `hasDerivAt_state` : Schrödinger's equation for the wave function, and `hasDerivAt_state_of_free`
+  for any force between the two.
 * `field_scattering` : **every boson and fermion have a motion that solves the Schrödinger equation
   of the field, and they fly apart freely.**
 * `exists_kinetic_model` : the hypotheses on the modes and on the field can be met.
@@ -96,15 +97,14 @@ variable (W : Force V)
 /-- The state of two colliding particles at the time `t`, in a motion `χ`. -/
 def state (τ₁ τ₂ : ℝ) (χ : ℝ → Pair V) (t : ℝ) : Pair V := pairFree u v τ₁ τ₂ t (χ t)
 
-/-- **Schrödinger's equation for two particles that collide**, tested against products of waves
-with finite kinetic energies. -/
-theorem hasDerivAt_state {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ ≠ 0) {f f' g g' : Wave V}
-    (hf : IsKinetic τ₁ f f') (hg : IsKinetic τ₂ g g') {χ : ℝ → Pair V}
-    (hχ : (pairCollision u v W τ₁ τ₂).IsMotion χ) (t : ℝ) :
+/-- **Schrödinger's equation for two particles with any force between them**, tested against
+products
+of waves with finite kinetic energies. -/
+theorem hasDerivAt_state_of_free {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ ≠ 0) {f f' g g' : Wave V}
+    (hf : IsKinetic τ₁ f f') (hg : IsKinetic τ₂ g g') {C : Collision (Pair V)}
+    (hC : C.free = pairFree u v τ₁ τ₂) {χ : ℝ → Pair V} (hχ : C.IsMotion χ) (t : ℝ) :
     HasDerivAt (fun s => ⟪product f g, state u v τ₁ τ₂ χ s⟫_ℂ)
-      (-I * ⟪product f' g + product f g' + (pairCollision u v W τ₁ τ₂).force (product f g),
-        state u v τ₁ τ₂ χ t⟫_ℂ) t := by
-  set C := pairCollision u v W τ₁ τ₂
+      (-I * ⟪product f' g + product f g' + C.force (product f g), state u v τ₁ τ₂ χ t⟫_ℂ) t := by
   have h1 := (hasDerivAt_pairFree u v h₁ h₂ hf hg (-t)).scomp t (hasDerivAt_neg t)
   have h2 := h1.inner ℂ (hχ t)
   have e : ∀ s, ⟪product f g, state u v τ₁ τ₂ χ s⟫_ℂ =
@@ -113,7 +113,7 @@ theorem hasDerivAt_state {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ 
   refine (h2.congr_of_eventuallyEq (Eventually.of_forall e)).congr_deriv ?_
   have e1 : ⟪((fun t => pairFree u v τ₁ τ₂ t (product f g)) ∘ Neg.neg) t, C.rate t (χ t)⟫_ℂ =
       -I * ⟪C.force (product f g), state u v τ₁ τ₂ χ t⟫_ℂ := by
-    rw [C.rate_apply, inner_smul_right, C.inner_force]
+    rw [C.rate_apply, inner_smul_right, C.inner_force, hC]
     congr 1
     exact (pairFree u v τ₁ τ₂ (-t)).inner_map_map _ _
   have e2 : ⟪(-1 : ℝ) • -I • pairFree u v τ₁ τ₂ (-t) (product f' g + product f g'), χ t⟫_ℂ =
@@ -122,6 +122,16 @@ theorem hasDerivAt_state {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ 
     congr 1
     simp
   rw [e1, e2, ← mul_add, ← inner_add_left, add_comm (C.force _)]
+
+/-- **Schrödinger's equation for two particles that collide**, tested against products of waves
+with finite kinetic energies. -/
+theorem hasDerivAt_state {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ ≠ 0) {f f' g g' : Wave V}
+    (hf : IsKinetic τ₁ f f') (hg : IsKinetic τ₂ g g') {χ : ℝ → Pair V}
+    (hχ : (pairCollision u v W τ₁ τ₂).IsMotion χ) (t : ℝ) :
+    HasDerivAt (fun s => ⟪product f g, state u v τ₁ τ₂ χ s⟫_ℂ)
+      (-I * ⟪product f' g + product f g' + (pairCollision u v W τ₁ τ₂).force (product f g),
+        state u v τ₁ τ₂ χ t⟫_ℂ) t :=
+  hasDerivAt_state_of_free u v h₁ h₂ hf hg rfl hχ t
 
 /-! ### The field -/
 
