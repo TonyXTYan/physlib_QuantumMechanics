@@ -32,6 +32,7 @@ import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
 import PhyslibQuantumMechanics.Dynamics.FlowLimit
 import PhyslibQuantumMechanics.Dynamics.FreeFlight
 import PhyslibQuantumMechanics.Dynamics.FreeWaves
+import PhyslibQuantumMechanics.Dynamics.FullMotion
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.HarmonicDrive
