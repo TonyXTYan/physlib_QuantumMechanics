@@ -5,7 +5,7 @@ Module `PhyslibQuantumMechanics.States.TwoLevel`, source [`PhyslibQuantumMechani
 ## Overview
 
 Every Hermitian 2×2 matrix is `ε + d·σ` with one real number `ε` and one real vector `d`, so its
-energies are `ε ± |d|`. This file gives that decomposition, the eigenvectors of a real two-level
+energies are `ε ± |d|`. This file gives that decomposition, the eigenvalue equations for two columns of a real two-level
 matrix, and small facts on Hermitian and unitary matrices.
 
 ## Key results
@@ -13,7 +13,8 @@ matrix, and small facts on Hermitian and unitary matrices.
 * `exists_unique_axis` : the numbers `ε`, `d` exist and are unique.
 * `eigenvalue_iff` : the energies are exactly `ε + |d|` and `ε - |d|`.
 * `real_mulVec_upper`, `real_mulVec_lower` : for `((E₀+δ, g), (g, E₀-δ))` with
-  `W² = δ² + g²` the columns `(g, W-δ)` and `(W-δ, -g)` have energies `E₀ ± W`.
+  `W² = δ² + g²` the columns `(g, W-δ)` and `(W-δ, -g)` satisfy the equations for `E₀ ± W`. They are eigenvectors when
+  `g ≠ 0` or `W ≠ δ`. Otherwise both vanish.
 * `eigenvalue_of_hermitian_unitary` : a matrix that is Hermitian and unitary has only the
   eigenvalues `1` and `-1`.
 * `complex_mean_of_real_eigenvalues` : real eigenvalues do not make the averages real.
@@ -92,7 +93,7 @@ theorem PhyslibQuantumMechanics.TwoLevel.eigenvalue_iff (ε x y z μ : ℝ) :
 The matrix `((E₀+δ, g), (g, E₀-δ))`.
 
 ```lean
-def PhyslibQuantumMechanics.TwoLevel.realHam (E₀ δ g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ
+def PhyslibQuantumMechanics.TwoLevel.realHam (E₀ «δ» g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ
 ```
 
 Definition:
@@ -105,48 +106,48 @@ noncomputable def realHam (E₀ δ g : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
 ### `PhyslibQuantumMechanics.TwoLevel.realHam_eq`
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.realHam_eq (E₀ δ g : ℝ) :
-  PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g =
-    PhyslibQuantumMechanics.TwoLevel.shifted E₀ g 0 δ
+theorem PhyslibQuantumMechanics.TwoLevel.realHam_eq (E₀ «δ» g : ℝ) :
+  PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g =
+    PhyslibQuantumMechanics.TwoLevel.shifted E₀ g 0 «δ»
 ```
 
 ### `PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper`
 
-The column `(g, W-δ)` has energy `E₀ + W`.
+The column `(g, W-δ)` satisfies the equation for `E₀ + W` and is an eigenvector if nonzero.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2)
+theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_upper {«δ» g W : ℝ} (hW : W ^ 2 = «δ» ^ 2 + g ^ 2)
   (E₀ : ℝ) :
-  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g).mulVec ![↑g, ↑(W - δ)] =
-    ↑(E₀ + W) • ![↑g, ↑(W - δ)]
+  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g).mulVec ![↑g, ↑(W - «δ»)] =
+    ↑(E₀ + W) • ![↑g, ↑(W - «δ»)]
 ```
 
 Hypotheses:
 
-- `hW : W ^ 2 = δ ^ 2 + g ^ 2`
+- `hW : W ^ 2 = «δ» ^ 2 + g ^ 2`
 
 ### `PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower`
 
-The column `(W-δ, -g)` has energy `E₀ - W`.
+The column `(W-δ, -g)` satisfies the equation for `E₀ - W` and is an eigenvector if nonzero.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2)
+theorem PhyslibQuantumMechanics.TwoLevel.real_mulVec_lower {«δ» g W : ℝ} (hW : W ^ 2 = «δ» ^ 2 + g ^ 2)
   (E₀ : ℝ) :
-  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ δ g).mulVec ![↑(W - δ), -↑g] =
-    ↑(E₀ - W) • ![↑(W - δ), -↑g]
+  (PhyslibQuantumMechanics.TwoLevel.realHam E₀ «δ» g).mulVec ![↑(W - «δ»), -↑g] =
+    ↑(E₀ - W) • ![↑(W - «δ»), -↑g]
 ```
 
 Hypotheses:
 
-- `hW : W ^ 2 = δ ^ 2 + g ^ 2`
+- `hW : W ^ 2 = «δ» ^ 2 + g ^ 2`
 
 ### `PhyslibQuantumMechanics.TwoLevel.amp_upper_lower`
 
 The two columns are orthogonal.
 
 ```lean
-theorem PhyslibQuantumMechanics.TwoLevel.amp_upper_lower (δ g W : ℝ) :
-  PhyslibQuantumMechanics.SpinHalf.amp ![↑g, ↑(W - δ)] ![↑(W - δ), -↑g] = 0
+theorem PhyslibQuantumMechanics.TwoLevel.amp_upper_lower («δ» g W : ℝ) :
+  PhyslibQuantumMechanics.SpinHalf.amp ![↑g, ↑(W - «δ»)] ![↑(W - «δ»), -↑g] = 0
 ```
 
 ### `PhyslibQuantumMechanics.TwoLevel.double_angle_coupling`

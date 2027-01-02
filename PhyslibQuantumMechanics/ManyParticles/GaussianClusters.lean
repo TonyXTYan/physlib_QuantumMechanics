@@ -18,13 +18,15 @@ weight in powers of `z` turns the sum over all levels into a sum of Gaussians, o
 
 with Mehler's kernel `K`. For a trapped Bose gas the term with `z^l` belongs to clusters of `l` atoms
 that swap places; for a pair source with a Gaussian pair amplitude the powers count the orders of the
-gain. The sum converges at every `|z| < 1`, and its first term is what is left for small `z`.
+gain. The formula assumes positive oscillator lengths, `0 ≤ τᵢ < 1`, positive integer exponents
+and summability of `|z|^{eₗ}`. For `eₗ = a·l + b` with positive integers `a, b`, the sum converges
+for `|z| < 1` and its leading term is the first Gaussian.
 
 ## Key results
 
 * `hasSum_waveD` : Mehler's formula for `d` axes.
 * `hasSum_clusters` : the formula above.
-* `abs_clusters_sub_le`, `tendsto_clusters` : for small `z` only the first term is left.
+* `abs_clusters_sub_le`, `tendsto_clusters` : the leading term for the arithmetic progression above.
 * `mehlerD_ratio` : `K(x, y)/√(K(x, x)K(y, y)) = exp(-∑ᵢ τᵢ/(1-τᵢ²) (xᵢ-yᵢ)²/ξᵢ²)`.
 -/
 

@@ -22,7 +22,7 @@ For a wave `f` and a real function `F`, the spreads of `F(x)` and of `p = -iħ d
 * `position_momentum` : **`Δx Δp ≥ ħ/2`** for a normalised wave.
 * `kinetic_ge` : the kinetic energy is at least `ħ²/(8m (Δx)²)`.
 * `x_sq_momentum` : `Δ(x²) Δp ≥ ħ |⟨x⟩|`.
-* `ring_wave` : on a ring of length `D` a wave `e^{ikx}/√D` has `Δp = 0` and `Δx = D/√12`, so
+* `ring_wave` : on a periodic ring of length `D` a wave `e^{ikx}/√D` with `kD = 2πn` for integral `n` has `Δp = 0` and `Δx = D/√12`, so
   the relation for the line does not hold there.
 
 ## Hypotheses
@@ -264,8 +264,9 @@ theorem x_sq_momentum (df : ∀ x, HasDerivAt f (f' x) x)
   rw [e, abs_mul, abs_two] at this
   linarith
 
-/-- **On a ring the bound for the line fails.** The wave `e^{ikx}/√D` on `[0, D]` has the sharp
-momentum `ħk`, and its position is spread evenly: mean `D/2` and `(Δx)² = D²/12`. -/
+/-- The interval identities hold for every real `k`. For a periodic momentum eigenstate on a ring
+one also needs `kD = 2πn` with integer `n`. In particular `k = 0` gives sharp momentum and
+position variance `D²/12`, so the line bound fails there. -/
 theorem ring_wave {D : ℝ} (hD : 0 < D) (k : ℝ) :
     (∀ x : ℝ, normSq (I * k * exp ((k * x : ℝ) * I) - I * k * exp ((k * x : ℝ) * I)) = 0) ∧
     (∫ x in (0 : ℝ)..D, x * normSq (((1 / √D : ℝ) : ℂ) * exp ((k * x : ℝ) * I))) = D / 2 ∧

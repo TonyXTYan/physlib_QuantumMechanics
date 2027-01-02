@@ -352,7 +352,7 @@ theorem PhyslibQuantumMechanics.Bragg.pc_sq_add_ps_sq (Ω Δ t : ℝ) :
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.pulse_mem_unitaryGroup {Ω Δ : ℝ} (φ t : ℝ) (hW : Ω ^ 2 + Δ ^ 2 ≠ 0) :
-  PhyslibQuantumMechanics.Bragg.pulse Ω Δ φ t ∈ Matrix.unitaryGroup (Fin 2) ℂ
+  PhyslibQuantumMechanics.Bragg.pulse Ω Δ φ t ∈ 𝐔[Fin 2]
 ```
 
 Hypotheses:
@@ -461,5 +461,5 @@ The 50:50 Bragg splitter is unitary.
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.splitter_mem_unitaryGroup (φ : ℝ) :
-  PhyslibQuantumMechanics.Bragg.splitter φ ∈ Matrix.unitaryGroup (Fin 2) ℂ
+  PhyslibQuantumMechanics.Bragg.splitter φ ∈ 𝐔[Fin 2]
 ```

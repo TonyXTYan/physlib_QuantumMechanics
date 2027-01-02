@@ -16,11 +16,11 @@ complex `ψ` and real `V`, `E`.
   (`E < V`).
 * `eq_zero_of_initial`, `wronskian_const`, `proportional_of_wronskian_eq_zero` : for continuous `V`
   a solution is fixed by its value and slope at one point, the Wronskian of two solutions with the
-  same energy is constant, and if it is zero the two are multiples of each other. So a level of a
-  one-dimensional problem has one wave.
+  same energy is constant, and if it is zero the two are multiples of each other. Thus a common vanishing wall
+  fixes the wave up to scale at a given energy.
 * `parity_of_level` : in an even potential, a level whose wave vanishes at `±a` is even or odd.
 * `energy_diff_mul_integral`, `orthogonal_of_walls` : `(E_v - E_u) ∫ u* v` equals the end terms
-  `-(1/κ)[u* v' - u*' v]`, so waves of different energies are orthogonal.
+  `-(1/κ)[u* v' - u*' v]`, so waves of different energies are orthogonal when both vanish at both walls.
 * `integral_kinetic_eq`, `integral_energy_eq` : `∫ ψ* (-ψ'') = ∫ |ψ'|²` between walls.
 * `kinetic_end_terms`, `momentum_end_terms` : the end terms that decide if `p` and `p²` are
   symmetric on an interval.

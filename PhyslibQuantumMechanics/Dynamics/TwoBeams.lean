@@ -27,7 +27,7 @@ and with the light shift `(Ω₁² + Ω₂²)/(4D)`, which is the same for both 
 * `LambdaAtom` : the equations of motion of the five amplitudes in the light.
 * `LambdaAtom.excitedAtom` : they are those of `ExcitedState`.
 * `LambdaAtom.norm_sub_pulse_le` : **the ground state after the time `t` is `pulse (Ω₁Ω₂/2D)` applied to the start**, up to the phases of free flight and the light shift, with an error of
-  the order `1/D` for a given two-photon coupling. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
+  order `1/|D|` for bounded `t, ν, Γ` and `w = O(√|D|)`. Fixing the product `Ω₁Ω₂/(2D)` alone is insufficient. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
 
 ## Hypotheses
 
@@ -233,8 +233,8 @@ theorem excitedAtom (h : LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T
     ext k; simp [h.start k]
 
 /-- **The pulse of `BraggPulse` from the light.** After the time `t` the ground state is the pulse with the two-photon coupling `Ω₁Ω₂/(2D)`, the phase `φ₁ - φ₂` and the detuning `ω₁ - ω₂ - (E 1 - E 0)`, applied to the start.
-Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`. The
-part with `Γ` is from spontaneous emission. -/
+Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For bounded `ν, Γ, t` and both beam strengths at most a constant times `√|D|`, the relative bound is
+`O(1/|D|)`. The part with `Γ` is from spontaneous emission. -/
 theorem norm_sub_pulse_le (h : LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0) (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν) (h1 : |D + F 0 - E 1 - ω₂| ≤ ν)
     (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν) {t : ℝ} (ht : t ∈ Icc 0 T) (hw : w = (|Ω₁| + |Ω₂|) / 2) (hs : s = (ν + w ^ 2 / |D|) * t) (hδ : δ = ω₁ - ω₂ - (E 1 - E 0))
     {q : State} (hq : q = pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t *ᵥ ![c 0 0, c 1 0]) :
