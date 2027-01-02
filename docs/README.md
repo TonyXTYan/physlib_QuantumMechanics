@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2482 theorems and 871 definitions (with structures and instances) in
-200 files.
+2625 theorems and 925 definitions (with structures and instances) in
+208 files.
 
 **How to find something**
 
@@ -249,8 +249,16 @@ they are out of date.
 - [Entanglement plus coherence does not depend on the frame](PhyslibQuantumMechanics/ReferenceFrames/EntanglementCoherence.md): `PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence`, 7 theorems, 6 definitions
 - [The change to the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/FrameChange.md): `PhyslibQuantumMechanics.ReferenceFrames.FrameChange`, 14 theorems, 4 definitions
 - [Entanglement depends on the quantum reference frame](PhyslibQuantumMechanics/ReferenceFrames/FrameEntanglement.md): `PhyslibQuantumMechanics.ReferenceFrames.FrameEntanglement`, 16 theorems, 6 definitions
+- [Quantum reference frames for a group that doesn't commute](PhyslibQuantumMechanics/ReferenceFrames/GroupFrame.md): `PhyslibQuantumMechanics.ReferenceFrames.GroupFrame`, 8 theorems, 3 definitions
+- [The mass shell of a relativistic particle on a line, and its rapidity](PhyslibQuantumMechanics/ReferenceFrames/MassShell.md): `PhyslibQuantumMechanics.ReferenceFrames.MassShell`, 17 theorems, 7 definitions
 - [Positions and momenta in the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/Momentum.md): `PhyslibQuantumMechanics.ReferenceFrames.Momentum`, 17 theorems, 7 definitions
+- [The rest frame of a relativistic quantum particle on a line](PhyslibQuantumMechanics/ReferenceFrames/RapidityFrame.md): `PhyslibQuantumMechanics.ReferenceFrames.RapidityFrame`, 17 theorems, 7 definitions
 - [The Hamiltonian in the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/RelationalHamiltonian.md): `PhyslibQuantumMechanics.ReferenceFrames.RelationalHamiltonian`, 9 theorems, 4 definitions
+- [Boosts and Wigner rotations of a spin ½](PhyslibQuantumMechanics/ReferenceFrames/SpinBoost.md): `PhyslibQuantumMechanics.ReferenceFrames.SpinBoost`, 11 theorems, 4 definitions
+- [What a relativistic particle sees of the spin of another](PhyslibQuantumMechanics/ReferenceFrames/SpinFrame.md): `PhyslibQuantumMechanics.ReferenceFrames.SpinFrame`, 17 theorems, 8 definitions
+- [The rest frame of a relativistic quantum particle in space](PhyslibQuantumMechanics/ReferenceFrames/VelocityFrame.md): `PhyslibQuantumMechanics.ReferenceFrames.VelocityFrame`, 13 theorems, 6 definitions
+- [The invariant measure on velocities in space](PhyslibQuantumMechanics/ReferenceFrames/VelocitySpace.md): `PhyslibQuantumMechanics.ReferenceFrames.VelocitySpace`, 24 theorems, 12 definitions
+- [The Wigner rotation](PhyslibQuantumMechanics/ReferenceFrames/WignerRotation.md): `PhyslibQuantumMechanics.ReferenceFrames.WignerRotation`, 36 theorems, 7 definitions
 
 `States/`
 
