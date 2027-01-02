@@ -15,3 +15,4 @@ Index of active memory files. One line per file.
 ## Session handoffs
 
 - [27 Dec 2026 · Two-atom Bragg observations](../sessions/2026-12-27-bragg-pair/handoff.md) covers PR #28 and the exact phase scan and optimisation for #31.
+- [29 Dec 2026 · CHSH platforms](../sessions/2026-12-29-chsh-platforms/plan.md) sets out the proposed measurement conventions and checks for #51.

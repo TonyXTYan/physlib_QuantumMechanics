@@ -56,7 +56,7 @@ private theorem exp_mem (S : Subsemiring A) (hc : IsClosed (S : Set A))
     hs (inv_nonneg.mpr (Nat.cast_nonneg (n.factorial) : (0 : ℝ) ≤ _)) (S.pow_mem hx n)
 
 /-- Correct a linear step in the cone by any fixed quadratic term. -/
-private theorem exp_mem_of_step (S : Subsemiring A) (hc : IsClosed (S : Set A))
+theorem exp_mem_of_step (S : Subsemiring A) (hc : IsClosed (S : Set A))
     (hs : ∀ {r : ℝ}, 0 ≤ r → ∀ {x : A}, x ∈ S → (r : ℂ) • x ∈ S)
     (D K : A) (step : ∀ h : ℝ, 0 < h → 1 + (h : ℂ) • (D + (h : ℂ) • K) ∈ S)
     {t : ℝ} (ht : 0 ≤ t) : exp ((t : ℂ) • D) ∈ S := by

@@ -27,6 +27,26 @@ The Hamiltonian is Hermitian, the state space and family of jumps are finite
 and all coefficients are constant. Complete positivity is proved for forward
 time. The auxiliary short step need not preserve trace.
 
+### `PhyslibQuantumMechanics.Lindblad.exp_mem_of_step`
+
+Correct a linear step in the cone by any fixed quadratic term.
+
+```lean
+theorem PhyslibQuantumMechanics.Lindblad.exp_mem_of_step.{u_1} {A : Type u_1} [NormedRing A]
+  [NormedAlgebra ℂ A] [CompleteSpace A] (S : Subsemiring A) (hc : IsClosed ↑S)
+  (hs : ∀ {r : ℝ}, 0 ≤ r → ∀ {x : A}, x ∈ S → ↑r • x ∈ S) (D K : A)
+  (step : ∀ (h : ℝ), 0 < h → 1 + ↑h • (D + ↑h • K) ∈ S) {t : ℝ} (ht : 0 ≤ t) :
+  NormedSpace.exp (↑t • D) ∈ S
+```
+
+Hypotheses:
+
+- `[CompleteSpace A]`
+- `hc : IsClosed ↑S`
+- `hs : ∀ {r : ℝ}, 0 ≤ r → ∀ {x : A}, x ∈ S → ↑r • x ∈ S`
+- `step : ∀ (h : ℝ), 0 < h → 1 + ↑h • (D + ↑h • K) ∈ S`
+- `ht : 0 ≤ t`
+
 ### `PhyslibQuantumMechanics.Lindblad.drift`
 
 The term acting on a ket when no jump is recorded.

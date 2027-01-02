@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1698 theorems and 412 definitions (with structures and instances) in
-114 files.
+2415 theorems and 842 definitions (with structures and instances) in
+194 files.
 
 **How to find something**
 
@@ -47,6 +47,8 @@ they are out of date.
 - [Persistence of the dark state](PhyslibQuantumMechanics/AtomicPhysics/ShelvingSurvival.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingSurvival`, 4 theorems, 0 definitions
 - [Integrated brightness during shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingTransient.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient`, 7 theorems, 2 definitions
 - [The transient in the integrated decay rate](PhyslibQuantumMechanics/AtomicPhysics/Transient.md): `PhyslibQuantumMechanics.AtomicPhysics.Transient`, 7 theorems, 2 definitions
+- [Polarisation and branching between two Zeeman doublets](PhyslibQuantumMechanics/AtomicPhysics/Zeeman.md): `PhyslibQuantumMechanics.AtomicPhysics.Zeeman`, 18 theorems, 12 definitions
+- [Exact shelving dynamics inside a four-level Zeeman atom](PhyslibQuantumMechanics/AtomicPhysics/ZeemanDynamics.md): `PhyslibQuantumMechanics.AtomicPhysics.ZeemanDynamics`, 8 theorems, 5 definitions
 
 `Dynamics/`
 
@@ -76,7 +78,7 @@ they are out of date.
 - [Existence and uniqueness for an atom on two infinite momentum ladders](PhyslibQuantumMechanics/Dynamics/LightLadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LightLadderExistence`, 4 theorems, 0 definitions
 - [The finite-dimensional Lindblad equation](PhyslibQuantumMechanics/Dynamics/Lindblad.md): `PhyslibQuantumMechanics.Dynamics.Lindblad`, 12 theorems, 2 definitions
 - [Stability of open quantum dynamics](PhyslibQuantumMechanics/Dynamics/LindbladBounds.md): `PhyslibQuantumMechanics.Dynamics.LindbladBounds`, 6 theorems, 0 definitions
-- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 5 theorems, 2 definitions
+- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 6 theorems, 2 definitions
 - [Sensitivity to the Hamiltonian and jumps](PhyslibQuantumMechanics/Dynamics/LindbladPerturbation.md): `PhyslibQuantumMechanics.Dynamics.LindbladPerturbation`, 6 theorems, 1 definition
 - [Time integration of a square Bragg mirror pulse](PhyslibQuantumMechanics/Dynamics/MirrorIntegration.md): `PhyslibQuantumMechanics.Dynamics.MirrorIntegration`, 5 theorems, 3 definitions
 - [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
@@ -127,15 +129,93 @@ they are out of date.
 
 `Nonlocality/`
 
+- [A Bell violation from two copies of a delocalised particle](PhyslibQuantumMechanics/Nonlocality/Activation.md): `PhyslibQuantumMechanics.Nonlocality.Activation`, 9 theorems, 3 definitions
+- [Two delocalised excitations in four modes](PhyslibQuantumMechanics/Nonlocality/ActivationFock.md): `PhyslibQuantumMechanics.Nonlocality.ActivationFock`, 5 theorems, 17 definitions
+- [Independent random phases of the two copies](PhyslibQuantumMechanics/Nonlocality/ActivationNoise.md): `PhyslibQuantumMechanics.Nonlocality.ActivationNoise`, 8 theorems, 5 definitions
+- [CHSH with a partially coherent pair and deterministic trials](PhyslibQuantumMechanics/Nonlocality/ActivationScore.md): `PhyslibQuantumMechanics.Nonlocality.ActivationScore`, 9 theorems, 5 definitions
+- [Local fluorescence decisions for Bell pairs](PhyslibQuantumMechanics/Nonlocality/AtomicBell.md): `PhyslibQuantumMechanics.Nonlocality.AtomicBell`, 13 theorems, 11 definitions
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
 - [Stability of coincidence correlations under amplitude errors](PhyslibQuantumMechanics/Nonlocality/BellStability.md): `PhyslibQuantumMechanics.Nonlocality.BellStability`, 8 theorems, 0 definitions
 - [Contrast bounds for fixed Bragg phase scans](PhyslibQuantumMechanics/Nonlocality/BraggContrast.md): `PhyslibQuantumMechanics.Nonlocality.BraggContrast`, 5 theorems, 0 definitions
 - [The exact two-atom fringe from two infinite Bragg ladders](PhyslibQuantumMechanics/Nonlocality/BraggFringe.md): `PhyslibQuantumMechanics.Nonlocality.BraggFringe`, 7 theorems, 4 definitions
 - [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 24 theorems, 11 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [Sequential CHSH tests with memory](PhyslibQuantumMechanics/Nonlocality/CHSHAnytime.md): `PhyslibQuantumMechanics.Nonlocality.CHSHAnytime`, 7 theorems, 6 definitions
+- [A score for trials with rare detections](PhyslibQuantumMechanics/Nonlocality/CHSHChange.md): `PhyslibQuantumMechanics.Nonlocality.CHSHChange`, 6 theorems, 1 definition
+- [CHSH conditional on the past and the hidden state](PhyslibQuantumMechanics/Nonlocality/CHSHConditional.md): `PhyslibQuantumMechanics.Nonlocality.CHSHConditional`, 3 theorems, 4 definitions
+- [The evidence from one CHSH trial](PhyslibQuantumMechanics/Nonlocality/CHSHFactor.md): `PhyslibQuantumMechanics.Nonlocality.CHSHFactor`, 6 theorems, 4 definitions
+- [Power of a monitored Bell test](PhyslibQuantumMechanics/Nonlocality/CHSHPower.md): `PhyslibQuantumMechanics.Nonlocality.CHSHPower`, 3 theorems, 1 definition
+- [Independent inputs to a Bell experiment with memory](PhyslibQuantumMechanics/Nonlocality/CHSHStream.md): `PhyslibQuantumMechanics.Nonlocality.CHSHStream`, 7 theorems, 5 definitions
+- [A CHSH trial with imperfectly random settings](PhyslibQuantumMechanics/Nonlocality/CHSHTrial.md): `PhyslibQuantumMechanics.Nonlocality.CHSHTrial`, 5 theorems, 3 definitions
+- [CHSH wins, setting weights and measurement independence](PhyslibQuantumMechanics/Nonlocality/CHSHWeights.md): `PhyslibQuantumMechanics.Nonlocality.CHSHWeights`, 19 theorems, 9 definitions
+- [CHSH on a pair of circuit qubits](PhyslibQuantumMechanics/Nonlocality/Circuit.md): `PhyslibQuantumMechanics.Nonlocality.Circuit`, 8 theorems, 14 definitions
+- [From a four-setting table to a monitored CHSH experiment](PhyslibQuantumMechanics/Nonlocality/CircuitEvidence.md): `PhyslibQuantumMechanics.Nonlocality.CircuitEvidence`, 5 theorems, 3 definitions
+- [Noisy local operations and asymmetric computational readout](PhyslibQuantumMechanics/Nonlocality/CircuitNoise.md): `PhyslibQuantumMechanics.Nonlocality.CircuitNoise`, 7 theorems, 14 definitions
+- [CHSH scores of noisy circuits](PhyslibQuantumMechanics/Nonlocality/CircuitReadout.md): `PhyslibQuantumMechanics.Nonlocality.CircuitReadout`, 10 theorems, 6 definitions
+- [A monitored CHSH circuit with a certified shot count](PhyslibQuantumMechanics/Nonlocality/CircuitShots.md): `PhyslibQuantumMechanics.Nonlocality.CircuitShots`, 10 theorems, 1 definition
+- [A two-body Bell inequality for any number of particles](PhyslibQuantumMechanics/Nonlocality/Collective.md): `PhyslibQuantumMechanics.Nonlocality.Collective`, 11 theorems, 8 definitions
+- [A collective-spin witness from two-body correlations](PhyslibQuantumMechanics/Nonlocality/CollectiveSpin.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveSpin`, 9 theorems, 9 definitions
+- [Optimising the collective witness](PhyslibQuantumMechanics/Nonlocality/CollectiveWitness.md): `PhyslibQuantumMechanics.Nonlocality.CollectiveWitness`, 6 theorems, 0 definitions
+- [Two-spin states of a symmetric preparation](PhyslibQuantumMechanics/Nonlocality/DickePair.md): `PhyslibQuantumMechanics.Nonlocality.DickePair`, 7 theorems, 6 definitions
+- [A symmetric state of ten spins](PhyslibQuantumMechanics/Nonlocality/DickeTen.md): `PhyslibQuantumMechanics.Nonlocality.DickeTen`, 8 theorems, 4 definitions
+- [A collective violation with CHSH-local two-spin marginals](PhyslibQuantumMechanics/Nonlocality/DickeWitness.md): `PhyslibQuantumMechanics.Nonlocality.DickeWitness`, 11 theorems, 1 definition
+- [Products of conditional evidence factors](PhyslibQuantumMechanics/Nonlocality/EvidenceProcess.md): `PhyslibQuantumMechanics.Nonlocality.EvidenceProcess`, 11 theorems, 2 definitions
+- [Fine's theorem for two binary settings on each side](PhyslibQuantumMechanics/Nonlocality/Fine.md): `PhyslibQuantumMechanics.Nonlocality.Fine`, 4 theorems, 0 definitions
+- [The Popescu–Rohrlich box and the noisy CHSH family](PhyslibQuantumMechanics/Nonlocality/FineBoxes.md): `PhyslibQuantumMechanics.Nonlocality.FineBoxes`, 14 theorems, 3 definitions
+- [Stochastic local responses and Fine's joint law](PhyslibQuantumMechanics/Nonlocality/FineHidden.md): `PhyslibQuantumMechanics.Nonlocality.FineHidden`, 4 theorems, 2 definitions
+- [The binary local polytope](PhyslibQuantumMechanics/Nonlocality/FinePolytope.md): `PhyslibQuantumMechanics.Nonlocality.FinePolytope`, 4 theorems, 12 definitions
 - [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
+- [Gisin's theorem for pure two-qubit states](PhyslibQuantumMechanics/Nonlocality/Gisin.md): `PhyslibQuantumMechanics.Nonlocality.Gisin`, 4 theorems, 1 definition
+- [Optimal CHSH measurements on a real correlation tensor](PhyslibQuantumMechanics/Nonlocality/Horodecki.md): `PhyslibQuantumMechanics.Nonlocality.Horodecki`, 9 theorems, 6 definitions
+- [Trapped-ion CHSH with state-selective fluorescence](PhyslibQuantumMechanics/Nonlocality/IonBell.md): `PhyslibQuantumMechanics.Nonlocality.IonBell`, 14 theorems, 5 definitions
+- [Spin measurements with the motional mode unobserved](PhyslibQuantumMechanics/Nonlocality/IonMotion.md): `PhyslibQuantumMechanics.Nonlocality.IonMotion`, 4 theorems, 4 definitions
+- [Entangling two ions through one shared vibrational mode](PhyslibQuantumMechanics/Nonlocality/IonSideband.md): `PhyslibQuantumMechanics.Nonlocality.IonSideband`, 6 theorems, 5 definitions
+- [Local changes of basis](PhyslibQuantumMechanics/Nonlocality/LocalAxes.md): `PhyslibQuantumMechanics.Nonlocality.LocalAxes`, 8 theorems, 3 definitions
 - [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
+- [Exactly which quadrature fringes admit local and hybrid models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteFringe.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteFringe`, 5 theorems, 1 definition
+- [Greenberger–Horne–Zeilinger predictions from three local analysers](PhyslibQuantumMechanics/Nonlocality/MultipartiteGHZ.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteGHZ`, 15 theorems, 10 definitions
+- [Win probabilities in the GHZ and Svetlichny games](PhyslibQuantumMechanics/Nonlocality/MultipartiteGames.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteGames`, 8 theorems, 4 definitions
+- [From three-party probabilities to full correlations](PhyslibQuantumMechanics/Nonlocality/MultipartiteLaw.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteLaw`, 12 theorems, 14 definitions
+- [Three stations and two notions of locality](PhyslibQuantumMechanics/Nonlocality/MultipartiteLocal.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteLocal`, 11 theorems, 12 definitions
+- [Quantum upper bounds and their three-qubit realisation](PhyslibQuantumMechanics/Nonlocality/MultipartiteQuantum.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteQuantum`, 6 theorems, 7 definitions
+- [Which GHZ experiments rule out which local models?](PhyslibQuantumMechanics/Nonlocality/MultipartiteTests.md): `PhyslibQuantumMechanics.Nonlocality.MultipartiteTests`, 9 theorems, 1 definition
+- [Sharp visibility threshold for the swapping experiment](PhyslibQuantumMechanics/Nonlocality/Network.md): `PhyslibQuantumMechanics.Nonlocality.Network`, 11 theorems, 7 definitions
+- [A Bell inequality for two independent sources](PhyslibQuantumMechanics/Nonlocality/NetworkBilocal.md): `PhyslibQuantumMechanics.Nonlocality.NetworkBilocal`, 20 theorems, 16 definitions
+- [How much dependence between two sources can the swapping test tolerate?](PhyslibQuantumMechanics/Nonlocality/NetworkDependence.md): `PhyslibQuantumMechanics.Nonlocality.NetworkDependence`, 6 theorems, 2 definitions
+- [Reducing measurable independent sources to four response plans per side](PhyslibQuantumMechanics/Nonlocality/NetworkReduction.md): `PhyslibQuantumMechanics.Nonlocality.NetworkReduction`, 10 theorems, 10 definitions
+- [Two Bell pairs and entanglement swapping](PhyslibQuantumMechanics/Nonlocality/NetworkSwap.md): `PhyslibQuantumMechanics.Nonlocality.NetworkSwap`, 22 theorems, 8 definitions
+- [The full entanglement-swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkTable.md): `PhyslibQuantumMechanics.Nonlocality.NetworkTable`, 13 theorems, 4 definitions
+- [Exact dependence cost of the full swapping table](PhyslibQuantumMechanics/Nonlocality/NetworkThreshold.md): `PhyslibQuantumMechanics.Nonlocality.NetworkThreshold`, 8 theorems, 3 definitions
+- [When a local particle number supplies a hidden variable](PhyslibQuantumMechanics/Nonlocality/NumberLocal.md): `PhyslibQuantumMechanics.Nonlocality.NumberLocal`, 6 theorems, 1 definition
+- [A delocalised particle and the NOON family](PhyslibQuantumMechanics/Nonlocality/NumberNOON.md): `PhyslibQuantumMechanics.Nonlocality.NumberNOON`, 8 theorems, 2 definitions
+- [Local particle-number superselection](PhyslibQuantumMechanics/Nonlocality/NumberSSR.md): `PhyslibQuantumMechanics.Nonlocality.NumberSSR`, 8 theorems, 5 definitions
+- [Born probabilities with local number sectors](PhyslibQuantumMechanics/Nonlocality/NumberTable.md): `PhyslibQuantumMechanics.Nonlocality.NumberTable`, 6 theorems, 2 definitions
+- [Exact finite phase averaging](PhyslibQuantumMechanics/Nonlocality/NumberTwirl.md): `PhyslibQuantumMechanics.Nonlocality.NumberTwirl`, 6 theorems, 3 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
+- [Pure pairs and the determinant of the amplitude matrix](PhyslibQuantumMechanics/Nonlocality/PurePair.md): `PhyslibQuantumMechanics.Nonlocality.PurePair`, 8 theorems, 6 definitions
+- [From a two-qubit density matrix to binary records](PhyslibQuantumMechanics/Nonlocality/QubitBorn.md): `PhyslibQuantumMechanics.Nonlocality.QubitBorn`, 24 theorems, 14 definitions
+- [Ramsey analysis of two entangled internal states](PhyslibQuantumMechanics/Nonlocality/Ramsey.md): `PhyslibQuantumMechanics.Nonlocality.Ramsey`, 9 theorems, 4 definitions
+- [Field tolerance of an internal-state Bell test](PhyslibQuantumMechanics/Nonlocality/RamseyField.md): `PhyslibQuantumMechanics.Nonlocality.RamseyField`, 9 theorems, 5 definitions
+- [CHSH thresholds after swapping independent Werner links](PhyslibQuantumMechanics/Nonlocality/RepeaterBell.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterBell`, 12 theorems, 3 definitions
+- [Independent links and corrected Bell errors](PhyslibQuantumMechanics/Nonlocality/RepeaterChain.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterChain`, 9 theorems, 9 definitions
+- [Projective readout at the endpoints of a repeater](PhyslibQuantumMechanics/Nonlocality/RepeaterReadout.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterReadout`, 8 theorems, 4 definitions
+- [Bell measurements and Pauli feedforward at a repeater](PhyslibQuantumMechanics/Nonlocality/RepeaterSwap.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterSwap`, 4 theorems, 2 definitions
+- [Werner links and the role of independence](PhyslibQuantumMechanics/Nonlocality/RepeaterWerner.md): `PhyslibQuantumMechanics.Nonlocality.RepeaterWerner`, 6 theorems, 1 definition
+- [CHSH self-testing with quantitative state and observable bounds](PhyslibQuantumMechanics/Nonlocality/Rigidity.md): `PhyslibQuantumMechanics.Nonlocality.Rigidity`, 7 theorems, 3 definitions
+- [Two sums of squares for CHSH rigidity](PhyslibQuantumMechanics/Nonlocality/RigidityDeficit.md): `PhyslibQuantumMechanics.Nonlocality.RigidityDeficit`, 4 theorems, 6 definitions
+- [The two extracted qubits](PhyslibQuantumMechanics/Nonlocality/RigidityQubits.md): `PhyslibQuantumMechanics.Nonlocality.RigidityQubits`, 26 theorems, 12 definitions
+- [Local swap isometry from the two measured reflections](PhyslibQuantumMechanics/Nonlocality/RigiditySwap.md): `PhyslibQuantumMechanics.Nonlocality.RigiditySwap`, 13 theorems, 4 definitions
+- [Exactly when pure mode entanglement can violate CHSH](PhyslibQuantumMechanics/Nonlocality/SchmidtAccess.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtAccess`, 6 theorems, 1 definition
+- [Analysing two Schmidt modes without discarding the others](PhyslibQuantumMechanics/Nonlocality/SchmidtBlock.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtBlock`, 3 theorems, 3 definitions
+- [Two coherent copies as a number reference for one another](PhyslibQuantumMechanics/Nonlocality/SchmidtCopies.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtCopies`, 4 theorems, 2 definitions
+- [A two-mode witness in a number-resolved Schmidt basis](PhyslibQuantumMechanics/Nonlocality/SchmidtPair.md): `PhyslibQuantumMechanics.Nonlocality.SchmidtPair`, 5 theorems, 4 definitions
+- [Stern–Gerlach analysers on a pair of spins](PhyslibQuantumMechanics/Nonlocality/SpinBell.md): `PhyslibQuantumMechanics.Nonlocality.SpinBell`, 13 theorems, 10 definitions
+- [Singlet projectors and Stern–Gerlach readout](PhyslibQuantumMechanics/Nonlocality/SpinTensor.md): `PhyslibQuantumMechanics.Nonlocality.SpinTensor`, 5 theorems, 3 definitions
+- [Relaxation and loss of phase coherence during a superconducting qubit idle](PhyslibQuantumMechanics/Nonlocality/Transmon.md): `PhyslibQuantumMechanics.Nonlocality.Transmon`, 12 theorems, 8 definitions
+- [The best plane for a pair of superconducting qubits](PhyslibQuantumMechanics/Nonlocality/TransmonAxes.md): `PhyslibQuantumMechanics.Nonlocality.TransmonAxes`, 8 theorems, 3 definitions
+- [A Bell experiment with finite relaxation and coherence times](PhyslibQuantumMechanics/Nonlocality/TransmonBell.md): `PhyslibQuantumMechanics.Nonlocality.TransmonBell`, 10 theorems, 6 definitions
+- [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
+- [White noise, Werner states and controls](PhyslibQuantumMechanics/Nonlocality/Werner.md): `PhyslibQuantumMechanics.Nonlocality.Werner`, 18 theorems, 5 definitions
 
 `OneDimension/`
 
