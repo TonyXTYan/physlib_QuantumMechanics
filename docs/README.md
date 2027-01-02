@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-3074 theorems and 1052 definitions (with structures and instances) in
-237 files.
+3222 theorems and 1096 definitions (with structures and instances) in
+246 files.
 
 **How to find something**
 
@@ -61,6 +61,7 @@ they are out of date.
 - [A point contact as the limit of contacts with a cut-off](PhyslibQuantumMechanics/Dynamics/ContactCutoff.md): `PhyslibQuantumMechanics.Dynamics.ContactCutoff`, 15 theorems, 4 definitions
 - [Two atoms that act on each other only where they touch](PhyslibQuantumMechanics/Dynamics/ContactForce.md): `PhyslibQuantumMechanics.Dynamics.ContactForce`, 23 theorems, 4 definitions
 - [Sums over all momenta for a point contact in three dimensions](PhyslibQuantumMechanics/Dynamics/ContactIntegrals.md): `PhyslibQuantumMechanics.Dynamics.ContactIntegrals`, 15 theorems, 2 definitions
+- [A motion that happens in many copies of a space at once](PhyslibQuantumMechanics/Dynamics/Copies.md): `PhyslibQuantumMechanics.Dynamics.Copies`, 32 theorems, 6 definitions
 - [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
 - [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
 - [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
@@ -75,6 +76,7 @@ they are out of date.
 - [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
 - [From a monochromatic electric field to the two driving phases of a Bragg pulse](PhyslibQuantumMechanics/Dynamics/HarmonicDrive.md): `PhyslibQuantumMechanics.Dynamics.HarmonicDrive`, 7 theorems, 8 definitions
 - [Transition bounds for an incoming energy eigenstate](PhyslibQuantumMechanics/Dynamics/IncomingState.md): `PhyslibQuantumMechanics.Dynamics.IncomingState`, 5 theorems, 0 definitions
+- [The kinetic energy of a free wave](PhyslibQuantumMechanics/Dynamics/KineticEnergy.md): `PhyslibQuantumMechanics.Dynamics.KineticEnergy`, 8 theorems, 2 definitions
 - [Cutting off the Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderCutoff.md): `PhyslibQuantumMechanics.Dynamics.LadderCutoff`, 17 theorems, 6 definitions
 - [Existence on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LadderExistence`, 9 theorems, 1 definition
 - [The size of the finite ladder generator](PhyslibQuantumMechanics/Dynamics/LadderGenerator.md): `PhyslibQuantumMechanics.Dynamics.LadderGenerator`, 2 theorems, 0 definitions
@@ -90,6 +92,9 @@ they are out of date.
 - [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
 - [Comparing two finite Bragg ladders](PhyslibQuantumMechanics/Dynamics/NestedCutoff.md): `PhyslibQuantumMechanics.Dynamics.NestedCutoff`, 2 theorems, 0 definitions
 - [Cancellation in the first Dyson correction](PhyslibQuantumMechanics/Dynamics/OscillatoryRemainder.md): `PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder`, 12 theorems, 2 definitions
+- [Two particles with a point contact, with their centre of mass](PhyslibQuantumMechanics/Dynamics/PairContact.md): `PhyslibQuantumMechanics.Dynamics.PairContact`, 24 theorems, 6 definitions
+- [A force between two particles acts only on their relative position](PhyslibQuantumMechanics/Dynamics/PairForce.md): `PhyslibQuantumMechanics.Dynamics.PairForce`, 12 theorems, 4 definitions
+- [The free motion of two particles is that of their centre of mass and of their relative position](PhyslibQuantumMechanics/Dynamics/PairMotion.md): `PhyslibQuantumMechanics.Dynamics.PairMotion`, 22 theorems, 12 definitions
 - [Phase weights from a rate bound](PhyslibQuantumMechanics/Dynamics/PhaseAverage.md): `PhyslibQuantumMechanics.Dynamics.PhaseAverage`, 5 theorems, 0 definitions
 - [Phase bounds from counts in energy windows](PhyslibQuantumMechanics/Dynamics/PhaseCounting.md): `PhyslibQuantumMechanics.Dynamics.PhaseCounting`, 2 theorems, 0 definitions
 - [Differences of integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseDifference.md): `PhyslibQuantumMechanics.Dynamics.PhaseDifference`, 2 theorems, 0 definitions
@@ -111,6 +116,7 @@ they are out of date.
 - [Time evolution for a bounded Hamiltonian](PhyslibQuantumMechanics/Dynamics/TimeEvolution.md): `PhyslibQuantumMechanics.Dynamics.TimeEvolution`, 23 theorems, 4 definitions
 - [Transition probabilities under a constant perturbation](PhyslibQuantumMechanics/Dynamics/Transitions.md): `PhyslibQuantumMechanics.Dynamics.Transitions`, 14 theorems, 3 definitions
 - [The two-photon coupling of a Bragg pulse from two laser beams and an excited state](PhyslibQuantumMechanics/Dynamics/TwoBeams.md): `PhyslibQuantumMechanics.Dynamics.TwoBeams`, 13 theorems, 6 definitions
+- [Functions of two positions, and maps on one of the two](PhyslibQuantumMechanics/Dynamics/TwoWaves.md): `PhyslibQuantumMechanics.Dynamics.TwoWaves`, 25 theorems, 9 definitions
 - [A unitary flow from the inverse of its generator](PhyslibQuantumMechanics/Dynamics/UnitaryFlow.md): `PhyslibQuantumMechanics.Dynamics.UnitaryFlow`, 22 theorems, 3 definitions
 - [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
 - [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions
@@ -263,7 +269,10 @@ they are out of date.
 
 - [A contact interaction in a cubic box](PhyslibQuantumMechanics/QuantumFields/ContactBox.md): `PhyslibQuantumMechanics.QuantumFields.ContactBox`, 11 theorems, 4 definitions
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
+- [A point contact in the field theory of a boson and a fermion](PhyslibQuantumMechanics/QuantumFields/FieldContact.md): `PhyslibQuantumMechanics.QuantumFields.FieldContact`, 1 theorem, 0 definitions
+- [Scattering in the field theory of a boson and a fermion](PhyslibQuantumMechanics/QuantumFields/FieldScattering.md): `PhyslibQuantumMechanics.QuantumFields.FieldScattering`, 11 theorems, 2 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
+- [One boson and one fermion fly apart after a collision](PhyslibQuantumMechanics/QuantumFields/PairScattering.md): `PhyslibQuantumMechanics.QuantumFields.PairScattering`, 13 theorems, 3 definitions
 - [One boson and one fermion, with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/PairSector.md): `PhyslibQuantumMechanics.QuantumFields.PairSector`, 29 theorems, 9 definitions
 - [A basis for functions of two positions](PhyslibQuantumMechanics/QuantumFields/ProductBasis.md): `PhyslibQuantumMechanics.QuantumFields.ProductBasis`, 8 theorems, 2 definitions
 - [Bound pairs of relativistic particles that meet at a point](PhyslibQuantumMechanics/QuantumFields/RelativisticBoundPair.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticBoundPair`, 8 theorems, 1 definition
