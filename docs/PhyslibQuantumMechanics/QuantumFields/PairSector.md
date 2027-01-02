@@ -34,7 +34,8 @@ the modes have to lie in their domains. The force between the particles has to t
 modes into a square-integrable function. That covers bounded potentials, and not a contact
 interaction, which needs a cut-off: see `ContactCoupling`. That a solution of the two-body equation
 exists, or that the particles move freely long before and after, isn't proved here. What is proved
-is that each holds for the field exactly if it holds for the wave function.
+is that each holds for the field exactly if it holds for the wave function. `FieldScattering` proves
+both for weak forces.
 
 ### `PhyslibQuantumMechanics.QuantumFields.PairSpace`
 
