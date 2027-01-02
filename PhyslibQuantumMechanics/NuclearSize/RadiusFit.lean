@@ -3,6 +3,7 @@ Copyright (c) 2026 Tony Yan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
@@ -54,7 +55,8 @@ lemma transpose_inv_of_posDef (hS : S.PosDef) : (S⁻¹)ᵀ = S⁻¹ := by
   have h := hS.inv.isHermitian
   rwa [IsHermitian, conjTranspose_eq_transpose_of_trivial] at h
 
-/-- The unknowns are fixed by the lines exactly when the information matrix is positive definite. -/
+omit [DecidableEq n] in
+/-- If the lines tell the unknowns apart, the information matrix is positive definite. -/
 lemma information_posDef (hS : S.PosDef) (hA : Function.Injective A.mulVec) :
     (information A S).PosDef := by
   have h := hS.inv.conjTranspose_mul_mul_same hA

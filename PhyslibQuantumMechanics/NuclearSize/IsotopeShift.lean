@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Isotope shifts and the difference of two charge radii
@@ -43,8 +44,8 @@ theorem isotope_split (F₁ F₂ R₁ R₂ : ℝ) :
     F₁ * R₁ - F₂ * R₂ = (F₁ + F₂) / 2 * (R₁ - R₂) + (F₁ - F₂) / 2 * (R₁ + R₂) := by ring
 
 /-- The difference of the squared radii for a measured shift `ν`, the shift `ν₀` of point nuclei, the
-coefficients `C` and `D` and an approximate sum `Σ` of the squared radii. -/
-noncomputable def radiusDiff (ν ν₀ C D Σ' : ℝ) : ℝ := (ν - ν₀ - D * Σ') / C
+coefficients `C` and `D` and an approximate sum `T` of the squared radii. -/
+noncomputable def radiusDiff (ν ν₀ C D T : ℝ) : ℝ := (ν - ν₀ - D * T) / C
 
 /-- **Exact inversion.** -/
 theorem radiusDiff_eq {C : ℝ} (hC : C ≠ 0) {ν ν₀ D R₁ R₂ : ℝ}
@@ -53,18 +54,18 @@ theorem radiusDiff_eq {C : ℝ} (hC : C ≠ 0) {ν ν₀ D R₁ R₂ : ℝ}
 
 /-- **Errors.** Let the true shift obey `ν = ν₀ + C (R₁ - R₂) + D (R₁ + R₂)`. With a measured shift
 within `a`, a theory for point nuclei within `b`, a coefficient `C'` within `c` of `C`, and a product
-`D'Σ'` within `d` of `D (R₁ + R₂)`, the difference of the squared radii is found to
+`D'T` within `d` of `D (R₁ + R₂)`, the difference of the squared radii is found to
 `(a + b + d + c |R₁ - R₂|)/|C'|`. -/
-theorem radiusDiff_error {C C' : ℝ} (hC' : C' ≠ 0) {ν ν' ν₀ ν₀' D D' Σ' R₁ R₂ a b c d : ℝ}
+theorem radiusDiff_error {C C' : ℝ} (hC' : C' ≠ 0) {ν ν' ν₀ ν₀' D D' T R₁ R₂ a b c d : ℝ}
     (h : ν = ν₀ + C * (R₁ - R₂) + D * (R₁ + R₂)) (ha : |ν' - ν| ≤ a) (hb : |ν₀' - ν₀| ≤ b)
-    (hc : |C' - C| ≤ c) (hd : |D' * Σ' - D * (R₁ + R₂)| ≤ d) :
-    |radiusDiff ν' ν₀' C' D' Σ' - (R₁ - R₂)| ≤ (a + b + d + c * |R₁ - R₂|) / |C'| := by
-  have e : radiusDiff ν' ν₀' C' D' Σ' - (R₁ - R₂) =
-      ((ν' - ν) - (ν₀' - ν₀) - (D' * Σ' - D * (R₁ + R₂)) - (C' - C) * (R₁ - R₂)) / C' := by
+    (hc : |C' - C| ≤ c) (hd : |D' * T - D * (R₁ + R₂)| ≤ d) :
+    |radiusDiff ν' ν₀' C' D' T - (R₁ - R₂)| ≤ (a + b + d + c * |R₁ - R₂|) / |C'| := by
+  have e : radiusDiff ν' ν₀' C' D' T - (R₁ - R₂) =
+      ((ν' - ν) - (ν₀' - ν₀) - (D' * T - D * (R₁ + R₂)) - (C' - C) * (R₁ - R₂)) / C' := by
     rw [radiusDiff, h]; field_simp; ring
   rw [e, abs_div]
   have h1 : |(C' - C) * (R₁ - R₂)| ≤ c * |R₁ - R₂| := by rw [abs_mul]; gcongr
-  have h2 : |(ν' - ν) - (ν₀' - ν₀) - (D' * Σ' - D * (R₁ + R₂)) - (C' - C) * (R₁ - R₂)| ≤
+  have h2 : |(ν' - ν) - (ν₀' - ν₀) - (D' * T - D * (R₁ + R₂)) - (C' - C) * (R₁ - R₂)| ≤
       a + b + d + c * |R₁ - R₂| := by
     rw [abs_le] at *
     constructor <;> linarith [h1.1, h1.2, ha.1, ha.2, hb.1, hb.2, hd.1, hd.2]
@@ -74,9 +75,9 @@ theorem radiusDiff_error {C C' : ℝ} (hC' : C' ≠ 0) {ν ν' ν₀ ν₀' D D'
 theorem radius_error {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) :
     |√a - √b| = |a - b| / (√a + √b) := by
   have h : 0 < √a + √b := add_pos_of_pos_of_nonneg (sqrt_pos.2 ha) (sqrt_nonneg b)
-  rw [eq_div_iff h.ne', ← abs_of_pos h, ← abs_mul, abs_of_pos h]
-  congr 1
-  nlinarith [sq_sqrt ha.le, sq_sqrt hb]
+  have e : (√a - √b) * (√a + √b) = a - b := by
+    linear_combination sq_sqrt ha.le - sq_sqrt hb
+  rw [eq_div_iff h.ne', ← e, abs_mul, abs_of_pos h]
 
 /-! ## B. The hyperfine mean -/
 

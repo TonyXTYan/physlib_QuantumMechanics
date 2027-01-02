@@ -98,7 +98,7 @@ lemma shellLoss_eq (n : ℝ → ℝ) {s : ℝ} (hs : 0 ≤ s) :
     have : s ≤ r := by
       by_contra h; exact hr.2 ⟨hr.1, (not_le.1 h).le⟩
     rw [deficit_of_le this, mul_zero]
-  rw [← setIntegral_eq_of_subset_of_forall_diff_eq_zero measurableSet_Ioi Ioc_subset_Ioi_self h]
+  rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi Ioc_subset_Ioi_self h]
   exact setIntegral_congr_fun measurableSet_Ioc fun r hr => by
     simp only [deficit_of_ge hr.2]
 
@@ -111,7 +111,7 @@ lemma integral_pow_deficit {s : ℝ} (hs : 0 ≤ s) (m : ℕ) :
       4 * π * r ^ (m + 1) - 4 * π / s * r ^ (m + 2) := fun r _ => by
     rcases eq_or_ne r 0 with rfl | hr
     · simp
-    · field_simp
+    · field_simp; ring
   rw [intervalIntegral.integral_congr h, intervalIntegral.integral_sub
     (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, integral_pow, integral_pow]
@@ -131,7 +131,7 @@ lemma intervalIntegrable_pow_deficit (c s : ℝ) (m : ℕ) :
     funext r
     rcases eq_or_ne r 0 with rfl | hr
     · simp
-    · field_simp
+    · field_simp; ring
   rw [h]
   exact Continuous.intervalIntegrable (by fun_prop) _ _
 
@@ -167,7 +167,8 @@ variable {μ : Measure ℝ}
 
 lemma integrable_inv_max [IsProbabilityMeasure μ] {r : ℝ} (hr : 0 < r) :
     Integrable (fun s => 1 / max r s) μ := by
-  refine (integrable_const (1 / r)).mono' (by fun_prop) (Filter.Eventually.of_forall fun s => ?_)
+  refine (integrable_const (1 / r)).mono'
+    (by fun_prop : Measurable fun s => 1 / max r s).aestronglyMeasurable (Filter.Eventually.of_forall fun s => ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   exact one_div_le_one_div_of_le hr (le_max_left r s)
 
@@ -192,7 +193,7 @@ lemma integrableOn_deficit {n : ℝ → ℝ} (hm : Measurable n) {M : ℝ} (hM :
         abs_of_nonneg (by positivity), pow_zero, mul_one]
       have := hM r hr.1
       gcongr
-  refine h0.of_forall_diff_eq_zero measurableSet_Ioi fun r hr => ?_
+  refine h0.of_forall_sdiff_eq_zero measurableSet_Ioi fun r hr => ?_
   have : s ≤ r := by
     by_contra h; exact hr.2 ⟨hr.1, (not_le.1 h).le⟩
   rw [deficit_of_le this, mul_zero]
@@ -207,7 +208,7 @@ lemma integrable_deficit_prod [IsProbabilityMeasure μ] (hμ : ∀ᵐ s ∂μ, 0
       measurable_deficit
   rw [integrable_prod_iff' hmeas.aestronglyMeasurable]
   refine ⟨hμ.mono fun s hs => integrableOn_deficit hm hM hs, ?_⟩
-  refine (h2.const_mul (4 * π * M / 6)).mono' hmeas.norm.aestronglyMeasurable.integral_prod_right' ?_
+  refine (h2.const_mul (4 * π * M / 6)).mono' hmeas.norm.stronglyMeasurable.integral_prod_left'.aestronglyMeasurable ?_
   refine hμ.mono fun s hs => ?_
   rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]
   have e : ∫ r in Ioi (0 : ℝ), ‖4 * π * r ^ 2 * n r * deficit s r‖ = shellLoss (fun r => |n r|) s := by
@@ -226,11 +227,11 @@ shells. -/
 theorem lostAttraction_eq [IsProbabilityMeasure μ] (hμ : ∀ᵐ s ∂μ, 0 ≤ s)
     (h2 : Integrable (fun s => s ^ 2) μ) {n : ℝ → ℝ} (hm : Measurable n) {M : ℝ}
     (hM : ∀ r, 0 < r → |n r| ≤ M) : lostAttraction μ n = ∫ s, shellLoss n s ∂μ := by
-  have h := integral_integral_swap (integrable_deficit_prod hμ h2 hm hM)
+  have h := integral_integral_swap (f := fun r s => 4 * π * r ^ 2 * n r * deficit s r)
+    (integrable_deficit_prod hμ h2 hm hM)
   simp only [shellLoss]
   rw [← h, lostAttraction]
   refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
-  simp only
   rw [integral_const_mul, integral_deficit hr]
 
 /-- **The size correction.** For a constant electron density `n₀` the lost attraction is exactly
@@ -264,16 +265,17 @@ theorem lostAttraction_cusp [IsProbabilityMeasure μ] (hμ : ∀ᵐ s ∂μ, 0 �
         refine ((intervalIntegrable_iff_integrableOn_Ioc_of_le hs).1
           (intervalIntegrable_pow_deficit n₁ s 1)).congr_fun (fun r hr => ?_) measurableSet_Ioc
         simp only [deficit_of_ge hr.2]
-      refine h0.of_forall_diff_eq_zero measurableSet_Ioi fun r hr => ?_
+      refine h0.of_forall_sdiff_eq_zero measurableSet_Ioi fun r hr => ?_
       have : s ≤ r := by
         by_contra h; exact hr.2 ⟨hr.1, (not_le.1 h).le⟩
       rw [deficit_of_le this, mul_zero]
     have e : shellLoss (fun r => n r - (n₀ + n₁ * r)) s =
         shellLoss n s - (shellLoss (fun r => n₀ * r ^ 0) s + shellLoss (fun r => n₁ * r ^ 1) s) := by
+      have i12 : IntegrableOn (fun r => 4 * π * r ^ 2 * (n₀ * r ^ 0) * deficit s r +
+          4 * π * r ^ 2 * (n₁ * r ^ 1) * deficit s r) (Ioi 0) := i1.add i2
       simp only [shellLoss]
-      rw [← integral_add i1 i2, ← integral_sub i0 (i1.add i2)]
-      exact integral_congr_ae (Filter.Eventually.of_forall fun r => by
-        simp only [Pi.add_apply]; ring)
+      rw [← integral_add i1 i2, ← integral_sub i0 i12]
+      exact integral_congr_ae (Filter.Eventually.of_forall fun r => by simp only; ring)
     have h := abs_shellLoss_le (n := fun r => n r - (n₀ + n₁ * r)) hn hs
     rw [e, shellLoss_pow hs, shellLoss_pow hs] at h
     refine le_trans (le_of_eq ?_) (h.trans (le_of_eq ?_))
@@ -281,9 +283,10 @@ theorem lostAttraction_cusp [IsProbabilityMeasure μ] (hμ : ∀ᵐ s ∂μ, 0 �
     · norm_num; ring
   have iS : Integrable (fun s => shellLoss n s) μ :=
     (integrable_deficit_prod hμ h2 hm hM).integral_prod_right
+  have i23 : Integrable (fun s => 2 * π / 3 * n₀ * s ^ 2 + π / 3 * n₁ * s ^ 3) μ :=
+    (h2.const_mul _).add (h3.const_mul _)
   rw [lostAttraction_eq hμ h2 hm hM, ← integral_const_mul, ← integral_const_mul, ← integral_const_mul,
-    ← integral_add (h2.const_mul _) (h3.const_mul _),
-    ← integral_sub iS ((h2.const_mul _).add (h3.const_mul _)), ← Real.norm_eq_abs]
+    ← integral_add (h2.const_mul _) (h3.const_mul _), ← integral_sub iS i23, ← Real.norm_eq_abs]
   refine norm_integral_le_of_norm_le (h4.const_mul _) (hμ.mono fun s hs => ?_)
   simpa [Real.norm_eq_abs] using key s hs
 

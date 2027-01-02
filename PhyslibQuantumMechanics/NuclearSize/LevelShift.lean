@@ -109,6 +109,13 @@ def HasDensity {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : Measure Ω
     (n : ℝ → ℝ) : Prop :=
   ∑ i, P.map (r i) = (volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (4 * π * x ^ 2 * n x)
 
+/-- One electron with any non-negative radial density satisfies `HasDensity`, so it is not an empty
+condition. -/
+lemma hasDensity_single (n : ℝ → ℝ) :
+    HasDensity ((volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (4 * π * x ^ 2 * n x))
+      (fun _ : Unit => id) n := by
+  simp [HasDensity]
+
 /-- **Several electrons.** The mean of the size correction, summed over the electrons, is the lost attraction
 for the density of all electrons together. -/
 theorem manyElectron_shift [IsProbabilityMeasure μ] {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
