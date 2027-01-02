@@ -8,7 +8,7 @@ The repository is public: name no private repository and no unreleased project i
 
 **Look a result up in [docs/README.md](docs/README.md)**, the plain-text reference made from the compiled library: `grep` in `docs/declarations.tsv` finds a theorem by name or keyword, and its page gives the statement with every hypothesis. The [README](README.md) says what is proved and under which conditions.
 
-Folders in `PhyslibQuantumMechanics/`: `AtomicPhysics`, `Dynamics`, `Foundations`, `ManyParticles`, `Nonlocality`, `OneDimension`, `Operators`, `States`, `ThreeDimensions`. Driven-atom dynamics goes in `AtomicPhysics`. Photon counting and optics go in [physlib_QuantumOptics](https://github.com/TonyXTYan/physlib_QuantumOptics), trapped gases and collisions in physlib_ColdAtoms.
+Folders in `PhyslibQuantumMechanics/`: `AtomicPhysics`, `Dynamics`, `Foundations`, `ManyParticles`, `Nonlocality`, `OneDimension`, `Operators`, `ReferenceFrames`, `States`, `ThreeDimensions`. Driven-atom dynamics goes in `AtomicPhysics`. Photon counting and optics go in [physlib_QuantumOptics](https://github.com/TonyXTYan/physlib_QuantumOptics), trapped gases and collisions in physlib_ColdAtoms.
 
 ## Build and check
 
