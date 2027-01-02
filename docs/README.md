@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2419 theorems and 844 definitions (with structures and instances) in
-195 files.
+2482 theorems and 871 definitions (with structures and instances) in
+200 files.
 
 **How to find something**
 
@@ -243,6 +243,14 @@ they are out of date.
 - [Angular momentum from its commutators](PhyslibQuantumMechanics/Operators/AngularMomentum.md): `PhyslibQuantumMechanics.Operators.AngularMomentum`, 26 theorems, 4 definitions
 - [Commutators and shared eigenstates](PhyslibQuantumMechanics/Operators/Commutators.md): `PhyslibQuantumMechanics.Operators.Commutators`, 12 theorems, 3 definitions
 - [Summing a bound over an energy basis](PhyslibQuantumMechanics/Operators/ProjectionBound.md): `PhyslibQuantumMechanics.Operators.ProjectionBound`, 1 theorem, 0 definitions
+
+`ReferenceFrames/`
+
+- [Entanglement plus coherence does not depend on the frame](PhyslibQuantumMechanics/ReferenceFrames/EntanglementCoherence.md): `PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence`, 7 theorems, 6 definitions
+- [The change to the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/FrameChange.md): `PhyslibQuantumMechanics.ReferenceFrames.FrameChange`, 14 theorems, 4 definitions
+- [Entanglement depends on the quantum reference frame](PhyslibQuantumMechanics/ReferenceFrames/FrameEntanglement.md): `PhyslibQuantumMechanics.ReferenceFrames.FrameEntanglement`, 16 theorems, 6 definitions
+- [Positions and momenta in the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/Momentum.md): `PhyslibQuantumMechanics.ReferenceFrames.Momentum`, 17 theorems, 7 definitions
+- [The Hamiltonian in the frame of a quantum particle](PhyslibQuantumMechanics/ReferenceFrames/RelationalHamiltonian.md): `PhyslibQuantumMechanics.ReferenceFrames.RelationalHamiltonian`, 9 theorems, 4 definitions
 
 `States/`
 
