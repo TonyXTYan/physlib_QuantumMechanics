@@ -21,6 +21,7 @@ import PhyslibQuantumMechanics.Dynamics.CoherentRemainder
 import PhyslibQuantumMechanics.Dynamics.ContactCutoff
 import PhyslibQuantumMechanics.Dynamics.ContactForce
 import PhyslibQuantumMechanics.Dynamics.ContactIntegrals
+import PhyslibQuantumMechanics.Dynamics.Copies
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
 import PhyslibQuantumMechanics.Dynamics.Dyson
 import PhyslibQuantumMechanics.Dynamics.DysonRamp
@@ -35,6 +36,7 @@ import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.HarmonicDrive
 import PhyslibQuantumMechanics.Dynamics.IncomingState
+import PhyslibQuantumMechanics.Dynamics.KineticEnergy
 import PhyslibQuantumMechanics.Dynamics.LadderCutoff
 import PhyslibQuantumMechanics.Dynamics.LadderExistence
 import PhyslibQuantumMechanics.Dynamics.LadderGenerator
@@ -50,6 +52,9 @@ import PhyslibQuantumMechanics.Dynamics.MirrorIntegration
 import PhyslibQuantumMechanics.Dynamics.ModeResolvent
 import PhyslibQuantumMechanics.Dynamics.NestedCutoff
 import PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder
+import PhyslibQuantumMechanics.Dynamics.PairContact
+import PhyslibQuantumMechanics.Dynamics.PairForce
+import PhyslibQuantumMechanics.Dynamics.PairMotion
 import PhyslibQuantumMechanics.Dynamics.PhaseAverage
 import PhyslibQuantumMechanics.Dynamics.PhaseCounting
 import PhyslibQuantumMechanics.Dynamics.PhaseDifference
@@ -71,6 +76,7 @@ import PhyslibQuantumMechanics.Dynamics.TimeDependent
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
 import PhyslibQuantumMechanics.Dynamics.Transitions
 import PhyslibQuantumMechanics.Dynamics.TwoBeams
+import PhyslibQuantumMechanics.Dynamics.TwoWaves
 import PhyslibQuantumMechanics.Dynamics.UnitaryFlow
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
@@ -202,7 +208,10 @@ import PhyslibQuantumMechanics.Operators.Commutators
 import PhyslibQuantumMechanics.Operators.ProjectionBound
 import PhyslibQuantumMechanics.QuantumFields.ContactBox
 import PhyslibQuantumMechanics.QuantumFields.ContactCoupling
+import PhyslibQuantumMechanics.QuantumFields.FieldContact
+import PhyslibQuantumMechanics.QuantumFields.FieldScattering
 import PhyslibQuantumMechanics.QuantumFields.Fields
+import PhyslibQuantumMechanics.QuantumFields.PairScattering
 import PhyslibQuantumMechanics.QuantumFields.PairSector
 import PhyslibQuantumMechanics.QuantumFields.ProductBasis
 import PhyslibQuantumMechanics.QuantumFields.RelativisticBoundPair
