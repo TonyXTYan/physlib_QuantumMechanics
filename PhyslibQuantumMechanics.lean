@@ -67,6 +67,7 @@ import PhyslibQuantumMechanics.Dynamics.TwoBeams
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
+import PhyslibQuantumMechanics.ManyParticles.Beat
 import PhyslibQuantumMechanics.ManyParticles.Bunching
 import PhyslibQuantumMechanics.ManyParticles.CollisionTransition
 import PhyslibQuantumMechanics.ManyParticles.Correlations
