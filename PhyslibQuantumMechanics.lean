@@ -25,6 +25,8 @@ import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
 import PhyslibQuantumMechanics.Dynamics.FlatBand
 import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
+import PhyslibQuantumMechanics.Dynamics.FreeFlight
+import PhyslibQuantumMechanics.Dynamics.FreeWaves
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
 import PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds
 import PhyslibQuantumMechanics.Dynamics.HarmonicDrive
@@ -51,6 +53,7 @@ import PhyslibQuantumMechanics.Dynamics.PhaseInterference
 import PhyslibQuantumMechanics.Dynamics.PulseSensitivity
 import PhyslibQuantumMechanics.Dynamics.Rabi
 import PhyslibQuantumMechanics.Dynamics.ShapedPulse
+import PhyslibQuantumMechanics.Dynamics.ShortRangeForce
 import PhyslibQuantumMechanics.Dynamics.SincIntegral
 import PhyslibQuantumMechanics.Dynamics.SpectralDifference
 import PhyslibQuantumMechanics.Dynamics.SpectralRemainder
