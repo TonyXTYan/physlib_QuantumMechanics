@@ -2,6 +2,7 @@
 Copyright (c) 2026 Tony Yan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import PhyslibQuantumMechanics.ReferenceFrames.MassShell
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.FieldSimp
@@ -36,17 +37,18 @@ for a state without a bound on its momenta.
 namespace PhyslibQuantumMechanics.QuantumFields.Relativistic
 
 open Filter Topology MeasureTheory
+open PhyslibQuantumMechanics.ReferenceFrames.Relativistic (energy)
 
 variable {m c : ℝ}
 
 /-- The energy is never below the rest energy. -/
-lemma rest_le_energy (m c p : ℝ) : m * c ^ 2 ≤ √((p * c) ^ 2 + (m * c ^ 2) ^ 2) :=
+lemma rest_le_energy (m c p : ℝ) : m * c ^ 2 ≤ energy m c p :=
   Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (p * c)])
 
 /-- The relativistic kinetic energy is at most the Newtonian one. -/
 theorem kinetic_le (hm : 0 < m) (p : ℝ) :
-    √((p * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2 ≤ p ^ 2 / (2 * m) := by
-  have h : √((p * c) ^ 2 + (m * c ^ 2) ^ 2) ≤ m * c ^ 2 + p ^ 2 / (2 * m) := by
+    energy m c p - m * c ^ 2 ≤ p ^ 2 / (2 * m) := by
+  have h : energy m c p ≤ m * c ^ 2 + p ^ 2 / (2 * m) := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     have e : (m * c ^ 2 + p ^ 2 / (2 * m)) ^ 2 =
         (p * c) ^ 2 + (m * c ^ 2) ^ 2 + (p ^ 2 / (2 * m)) ^ 2 := by field_simp; ring
@@ -57,14 +59,14 @@ theorem kinetic_le (hm : 0 < m) (p : ℝ) :
 /-- It is lower by at most `p⁴/(8m³c²)`, a fraction `p²/(2mc)²` of the whole. -/
 theorem le_kinetic (hm : 0 < m) (hc : 0 < c) (p : ℝ) :
     p ^ 2 / (2 * m) - p ^ 4 / (8 * m ^ 3 * c ^ 2) ≤
-      √((p * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2 := by
+      energy m c p - m * c ^ 2 := by
   have h0 := rest_le_energy m c p
   have h1 := kinetic_le (c := c) hm p
-  have h2 : √((p * c) ^ 2 + (m * c ^ 2) ^ 2) ^ 2 = (p * c) ^ 2 + (m * c ^ 2) ^ 2 :=
+  have h2 : energy m c p ^ 2 = (p * c) ^ 2 + (m * c ^ 2) ^ 2 :=
     Real.sq_sqrt (by positivity)
-  set K := √((p * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2 with hK
+  set K := energy m c p - m * c ^ 2 with hK
   have hK0 : 0 ≤ K := by linarith
-  have hE : √((p * c) ^ 2 + (m * c ^ 2) ^ 2) = K + m * c ^ 2 := by linarith
+  have hE : energy m c p = K + m * c ^ 2 := by linarith
   have h3 : K * (K + 2 * (m * c ^ 2)) = (p * c) ^ 2 := by rw [hE] at h2; nlinarith
   have h4 : K ^ 2 ≤ (p ^ 2 / (2 * m)) ^ 2 := pow_le_pow_left₀ hK0 h1 2
   have hd : 0 < 2 * (m * c ^ 2) := by positivity
@@ -79,8 +81,8 @@ theorem le_kinetic (hm : 0 < m) (hc : 0 < c) (p : ℝ) :
 particles, no choice of their momenta conserves energy. -/
 theorem no_new_particles {ι : Type*} (s : Finset ι) {μ : ι → ℝ} {W : ℝ}
     (hW : W < ∑ i ∈ s, μ i * c ^ 2) (p : ι → ℝ) :
-    ∑ i ∈ s, √((p i * c) ^ 2 + (μ i * c ^ 2) ^ 2) ≠ W := by
-  have : ∑ i ∈ s, μ i * c ^ 2 ≤ ∑ i ∈ s, √((p i * c) ^ 2 + (μ i * c ^ 2) ^ 2) :=
+    ∑ i ∈ s, energy (μ i) c (p i) ≠ W := by
+  have : ∑ i ∈ s, μ i * c ^ 2 ≤ ∑ i ∈ s, energy (μ i) c (p i) :=
     Finset.sum_le_sum fun i _ => rest_le_energy (μ i) c (p i)
   exact (hW.trans_le this).ne'
 
@@ -88,7 +90,7 @@ theorem no_new_particles {ι : Type*} (s : Finset ι) {μ : ι → ℝ} {W : ℝ
 
 /-- As the speed of light grows, the kinetic energy tends to the Newtonian one. -/
 theorem tendsto_kinetic (hm : 0 < m) (p : ℝ) :
-    Tendsto (fun c : ℝ => √((p * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2) atTop
+    Tendsto (fun c : ℝ => energy m c p - m * c ^ 2) atTop
       (𝓝 (p ^ 2 / (2 * m))) := by
   have h1 : Tendsto (fun c : ℝ => p ^ 2 / (2 * m) - p ^ 4 / (8 * m ^ 3 * c ^ 2)) atTop
       (𝓝 (p ^ 2 / (2 * m) - 0)) := by
@@ -125,7 +127,7 @@ lemma phase_sub_phase_le (ħ t E E' : ℝ) :
 /-- **How long the non-relativistic theory lasts**: the error in the phase is at most
 `|t| p⁴/(8m³c²ħ)`. -/
 theorem phase_sub_le (hm : 0 < m) (hc : 0 < c) (ħ t p : ℝ) :
-    ‖phase ħ t (√((p * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2) - phase ħ t (p ^ 2 / (2 * m))‖ ≤
+    ‖phase ħ t (energy m c p - m * c ^ 2) - phase ħ t (p ^ 2 / (2 * m))‖ ≤
       |t / ħ| * (p ^ 4 / (8 * m ^ 3 * c ^ 2)) := by
   refine (phase_sub_phase_le _ _ _ _).trans ?_
   gcongr
@@ -142,7 +144,7 @@ every time, the mean square difference between the relativistic and the Schrödi
 to zero as the speed of light grows. -/
 theorem tendsto_evolution {K : Type*} [MeasurableSpace K] {ν : Measure K} (hm : 0 < m) (ħ t : ℝ)
     {p : K → ℝ} (hp : Measurable p) {φ : K → ℂ} (hφ : MemLp φ 2 ν) :
-    Tendsto (fun c : ℝ => ∫ k, ‖phase ħ t (√((p k * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2) * φ k -
+    Tendsto (fun c : ℝ => ∫ k, ‖phase ħ t (energy m c (p k) - m * c ^ 2) * φ k -
       phase ħ t (p k ^ 2 / (2 * m)) * φ k‖ ^ 2 ∂ν) atTop (𝓝 0) := by
   have hint : Integrable (fun k => 4 * ‖φ k‖ ^ 2) ν :=
     (hφ.integrable_norm_pow two_ne_zero).const_mul 4
@@ -151,8 +153,8 @@ theorem tendsto_evolution {K : Type*} [MeasurableSpace K] {ν : Measure K} (hm :
   refine tendsto_integral_filter_of_dominated_convergence (fun k => 4 * ‖φ k‖ ^ 2) ?_ ?_ hint ?_
   · refine Eventually.of_forall fun c => ?_
     have h1 : Measurable fun k =>
-        phase ħ t (√((p k * c) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2) :=
-      (continuous_phase ħ t).measurable.comp (by fun_prop)
+        phase ħ t (energy m c (p k) - m * c ^ 2) :=
+      (continuous_phase ħ t).measurable.comp (by unfold energy; fun_prop)
     have h2 : Measurable fun k => phase ħ t (p k ^ 2 / (2 * m)) :=
       (continuous_phase ħ t).measurable.comp (by fun_prop)
     have h3 := hφ.aestronglyMeasurable
