@@ -30,10 +30,10 @@ sum of the two halves does, already with a cut-off.
 
 ## Hypotheses
 
-There are finitely many modes. For the equal-time result every momentum `k` comes with `-k`, and both
-have the same amplitude. A relativistic field has the amplitudes `1/√(2ω_p Ω)`, which fits. Commuting
-at any spacelike separation, and not only at equal times, is not claimed: a cut-off spoils it,
-because it is not the same for a moving observer.
+There are finitely many modes. For the equal-time result every momentum `k` comes with `-k`, and
+both have the same amplitude. A relativistic field has the amplitudes `1/√(2ω_p Ω)`, which fits.
+Commuting at any spacelike separation, and not only at equal times, is not claimed: a cut-off spoils
+it, because it is not the same for a moving observer.
 -/
 
 namespace PhyslibQuantumMechanics.QuantumFields.Relativistic
@@ -155,8 +155,9 @@ theorem equalTime_commute {c ω : B → ℝ} {k : B → ι → ℝ} (σ : Equiv.
   rw [twoPoint_symm σ hc hk, sub_self, zero_smul, sub_eq_zero] at h
   exact h
 
-/-- **The half that removes particles is not local.** With the two momenta `1` and `-1` on a line the
-halves at the places `x` and `0` have the commutator `2 c² cos x`, which is not zero for `x = 1`. -/
+/-- **The half that removes particles is not local.** With the two momenta `1` and `-1` on a line
+the halves at the places `x` and `0` have the commutator `2 c² cos x`, which is not zero for
+`x = 1`. -/
 theorem halves_not_local {c : ℝ} (hc : c ≠ 0) (ω : Bool → ℝ) (t : ℝ) :
     let u := planeWave (ι := Unit) (fun _ : Bool => c) ω fun b _ => if b then 1 else -1
     (∀ x : ℝ, twoPoint u (fun _ => x, t) (fun _ => 0, t) = 2 * c ^ 2 * Real.cos x) ∧
