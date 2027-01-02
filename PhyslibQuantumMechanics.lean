@@ -188,6 +188,7 @@ import PhyslibQuantumMechanics.OneDimension.Uncertainty
 import PhyslibQuantumMechanics.Operators.AngularMomentum
 import PhyslibQuantumMechanics.Operators.Commutators
 import PhyslibQuantumMechanics.Operators.ProjectionBound
+import PhyslibQuantumMechanics.QuantumFields.ContactBox
 import PhyslibQuantumMechanics.QuantumFields.ContactCoupling
 import PhyslibQuantumMechanics.QuantumFields.Fields
 import PhyslibQuantumMechanics.QuantumFields.RelativisticCausality
