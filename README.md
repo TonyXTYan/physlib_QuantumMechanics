@@ -180,6 +180,17 @@ These libraries share one Physlib commit and one version of Lean and Mathlib, so
 
 An overview of all four is at [tonyxtyan.github.io/lean](https://tonyxtyan.github.io/lean/).
 
+### Related work
+
+[OpenAI's mathematics repository](https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185), in Lean and under Apache 2.0, has
+a proof about time evolution with Coulomb forces. In two or more dimensions, `p²/2` plus finitely many pair
+potentials `c/r^α` with `0 < α < 2`, of either sign, gives a self-adjoint Hamiltonian with exactly one unitary
+time evolution: [`System.wellPosed`](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/NewtonianGravity/Five/Hamilton.lean#L566).
+The evolution `evol` above is for bounded Hamiltonians, so it does not cover these.
+
+Nothing in this library uses or copies that work. Its statements were read on 2 January 2027, and its proofs were not
+built here.
+
 ## Building
 
 ```
