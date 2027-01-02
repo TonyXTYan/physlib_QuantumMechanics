@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2856 theorems and 996 definitions (with structures and instances) in
-226 files.
+2937 theorems and 1019 definitions (with structures and instances) in
+229 files.
 
 **How to find something**
 
@@ -65,6 +65,8 @@ they are out of date.
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
 - [A discrete state coupled to a band of constant spectral weight](PhyslibQuantumMechanics/Dynamics/FlatBand.md): `PhyslibQuantumMechanics.Dynamics.FlatBand`, 14 theorems, 6 definitions
 - [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
+- [Particles that fly apart freely after a collision](PhyslibQuantumMechanics/Dynamics/FreeFlight.md): `PhyslibQuantumMechanics.Dynamics.FreeFlight`, 30 theorems, 7 definitions
+- [Free waves in space, and how fast they spread](PhyslibQuantumMechanics/Dynamics/FreeWaves.md): `PhyslibQuantumMechanics.Dynamics.FreeWaves`, 24 theorems, 6 definitions
 - [Fermi's golden rule for a continuum of final energies](PhyslibQuantumMechanics/Dynamics/GoldenRule.md): `PhyslibQuantumMechanics.Dynamics.GoldenRule`, 5 theorems, 1 definition
 - [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
 - [From a monochromatic electric field to the two driving phases of a Bragg pulse](PhyslibQuantumMechanics/Dynamics/HarmonicDrive.md): `PhyslibQuantumMechanics.Dynamics.HarmonicDrive`, 7 theorems, 8 definitions
@@ -91,6 +93,7 @@ they are out of date.
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
 - [A Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/ShapedPulse.md): `PhyslibQuantumMechanics.Dynamics.ShapedPulse`, 37 theorems, 12 definitions
+- [Two atoms with a weak force of short range fly apart](PhyslibQuantumMechanics/Dynamics/ShortRangeForce.md): `PhyslibQuantumMechanics.Dynamics.ShortRangeForce`, 27 theorems, 10 definitions
 - [Normalisation of the squared sinc line shape](PhyslibQuantumMechanics/Dynamics/SincIntegral.md): `PhyslibQuantumMechanics.Dynamics.SincIntegral`, 2 theorems, 0 definitions
 - [Resolving the first Dyson error in the exact energy basis](PhyslibQuantumMechanics/Dynamics/SpectralDifference.md): `PhyslibQuantumMechanics.Dynamics.SpectralDifference`, 3 theorems, 0 definitions
 - [A spectral estimate for the first Dyson remainder](PhyslibQuantumMechanics/Dynamics/SpectralRemainder.md): `PhyslibQuantumMechanics.Dynamics.SpectralRemainder`, 5 theorems, 0 definitions
