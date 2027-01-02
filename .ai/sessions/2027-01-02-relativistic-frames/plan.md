@@ -1,6 +1,6 @@
 # Relativistic quantum reference frames · plan
 
-2 Jan 2027 · for issue #74 · part 1 and `GroupFrame` are drafted, not compiled yet
+2 Jan 2027 · for issue #74 · all eight files compile without `sorry`; the pull request waits for Tony's review
 
 A laboratory C sees the particles A and B. The proofs say what A sees in its own rest frame when A is in a superposition of velocities. Folder `PhyslibQuantumMechanics/ReferenceFrames/`.
 
@@ -16,9 +16,13 @@ The state of a particle of mass `m` is square-integrable for the invariant measu
 Boosts in different directions don't commute: two of them make a boost and a turn.
 
 3. `GroupFrame`: the change of frame for any group with an invariant measure, without commutativity. This is the case in which A carries three axes as well as a velocity.
-4. `MassShellSpace`: the invariant measure `d³p/E` in space and its invariance under Lorentz transformations, then the unitary to the rest frame of A with Physlib's `generalizedBoost`.
-5. `WignerRotation`: `W(Λ, u) = L(Λu)⁻¹ Λ L(u)` is a rotation, composes as a cocycle and is the identity for parallel boosts. An example with perpendicular boosts where it isn't.
-6. `SpinFrame`: spin ½ through `SL(2, ℂ)`. A sees the spin of B turned by an angle that depends on the momentum of A, so spin and momentum become entangled.
+4. `WignerRotation`: `W(Λ, u) = L(Λu)⁻¹ Λ L(u)` is a rotation, composes as a cocycle and is the identity for parallel boosts. For perpendicular boosts the angle has `cos θ = (γ₁ + γ₂)/(1 + γ₁γ₂)`.
+5. `VelocitySpace`: `dᵈp/√(1 + p²)` is invariant. The proof uses the region `0 < x·x ≤ 1` of spacetime, whose volume a Lorentz transformation keeps.
+6. `VelocityFrame`: the unitary to the rest frame of A in space. Three changes in a row give a Wigner rotation of all velocities and not the identity, because a velocity fixes a frame only up to a turn.
+7. `SpinBoost`: the boosts of `SL(2, ℂ)` that cover `generalizedBoost`, and the Wigner rotation in `SU(2)`.
+8. `SpinFrame`: the same unitary with the spin ½ of B. A fixed spin state for the laboratory is never one for A.
+
+Left for later: the spin of A and its spin operator (equation 4 of arXiv:1811.08228), frames that carry a position as well as a velocity (the Poincaré group), interactions, time evolution, particles without mass, and how much the spin is entangled.
 
 ## What is assumed
 
