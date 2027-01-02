@@ -60,7 +60,7 @@ theorem hydrogen_field (Z : ℝ) {ν : ℕ} (hν : 0 < ν) :
     sizeCoefficient Z (hydrogenDensity Z ν) = 2 / 3 * Z ^ 4 / ν ^ 3 := by
   have h : (ν : ℝ) ≠ 0 := by exact_mod_cast hν.ne'
   rw [sizeCoefficient, hydrogenDensity, PhyslibAlpha.Hydrogen.radialR_zero_sq_div hν]
-  field_simp; ring
+  field_simp
 
 variable {μ : Measure ℝ}
 
