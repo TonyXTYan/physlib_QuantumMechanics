@@ -25,6 +25,7 @@ import PhyslibQuantumMechanics.Dynamics.Copies
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
 import PhyslibQuantumMechanics.Dynamics.Dyson
 import PhyslibQuantumMechanics.Dynamics.DysonRamp
+import PhyslibQuantumMechanics.Dynamics.EnergyRays
 import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
 import PhyslibQuantumMechanics.Dynamics.FlatBand
@@ -53,6 +54,7 @@ import PhyslibQuantumMechanics.Dynamics.MirrorIntegration
 import PhyslibQuantumMechanics.Dynamics.ModeResolvent
 import PhyslibQuantumMechanics.Dynamics.NestedCutoff
 import PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder
+import PhyslibQuantumMechanics.Dynamics.OutgoingWaves
 import PhyslibQuantumMechanics.Dynamics.PairContact
 import PhyslibQuantumMechanics.Dynamics.PairForce
 import PhyslibQuantumMechanics.Dynamics.PairMotion
@@ -72,6 +74,9 @@ import PhyslibQuantumMechanics.Dynamics.SpectralWeight
 import PhyslibQuantumMechanics.Dynamics.SpectralWindow
 import PhyslibQuantumMechanics.Dynamics.SpinPrecession
 import PhyslibQuantumMechanics.Dynamics.Stability
+import PhyslibQuantumMechanics.Dynamics.StrongCollision
+import PhyslibQuantumMechanics.Dynamics.StrongCopies
+import PhyslibQuantumMechanics.Dynamics.StrongForce
 import PhyslibQuantumMechanics.Dynamics.ThresholdRate
 import PhyslibQuantumMechanics.Dynamics.TimeDependent
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
@@ -81,6 +86,7 @@ import PhyslibQuantumMechanics.Dynamics.TwoWaves
 import PhyslibQuantumMechanics.Dynamics.UnitaryFlow
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
+import PhyslibQuantumMechanics.Dynamics.WeakReturn
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
 import PhyslibQuantumMechanics.ManyParticles.Beat
 import PhyslibQuantumMechanics.ManyParticles.Bunching
@@ -226,6 +232,7 @@ import PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor
 import PhyslibQuantumMechanics.QuantumFields.RelativisticSpinorCausality
 import PhyslibQuantumMechanics.QuantumFields.SmearedFields
 import PhyslibQuantumMechanics.QuantumFields.Spreading
+import PhyslibQuantumMechanics.QuantumFields.StrongPair
 import PhyslibQuantumMechanics.QuantumFields.TwoBodySector
 import PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence
 import PhyslibQuantumMechanics.ReferenceFrames.FrameChange
