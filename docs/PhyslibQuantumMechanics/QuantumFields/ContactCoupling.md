@@ -30,8 +30,8 @@ energy is `T` at `z = 0`, not `g`. This file shows what that does to the theory.
 
 The mode energies are positive, so the mode at rest is left out of the sums. The cut-offs are finite
 sets of modes that grow to contain every mode. The divergence of `∑ 1/e i` and the convergence of
-`∑ 1/(e i)²` are assumptions. They are expected for the kinetic energies in a cubic box in three
-dimensions, which is not proved here. The volume of the box is included in `g`.
+`∑ 1/(e i)²` are assumptions here. `ContactBox` proves them for the kinetic energies in a cubic box
+in three dimensions. The volume of the box is included in `g`.
 
 ### `PhyslibQuantumMechanics.QuantumFields.Contact.bubble`
 
@@ -206,8 +206,8 @@ Hypotheses:
 ### `PhyslibQuantumMechanics.QuantumFields.Contact.tendsto_amplitude`
 
 **A limit without a cut-off.** With the low-energy amplitude `G` held fixed, the amplitude at
-energy `z` tends to a value that depends on `G` and on no cut-off. In Lean `0⁻¹ = 0`, so `G = 0` stands for an infinite amplitude at
-rest, not for no scattering.
+energy `z` tends to a value that depends on `G` and on no cut-off. In Lean `0⁻¹ = 0`,
+so `G = 0` stands for an infinite amplitude at rest, not for no scattering.
 
 ```lean
 theorem PhyslibQuantumMechanics.QuantumFields.Contact.tendsto_amplitude.{u_1} {ι : Type u_1} {e : ι → ℝ}

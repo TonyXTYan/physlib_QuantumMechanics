@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2701 theorems and 952 definitions (with structures and instances) in
-215 files.
+2712 theorems and 956 definitions (with structures and instances) in
+216 files.
 
 **How to find something**
 
@@ -246,6 +246,7 @@ they are out of date.
 
 `QuantumFields/`
 
+- [A contact interaction in a cubic box](PhyslibQuantumMechanics/QuantumFields/ContactBox.md): `PhyslibQuantumMechanics.QuantumFields.ContactBox`, 11 theorems, 4 definitions
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
 - [Measurements outside each other's light cones don't disturb each other](PhyslibQuantumMechanics/QuantumFields/RelativisticCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticCausality`, 12 theorems, 3 definitions
