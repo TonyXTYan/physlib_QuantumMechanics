@@ -168,6 +168,10 @@ import PhyslibQuantumMechanics.Nonlocality.TransmonAxes
 import PhyslibQuantumMechanics.Nonlocality.TransmonBell
 import PhyslibQuantumMechanics.Nonlocality.Ville
 import PhyslibQuantumMechanics.Nonlocality.Werner
+import PhyslibQuantumMechanics.NuclearSize.ChargeCloud
+import PhyslibQuantumMechanics.NuclearSize.IsotopeShift
+import PhyslibQuantumMechanics.NuclearSize.LevelShift
+import PhyslibQuantumMechanics.NuclearSize.RadiusFit
 import PhyslibQuantumMechanics.OneDimension.FiniteWell
 import PhyslibQuantumMechanics.OneDimension.GaussianPacket
 import PhyslibQuantumMechanics.OneDimension.InfiniteSquareWell

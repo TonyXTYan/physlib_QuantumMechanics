@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2731 theorems and 964 definitions (with structures and instances) in
-218 files.
+2786 theorems and 975 definitions (with structures and instances) in
+222 files.
 
 **How to find something**
 
@@ -217,6 +217,13 @@ they are out of date.
 - [A Bell experiment with finite relaxation and coherence times](PhyslibQuantumMechanics/Nonlocality/TransmonBell.md): `PhyslibQuantumMechanics.Nonlocality.TransmonBell`, 10 theorems, 6 definitions
 - [Watching a test throughout an experiment](PhyslibQuantumMechanics/Nonlocality/Ville.md): `PhyslibQuantumMechanics.Nonlocality.Ville`, 3 theorems, 0 definitions
 - [White noise, Werner states and controls](PhyslibQuantumMechanics/Nonlocality/Werner.md): `PhyslibQuantumMechanics.Nonlocality.Werner`, 18 theorems, 5 definitions
+
+`NuclearSize/`
+
+- [The attraction lost to a nucleus of finite size](PhyslibQuantumMechanics/NuclearSize/ChargeCloud.md): `PhyslibQuantumMechanics.NuclearSize.ChargeCloud`, 20 theorems, 3 definitions
+- [Isotope shifts and the difference of two charge radii](PhyslibQuantumMechanics/NuclearSize/IsotopeShift.md): `PhyslibQuantumMechanics.NuclearSize.IsotopeShift`, 13 theorems, 3 definitions
+- [The size shift of atomic levels](PhyslibQuantumMechanics/NuclearSize/LevelShift.md): `PhyslibQuantumMechanics.NuclearSize.LevelShift`, 7 theorems, 3 definitions
+- [Fitting charge radii to many lines](PhyslibQuantumMechanics/NuclearSize/RadiusFit.md): `PhyslibQuantumMechanics.NuclearSize.RadiusFit`, 15 theorems, 2 definitions
 
 `OneDimension/`
 

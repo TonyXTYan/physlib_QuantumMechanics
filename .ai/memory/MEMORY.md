@@ -11,6 +11,7 @@ Index of active memory files. One line per file.
 ## Work awaiting review
 
 - [Normal ordering](project_boson_normal_order.md) covers products of boson operators and number moments (27 Dec 2026).
+- [Nuclear charge radii](project_nuclear-size.md) has the plan for the finite size of nuclei and the fit of charge radii, milestone 2 (2 Jan 2027).
 
 ## Session handoffs
 
