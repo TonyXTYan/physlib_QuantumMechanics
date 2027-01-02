@@ -133,7 +133,8 @@ lemma blur_later [CompleteSpace H] (hadd : ∀ s t x, U (s + t) x = U s (U t x))
   have h3 : ∫ u in Ioi (0 : ℝ), (Real.exp (-(u + a)) : ℂ) • U (δ * (u + a)) x =
       ∫ u in Ioi (0 + a), (Real.exp (-u) : ℂ) • U (δ * u) x := by
     have h4 := (measurePreserving_add_right (volume : Measure ℝ) a).setIntegral_preimage_emb
-      (measurableEmbedding_addRight a) (fun u : ℝ => (Real.exp (-u) : ℂ) • U (δ * u) x) (Ioi (0 + a))
+      (measurableEmbedding_addRight a) (fun u : ℝ => (Real.exp (-u) : ℂ) • U (δ * u) x)
+      (Ioi (0 + a))
     rw [preimage_add_const_Ioi, add_sub_cancel_right] at h4
     exact h4
   rw [h3, zero_add, blur, eq_sub_iff_add_eq, add_comm]
@@ -401,7 +402,8 @@ lemma eq_zero_of_periodic {f : ℝ → ℂ} (hf : Continuous f) (hp : Function.P
     congr 2
     push_cast
     ring
-  have h2 := hasSum_fourier_series_of_summable (f := F) (by rw [show fourierCoeff F = 0 from funext h1]; exact summable_zero)
+  have h2 := hasSum_fourier_series_of_summable (f := F)
+    (by rw [show fourierCoeff F = 0 from funext h1]; exact summable_zero)
   simp only [h1, zero_smul] at h2
   have h3 : F = 0 := h2.unique hasSum_zero
   have h4 := congrArg (fun G : C(AddCircle (1 : ℝ), ℂ) => G ((0 : ℝ) : AddCircle (1 : ℝ))) h3

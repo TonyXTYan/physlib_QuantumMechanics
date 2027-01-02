@@ -62,6 +62,11 @@ lemma toPosition_apply (x : Wave V) : toPosition x = 𝓕⁻ x := rfl
 lemma norm_fourierInv (x : Wave V) : ‖(𝓕⁻ x : Wave V)‖ = ‖x‖ :=
   (Lp.fourierTransformₗᵢ V ℂ).symm.norm_map x
 
+omit [FiniteDimensional ℝ V] in
+lemma measurable_near : Measurable (near : V → ℝ) := by
+  have h := Complex.continuous_re.comp (near_growth (V := V)).1.continuous
+  exact h.measurable
+
 /-- The factor `g` on each wave vector, for a smooth `g`. -/
 def filter (g : 𝓢(V, ℂ)) : Wave V →L[ℂ] Wave V :=
   toPosition ∘L times g (SchwartzMap.seminorm ℝ 0 0 g) g.continuous.aestronglyMeasurable
@@ -73,7 +78,17 @@ lemma fourier_filter (g : 𝓢(V, ℂ)) (x : Wave V) : 𝓕 (filter g x) =
       (fun ξ => norm_le_seminorm ℝ g ξ) (𝓕 x) :=
   (Lp.fourierTransformₗᵢ V ℂ).apply_symm_apply _
 
-lemma eq_of_fourier {x y : Wave V} (h : 𝓕 x = 𝓕 y) : x = y := (Lp.fourierTransformₗᵢ V ℂ).injective h
+lemma eq_of_fourier {x y : Wave V} (h : 𝓕 x = 𝓕 y) : x = y :=
+  (Lp.fourierTransformₗᵢ V ℂ).injective h
+
+/-- The free motion of a smooth wave. -/
+def evolveSmooth (θ : ℝ) (u : 𝓢(V, ℂ)) : 𝓢(V, ℂ) := 𝓕⁻ (phaseSmooth θ (𝓕 u))
+
+lemma drift_smooth (θ : ℝ) (u : 𝓢(V, ℂ)) :
+    drift θ (u.toLp 2 : Wave V) = ((evolveSmooth θ u).toLp 2 : Wave V) := by
+  refine eq_of_fourier ?_
+  rw [fourier_drift, toLp_fourier_eq, phases_smooth, toLp_fourier_eq, evolveSmooth,
+    FourierTransform.fourier_fourierInv_eq]
 
 lemma filter_smooth (g u : 𝓢(V, ℂ)) : filter g (u.toLp 2 : Wave V) =
     ((𝓕⁻ (smulLeftCLM ℂ g (𝓕 u)) : 𝓢(V, ℂ)).toLp 2 : Wave V) := by
@@ -376,7 +391,8 @@ lemma fourier_blur (τ δ : ℝ) (x : Wave V) :
   have hc : ∀ x : Wave V, Continuous fun t => drift (τ * t) x := fun x =>
     (continuous_drift x).comp (continuous_const.mul continuous_id)
   have h1 : 𝓕 (blur (fun t => drift (τ * t)) δ x) = blur (fun t => phaseEquiv (τ * t)) δ (𝓕 x) :=
-    blur_map (U' := fun t => phaseEquiv (τ * t)) hc toMomentum (fun t x => fourier_drift (τ * t) x) δ x
+    blur_map (U' := fun t => phaseEquiv (τ * t)) hc toMomentum (fun t x => fourier_drift (τ * t) x)
+    δ x
   have hc' : ∀ x : Wave V, Continuous fun t => phaseEquiv (τ * t) x := fun x =>
     (continuous_phases x).comp (continuous_const.mul continuous_id)
   rw [h1]
@@ -476,7 +492,7 @@ lemma contDiffAt_weight {E : ℝ} (hE : 0 < E) : ContDiffAt ℝ ∞ (fun E => �
     (Real.contDiffAt_rpow_const_of_ne hE.ne').div_const 2
   exact h1.sqrt (weight_pos hE).ne'
 
-variable (V) in
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- **There are bands of energies like this**: every energy between `p` and `q` in full. -/
 lemma exists_energies {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) :
     ∃ B : Energies V, ∀ E ∈ Icc p q, B.χ E = 1 := by
@@ -617,7 +633,8 @@ lemma tendsto_inner_drift (hV : 0 < Module.finrank ℝ V) (x y : Wave V) :
   rw [tendsto_zero_iff_norm_tendsto_zero, Metric.tendsto_nhds]
   intro ε hε
   obtain ⟨f, hf⟩ := exists_smooth_near x (ε := ε / (3 * (‖y‖ + 1))) (by positivity)
-  obtain ⟨g, hg⟩ := exists_smooth_near y (ε := ε / (3 * (‖(f.toLp 2 : Wave V)‖ + 1))) (by positivity)
+  obtain ⟨g, hg⟩ := exists_smooth_near y (ε := ε / (3 * (‖(f.toLp 2 : Wave V)‖ + 1)))
+      (by positivity)
   have h2 := (tendsto_inner_smooth hV f g).norm
   rw [norm_zero] at h2
   filter_upwards [h2.eventually (gt_mem_nhds (show 0 < ε / 3 by positivity))] with θ h3
@@ -704,7 +721,8 @@ lemma norm_rest_le (B : Energies V) {a b : ℝ}
       have h5 := eLpNorm_const_smul (2 : ℝ) (fun ξ => ‖w ξ‖) 2 (volume : Measure V)
       have h6 : ((2 : ℝ) • fun ξ => ‖w ξ‖) = fun ξ => 2 * ‖w ξ‖ := rfl
       rw [h6] at h5
-      rw [h5, eLpNorm_norm _ (Lp.aestronglyMeasurable w), ENNReal.ofReal_mul zero_le_two, Lp.norm_def,
+      rw [h5, eLpNorm_norm _ (Lp.aestronglyMeasurable w), ENNReal.ofReal_mul zero_le_two,
+          Lp.norm_def,
         ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top w), Real.eNorm_eq_ofReal zero_le_two]
   rw [h4, h4, ← ENNReal.ofReal_add (by positivity) (by positivity)] at h3
   rw [Lp.norm_def]
@@ -712,7 +730,8 @@ lemma norm_rest_le (B : Energies V) {a b : ℝ}
 
 /-- **A force that falls off like `1/r²` has all that Enss's argument needs**, whatever its
 strength. -/
-theorem isSplit (C : Collision (Wave V)) {τ : ℝ} (hτ : 0 < τ) (hfree : C.free = fun t => drift (τ * t))
+theorem isSplit (C : Collision (Wave V)) {τ : ℝ} (hτ : 0 < τ)
+    (hfree : C.free = fun t => drift (τ * t))
     {K : ℝ} (hK : 0 ≤ K) (hforce : ∀ x, ‖C.force x‖ ≤ K * ‖nearMap x‖) : C.IsSplit := by
   have hlocal : ∀ {A : Wave V → Wave V}, IsLocal (fun x => nearMap (A x)) →
       IsLocal fun x => C.force (A x) := fun {A} h x hx => by
@@ -727,7 +746,8 @@ theorem isSplit (C : Collision (Wave V)) {τ : ℝ} (hτ : 0 < τ) (hfree : C.fr
   · have hδ' : 0 < |δ| * τ := mul_pos (abs_pos.2 hδ) hτ
     have hΔ' : 0 < |Δ| * τ := mul_pos (abs_pos.2 hΔ) hτ
     have hp : 0 < min (1 / (|Δ| * τ)) (1 / (|δ| * τ)) := lt_min (by positivity) (by positivity)
-    obtain ⟨B, hB⟩ := exists_energies V hp (min_le_max (a := 1 / (|Δ| * τ)) (b := 1 / (|δ| * τ)))
+    obtain ⟨B, hB⟩ := exists_energies (V := V) hp
+      (min_le_max (a := 1 / (|Δ| * τ)) (b := 1 / (|δ| * τ)))
     obtain ⟨D, hD, hdecay⟩ := B.exists_near_le
     have hbound : ∀ {t : ℝ}, 0 < t → ∀ {y x : Wave V}, ‖y‖ ≤ ‖x‖ →
         ‖nearMap y‖ ≤ D * ((τ * t) ^ 2)⁻¹ * ‖x‖ →
@@ -838,12 +858,14 @@ omit [Nontrivial V] in
 lemma collision_free (τ t : ℝ) : (collision mU hc hU τ).free t = drift (τ * t) := rfl
 
 omit [Nontrivial V] in
+lemma collision_force (τ : ℝ) (ψ : Wave V) :
+    (collision mU hc hU τ).force ψ = potential mU hc hU ψ := Collision.ofForce_force _ _ _ _ _ _ _ ψ
+
+omit [Nontrivial V] in
 /-- **The force multiplies the wave by the potential.** -/
 theorem force_ae (τ : ℝ) (ψ : Wave V) :
     (collision mU hc hU τ).force ψ =ᵐ[volume] fun x => (U x : ℂ) * ψ x := by
-  have h : (collision mU hc hU τ).force ψ = potential mU hc hU ψ :=
-    Collision.ofForce_force _ _ _ _ _ _ _ ψ
-  rw [h]
+  rw [collision_force]
   exact times_ae _ _ ψ
 
 /-- A potential of any strength has all that the argument needs. -/

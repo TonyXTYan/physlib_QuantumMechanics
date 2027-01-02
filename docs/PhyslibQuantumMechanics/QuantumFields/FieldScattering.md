@@ -10,7 +10,8 @@ and after a collision. This file answers both for a weak force of short range be
 
 ## Key results
 
-* `hasDerivAt_state` : Schrödinger's equation for the wave function.
+* `hasDerivAt_state` : Schrödinger's equation for the wave function, and `hasDerivAt_state_of_free`
+  for any force between the two.
 * `field_scattering` : **every boson and fermion have a motion that solves the Schrödinger equation
   of the field, and they fly apart freely.**
 * `exists_kinetic_model` : the hypotheses on the modes and on the field can be met.
@@ -177,6 +178,51 @@ Definition:
 ```lean
 def state (τ₁ τ₂ : ℝ) (χ : ℝ → Pair V) (t : ℝ) : Pair V := pairFree u v τ₁ τ₂ t (χ t)
 ```
+
+### `PhyslibQuantumMechanics.QuantumFields.PairScattering.hasDerivAt_state_of_free`
+
+**Schrödinger's equation for two particles with any force between them**, tested against
+products
+of waves with finite kinetic energies.
+
+```lean
+theorem PhyslibQuantumMechanics.QuantumFields.PairScattering.hasDerivAt_state_of_free.{u_1, u_2, u_3}
+  {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [MeasurableSpace V] [BorelSpace V] {B : Type u_2} {F : Type u_3} [Countable F]
+  (u : HilbertBasis B ℂ ↥(PhyslibQuantumMechanics.Dynamics.FreeWaves.Wave V))
+  (v : HilbertBasis F ℂ ↥(PhyslibQuantumMechanics.Dynamics.FreeWaves.Wave V)) {τ₁ τ₂ : ℝ}
+  (h₁ : τ₁ ≠ 0) (h₂ : τ₂ ≠ 0) {f f' g g' : ↥(PhyslibQuantumMechanics.Dynamics.FreeWaves.Wave V)}
+  (hf : PhyslibQuantumMechanics.Dynamics.FreeWaves.IsKinetic τ₁ f f')
+  (hg : PhyslibQuantumMechanics.Dynamics.FreeWaves.IsKinetic τ₂ g g')
+  {C :
+    PhyslibQuantumMechanics.Dynamics.Collision
+      ↥(PhyslibQuantumMechanics.Dynamics.PairMotion.Pair V)}
+  (hC : C.free = PhyslibQuantumMechanics.Dynamics.PairMotion.pairFree u v τ₁ τ₂)
+  {χ : ℝ → ↥(PhyslibQuantumMechanics.Dynamics.PairMotion.Pair V)} (hχ : C.IsMotion χ) (t : ℝ) :
+  HasDerivAt
+    (fun s =>
+      inner ℂ (PhyslibQuantumMechanics.QuantumFields.product f g)
+        (PhyslibQuantumMechanics.QuantumFields.PairScattering.state u v τ₁ τ₂ χ s))
+    (-Complex.I *
+      inner ℂ
+        (PhyslibQuantumMechanics.QuantumFields.product f' g +
+            PhyslibQuantumMechanics.QuantumFields.product f g' +
+          C.force (PhyslibQuantumMechanics.QuantumFields.product f g))
+        (PhyslibQuantumMechanics.QuantumFields.PairScattering.state u v τ₁ τ₂ χ t))
+    t
+```
+
+Hypotheses:
+
+- `[FiniteDimensional ℝ V]`
+- `[BorelSpace V]`
+- `[Countable F]`
+- `h₁ : τ₁ ≠ 0`
+- `h₂ : τ₂ ≠ 0`
+- `hf : PhyslibQuantumMechanics.Dynamics.FreeWaves.IsKinetic τ₁ f f'`
+- `hg : PhyslibQuantumMechanics.Dynamics.FreeWaves.IsKinetic τ₂ g g'`
+- `hC : C.free = PhyslibQuantumMechanics.Dynamics.PairMotion.pairFree u v τ₁ τ₂`
+- `hχ : C.IsMotion χ`
 
 ### `PhyslibQuantumMechanics.QuantumFields.PairScattering.hasDerivAt_state`
 

@@ -23,7 +23,8 @@ the two species.
 * `pair_scattering` : **what comes in as two free particles goes out as two free particles.**
 * `pair_exists_add` : **every state is a bound pair and two particles that fly apart.**
 * `evolve_boundPair` : a bound pair moves as one free particle.
-* `field_scattering`, `field_exists_add` : **the same in the field theory**, where each motion solves
+* `field_scattering`, `field_exists_add` : **the same in the field theory**, where each motion
+  solves
   the Schrödinger equation of the field.
 
 ## Hypotheses

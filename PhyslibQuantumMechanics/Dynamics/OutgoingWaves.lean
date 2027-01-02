@@ -97,6 +97,7 @@ abbrev axis : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V := stdOrthonor
 omit [MeasurableSpace V] [BorelSpace V] in
 lemma expand (σ : V) : σ = ∑ j, ⟪axis V j, σ⟫_ℝ • axis V j := ((axis V).sum_repr' σ).symm
 
+omit [MeasurableSpace V] [BorelSpace V] in
 lemma norm_lineDeriv_le {σ : V} (hσ : ‖σ‖ = 1) (h : 𝓢(V, ℂ)) (x : V) :
     ‖(∂_{σ} h : 𝓢(V, ℂ)) x‖ ≤ ∑ j, ‖(∂_{axis V j} h : 𝓢(V, ℂ)) x‖ := by
   have h1 : (∂_{σ} h : 𝓢(V, ℂ)) x = ∑ j, ⟪axis V j, σ⟫_ℝ • (∂_{axis V j} h : 𝓢(V, ℂ)) x := by
@@ -111,6 +112,7 @@ lemma norm_lineDeriv_le {σ : V} (hσ : ‖σ‖ = 1) (h : 𝓢(V, ℂ)) (x : V)
   refine (norm_inner_le_norm _ _).trans_eq ?_
   rw [hσ, (axis V).norm_eq_one, one_mul]
 
+omit [MeasurableSpace V] [BorelSpace V] in
 lemma norm_lineDeriv₂_le {σ : V} (hσ : ‖σ‖ = 1) (h : 𝓢(V, ℂ)) (x : V) :
     ‖(∂_{σ} (∂_{σ} h : 𝓢(V, ℂ)) : 𝓢(V, ℂ)) x‖ ≤ ∑ i : _ × _,
       ‖(∂_{axis V i.1} (∂_{axis V i.2} h : 𝓢(V, ℂ)) : 𝓢(V, ℂ)) x‖ := by
@@ -174,6 +176,7 @@ def coord (j : Fin (Module.finrank ℝ V)) (v : 𝓢(V, ℂ)) : 𝓢(V, ℂ) :=
 lemma lineDeriv_fourier (j : Fin (Module.finrank ℝ V)) (v : 𝓢(V, ℂ)) :
     (∂_{axis V j} (𝓕 v) : 𝓢(V, ℂ)) = 𝓕 (coord j v) := lineDerivOp_fourier_eq v _
 
+omit [MeasurableSpace V] [BorelSpace V] in
 lemma norm_coord_le (j : Fin (Module.finrank ℝ V)) (v : 𝓢(V, ℂ)) (x : V) :
     ‖coord j v x‖ ≤ 2 * Real.pi * (‖x‖ * ‖v x‖) := by
   rw [coord, smul_apply, smulLeftCLM_apply_apply (coord_growth _), norm_smul, norm_smul]
@@ -184,7 +187,7 @@ lemma norm_coord_le (j : Fin (Module.finrank ℝ V)) (v : 𝓢(V, ℂ)) (x : V) 
   refine (norm_inner_le_norm _ _).trans_eq ?_
   rw [(axis V).norm_eq_one, mul_one]
 
-lemma size_le_of_norm_le {f u : 𝓢(V, ℂ)} {B : ℝ} (hB : 0 ≤ B) (h : ∀ x, ‖f x‖ ≤ B * ‖u x‖) :
+lemma size_le_of_norm_le {f u : 𝓢(V, ℂ)} {B : ℝ} (h : ∀ x, ‖f x‖ ≤ B * ‖u x‖) :
     size volume f ≤ ENNReal.ofReal (B ^ 2) * size volume u := by
   rw [size, size, ← lintegral_const_mul _ (u.continuous.measurable.eNorm.pow_const 2)]
   refine lintegral_mono fun x => ?_
@@ -216,11 +219,11 @@ lemma size_derivs (u : 𝓢(V, ℂ)) :
   have h0 : 0 ≤ twice := zero_le_one.trans one_le_twice
   refine ⟨?_, fun j => ?_, fun i j => ?_⟩
   · rw [size_fourier]
-    refine size_le_of_norm_le h0 fun x => ?_
+    refine size_le_of_norm_le fun x => ?_
     rw [norm_nearby]
     exact mul_le_mul_of_nonneg_right ((near_le_one x).trans one_le_twice) (norm_nonneg _)
   · rw [lineDeriv_fourier, size_fourier]
-    refine size_le_of_norm_le h0 fun x => (norm_coord_le j _ x).trans ?_
+    refine size_le_of_norm_le fun x => (norm_coord_le j _ x).trans ?_
     rw [norm_nearby, ← mul_assoc ‖x‖]
     have h1 : ‖x‖ * near x ≤ 1 := by
       rw [near_eq, ← div_eq_mul_inv, div_le_one (by positivity)]
@@ -231,7 +234,7 @@ lemma size_derivs (u : 𝓢(V, ℂ)) :
           · exact pi_le_twice
       _ = _ := by rw [one_mul]
   · rw [lineDeriv_fourier, lineDeriv_fourier, size_fourier]
-    refine size_le_of_norm_le h0 fun x => (norm_coord_le i _ x).trans ?_
+    refine size_le_of_norm_le fun x => (norm_coord_le i _ x).trans ?_
     have h1 := norm_coord_le j (nearby u) x
     rw [norm_nearby] at h1
     have h2 : ‖x‖ ^ 2 * near x ≤ 1 := by
@@ -320,6 +323,7 @@ lemma measurable_raySize_deriv (W : Window) (h : 𝓢(V, ℂ)) :
     Measurable fun σ : Direction V => raySize W (∂_{(σ : V)} h : 𝓢(V, ℂ)) σ :=
   (measurable_ray_deriv_sq W h).lintegral_prod_right'
 
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- The second derivative of a ray in the energy. -/
 lemma lintegral_second_le (W : Window) (h : 𝓢(V, ℂ)) (σ : V) :
     ∫⁻ E, ‖derivCLM ℝ ℂ (derivCLM ℝ ℂ (ray W h σ)) E‖ₑ ^ 2 ≤
@@ -348,7 +352,8 @@ lemma lintegral_second_le (W : Window) (h : 𝓢(V, ℂ)) (σ : V) :
 falls off like `1/a⁴` in the chance, so like `1/a²` in the wave. -/
 theorem exists_ray_tail [Nontrivial V] (W : Window) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ (u : 𝓢(V, ℂ)) {a : ℝ}, 0 < a →
-      ∫⁻ σ : Direction V, ∫⁻ s in {s | a ≤ |s|}, ‖𝓕 (ray W (𝓕 (nearby u) : 𝓢(V, ℂ)) (σ : V)) s‖ₑ ^ 2 ∂volume
+      ∫⁻ σ : Direction V, ∫⁻ s in {s | a ≤ |s|},
+          ‖𝓕 (ray W (𝓕 (nearby u) : 𝓢(V, ℂ)) (σ : V)) s‖ₑ ^ 2 ∂volume
         ∂directions V ≤ ENNReal.ofReal (C * (a ^ 4)⁻¹) * size volume u := by
   obtain ⟨K₁, hK₁, h₁⟩ := lintegral_ray_sum_le (V := V) W.slope.slope
   obtain ⟨K₂, hK₂, h₂⟩ := lintegral_ray_sum_le (V := V) W.slope.half
@@ -640,9 +645,10 @@ lemma adjoint_passing (x : Wave V) :
 /-! ### The free motion shifts the time -/
 
 omit [Nontrivial V] in
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 lemma pass_phase (θ : ℝ) (h : 𝓢(V, ℂ)) (z : Direction V × ℝ) :
     pass B.W (phaseSmooth θ h) z = pass B.W h (z.1, z.2 + θ / (2 * Real.pi)) := by
-  have hσ : ‖(z.1 : V)‖ = 1 := by simpa using z.1.2
+  have hσ : ‖(z.1 : V)‖ = 1 := by simp
   rw [pass, pass, fourier_coe, fourier_coe, Real.fourier_eq', Real.fourier_eq']
   refine integral_congr_ae (Eventually.of_forall fun E => ?_)
   simp only [RCLike.inner_apply, conj_trivial, ray_apply, phaseSmooth,
@@ -691,7 +697,8 @@ def during (T : Set ℝ) (hT : MeasurableSet T) : Passing V →L[ℂ] Passing V 
     fun z => by by_cases h : z.2 ∈ T <;> simp [h]
 
 lemma during_ae {T : Set ℝ} (hT : MeasurableSet T) (f : Passing V) :
-    during V T hT f =ᵐ[(directions V).prod volume] fun z => T.indicator (fun _ => (1 : ℂ)) z.2 * f z :=
+    during V T hT f =ᵐ[(directions V).prod volume] fun z =>
+      T.indicator (fun _ => (1 : ℂ)) z.2 * f z :=
   mult_ae _ _ f
 
 lemma norm_during_le {T : Set ℝ} (hT : MeasurableSet T) (f : Passing V) :
@@ -741,7 +748,8 @@ lemma tendsto_during_Ioi (f : Passing V) :
     Tendsto (fun a : ℝ => ‖during V (Ioi a) measurableSet_Ioi f‖) atTop (𝓝 0) := by
   have hf : Measurable fun z => ‖f z‖ₑ ^ 2 := (Lp.stronglyMeasurable f).measurable.eNorm.pow_const 2
   have h1 : Tendsto (fun a : ℝ => ∫⁻ z, (univ ×ˢ Ioi a).indicator (fun z => ‖f z‖ₑ ^ 2) z
-      ∂(directions V).prod volume) atTop (𝓝 (∫⁻ _ : Direction V × ℝ, 0 ∂(directions V).prod volume)) := by
+      ∂(directions V).prod volume) atTop
+        (𝓝 (∫⁻ _ : Direction V × ℝ, 0 ∂(directions V).prod volume)) := by
     refine tendsto_lintegral_filter_of_dominated_convergence (fun z => ‖f z‖ₑ ^ 2)
       (Eventually.of_forall fun a => hf.indicator (MeasurableSet.univ.prod measurableSet_Ioi))
       (Eventually.of_forall fun a => Eventually.of_forall fun z => indicator_le_self _ _ _) ?_
@@ -770,7 +778,8 @@ lemma tendsto_during_Iic (f : Passing V) :
     Tendsto (fun a : ℝ => ‖during V (Iic (-a)) measurableSet_Iic f‖) atTop (𝓝 0) := by
   have hf : Measurable fun z => ‖f z‖ₑ ^ 2 := (Lp.stronglyMeasurable f).measurable.eNorm.pow_const 2
   have h1 : Tendsto (fun a : ℝ => ∫⁻ z, (univ ×ˢ Iic (-a)).indicator (fun z => ‖f z‖ₑ ^ 2) z
-      ∂(directions V).prod volume) atTop (𝓝 (∫⁻ _ : Direction V × ℝ, 0 ∂(directions V).prod volume)) := by
+      ∂(directions V).prod volume) atTop
+        (𝓝 (∫⁻ _ : Direction V × ℝ, 0 ∂(directions V).prod volume)) := by
     refine tendsto_lintegral_filter_of_dominated_convergence (fun z => ‖f z‖ₑ ^ 2)
       (Eventually.of_forall fun a => hf.indicator (MeasurableSet.univ.prod measurableSet_Iic))
       (Eventually.of_forall fun a => Eventually.of_forall fun z => indicator_le_self _ _ _) ?_
@@ -855,7 +864,8 @@ theorem outgoing_add_incoming (x : Wave V) :
 /-- What a wave near the centre has at long times. -/
 lemma exists_tail : ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : 𝓢(V, ℂ)) {a : ℝ}, 0 < a → ∀ {T : Set ℝ}
     (hT : MeasurableSet T), (∀ s ∈ T, a ≤ |s|) →
-      ‖during V T hT (B.passing (𝓕 (nearMap (u.toLp 2))))‖ ≤ C * (a ^ 2)⁻¹ * ‖(u.toLp 2 : Wave V)‖ := by
+      ‖during V T hT (B.passing (𝓕 (nearMap (u.toLp 2))))‖ ≤
+        C * (a ^ 2)⁻¹ * ‖(u.toLp 2 : Wave V)‖ := by
   obtain ⟨C, hC, h⟩ := exists_ray_tail (V := V) B.W
   refine ⟨√C, Real.sqrt_nonneg _, fun u a ha T hT hTa => ?_⟩
   rw [nearMap_smooth, toLp_fourier_eq, passing_smooth]
@@ -883,7 +893,7 @@ lemma inner_nearMap (x y : Wave V) : ⟪nearMap x, y⟫_ℂ = ⟪x, nearMap y⟫
 /-- A part of a wave near the centre after the free motion. -/
 lemma norm_near_part_le {C a : ℝ} {T : Set ℝ} (hT : MeasurableSet T) {θ : ℝ}
     (h : ∀ u : 𝓢(V, ℂ), ‖during V T hT (B.passing (𝓕 (drift (-θ) (nearMap (u.toLp 2)))))‖ ≤
-      C * (a ^ 2)⁻¹ * ‖(u.toLp 2 : Wave V)‖) (hC : 0 ≤ C) (x : Wave V) :
+        C * (a ^ 2)⁻¹ * ‖(u.toLp 2 : Wave V)‖) (hC : 0 ≤ C) (x : Wave V) :
     ‖nearMap (drift θ (B.part T hT x))‖ ≤ C * (a ^ 2)⁻¹ * ‖x‖ := by
   have h0 : ∀ z y : Wave V, ⟪z, drift θ y⟫_ℂ = ⟪drift (-θ) z, y⟫_ℂ := fun z y => by
     have e2 : ∀ z : Wave V, drift 0 z = z := fun z => by

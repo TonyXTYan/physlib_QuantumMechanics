@@ -126,7 +126,8 @@ lemma sum_chance_le (hg : ∀ n, ‖g n‖ ≤ M) {ι : Type*} [Fintype ι] {e :
 lemma exists_limit {a : ℕ → ℂ} {R : ℝ} (ha : ∀ n, ‖a n‖ ≤ R) (𝒰 : Ultrafilter ℕ) :
     ∃ z, Tendsto a 𝒰 (𝓝 z) := by
   obtain ⟨z, -, hz⟩ := (isCompact_closedBall (0 : ℂ) R).ultrafilter_le_nhds (𝒰.map a)
-    (le_principal_iff.2 (Filter.mem_map.2 (Eventually.of_forall fun n => mem_closedBall_zero_iff.2 (ha n))))
+    (le_principal_iff.2 (Filter.mem_map.2 (Eventually.of_forall fun n => mem_closedBall_zero_iff.2
+    (ha n))))
   exact ⟨z, hz⟩
 
 /-- **The means have a limit `⟪x, C y⟫`**, for a bounded map `C`. -/

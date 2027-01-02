@@ -14,7 +14,8 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 A wave vector `ξ` has a direction `σ` and an energy `E = |ξ|²`. This file writes a wave as one
 function of the energy for each direction, and takes the Fourier transform in the energy. The new
-variable is a time: it says when a wave with this direction passes the centre. A wave that lives near
+variable is a time: it says when a wave with this direction passes the centre. A wave that lives
+near
 the centre passes it at about the time zero, so the transform falls off fast in the time.
 
 ## Key results
@@ -22,7 +23,8 @@ the centre passes it at about the time zero, so the transform falls off fast in 
 * `lintegral_rays` : integrals over space as integrals over directions and energies.
 * `Window`, `ray` : a smooth limit for the energy, and the wave in one direction.
 * `lintegral_ray`, `lintegral_ray_le` : the size of a wave from its rays.
-* `exists_ray_tail` : **the share of the time `|s| ≥ a` falls off like `1/a²`**, and it is bounded by
+* `exists_ray_tail` : **the share of the time `|s| ≥ a` falls off like `1/a²`**, and it is bounded
+  by
   the wave vectors' first two derivatives.
 
 ## Hypotheses
@@ -61,7 +63,8 @@ omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 lemma weight_eq {E : ℝ} (hE : 0 < E) (hd : 0 < Module.finrank ℝ V) :
     |1 / (2 * √E)| * √E ^ (Module.finrank ℝ V - 1) = weight V E := by
   have h1 : 0 < √E := Real.sqrt_pos.2 hE
-  rw [abs_of_pos (by positivity), weight, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hE.le,
+  rw [abs_of_pos (by positivity), weight, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
+      ← Real.rpow_mul hE.le,
     Nat.cast_sub hd, one_div, mul_inv, mul_assoc, ← Real.rpow_neg hE.le, ← Real.rpow_add hE]
   rw [inv_mul_eq_div]
   congr 2
@@ -88,8 +91,8 @@ theorem lintegral_rays [Nontrivial V] {g : V → ℝ≥0∞} (hg : Measurable g)
     refine hg.comp ?_
     exact (measurable_subtype_coe.comp measurable_snd).smul
       (measurable_subtype_coe.comp measurable_fst)
-  have h2 := (Measure.measurePreserving_homeomorphUnitSphereProd (volume : Measure V)).lintegral_comp
-    hmeas
+  have h2 := (Measure.measurePreserving_homeomorphUnitSphereProd
+    (volume : Measure V)).lintegral_comp hmeas
   rw [h1]
   have h3 : ∀ x : ({0}ᶜ : Set V), g (((homeomorphUnitSphereProd V x).2 : ℝ) •
       ((homeomorphUnitSphereProd V x).1 : V)) = g x := fun x => by
@@ -321,7 +324,8 @@ lemma lintegral_fourier (F : 𝓢(ℝ, ℂ)) : ∫⁻ s, ‖𝓕 F s‖ₑ ^ 2 =
     ← eLpNorm_sq F.continuous.aestronglyMeasurable]
   have h1 := norm_fourier_toL2_eq F
   rw [norm_toLp, norm_toLp] at h1
-  rw [(ENNReal.toReal_eq_toReal_iff' ((𝓕 F).eLpNorm_lt_top 2 volume).ne (F.eLpNorm_lt_top 2 volume).ne).1 h1]
+  rw [(ENNReal.toReal_eq_toReal_iff' ((𝓕 F).eLpNorm_lt_top 2 volume).ne
+    (F.eLpNorm_lt_top 2 volume).ne).1 h1]
 
 /-- A smooth function has little at long times. -/
 lemma lintegral_fourier_tail (F : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a) :

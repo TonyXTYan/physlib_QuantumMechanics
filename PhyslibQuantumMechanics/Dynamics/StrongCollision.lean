@@ -66,7 +66,8 @@ namespace Collision
 
 variable (C : Collision H)
 
-/-- **Parts of a wave that move out and in**, for a limited band of energies. The force has a limited
+/-- **Parts of a wave that move out and in**, for a limited band of energies. The force has a
+limited
 effect on the part `out` from now on, and on the part `inn` up to now. -/
 structure Band where
   /-- the part that moves out -/
@@ -439,7 +440,8 @@ lemma isBound_reverse {v : H} (h : C.reverse.IsBound v) : C.IsBound v := by
 
 /-- **A state with no bound part that never ends as a free motion is zero.** -/
 theorem IsSplit.eq_zero [TopologicalSpace.SeparableSpace H] (h : C.IsSplit) {ψ : H}
-    (hb : ∀ v, C.IsBound v → ⟪v, ψ⟫_ℂ = 0) (ho : ∀ φ, ⟪h.hasOutgoing.start φ, ψ⟫_ℂ = 0) : ψ = 0 := by
+    (hb : ∀ v, C.IsBound v → ⟪v, ψ⟫_ℂ = 0) (ho : ∀ φ, ⟪h.hasOutgoing.start φ, ψ⟫_ℂ = 0) :
+    ψ = 0 := by
   -- later and later times at which the state overlaps with nothing
   obtain ⟨n, hn, hw⟩ := WeakReturn.exists_weakly_null (C.evolve 1)
     (fun v c hv => C.orthogonal_step hb hv)
@@ -499,7 +501,8 @@ theorem IsSplit.eq_zero [TopologicalSpace.SeparableSpace H] (h : C.IsSplit) {ψ 
     refine squeeze_zero_norm (fun j => ?_) h5
     have h6 : ⟪h.hasOutgoing.start (B.out (x j)), x j⟫_ℂ = 0 := by
       have h7 := ho (C.free (-(n j : ℝ)) (B.out (x j)))
-      rw [← h.hasOutgoing.evolve_start, ← (C.evolve (n j)).inner_map_map, ← C.evolve_add, add_neg_cancel,
+      rw [← h.hasOutgoing.evolve_start, ← (C.evolve (n j)).inner_map_map, ← C.evolve_add,
+          add_neg_cancel,
         C.evolve_zero] at h7
       exact h7
     have e : ⟪B.out (x j), x j⟫_ℂ = -⟪h.hasOutgoing.start (B.out (x j)) - B.out (x j), x j⟫_ℂ := by
@@ -517,7 +520,8 @@ theorem IsSplit.eq_zero [TopologicalSpace.SeparableSpace H] (h : C.IsSplit) {ψ 
     have h7 := h5.add h6
     rw [add_zero] at h7
     refine squeeze_zero_norm (fun j => ?_) h7
-    have h8 : ⟪h.reverse.hasOutgoing.start (B.inn (x j)), x j⟫_ℂ = ⟪x j, B.inn (C.free (n j) z)⟫_ℂ := by
+    have h8 : ⟪h.reverse.hasOutgoing.start (B.inn (x j)), x j⟫_ℂ =
+        ⟪x j, B.inn (C.free (n j) z)⟫_ℂ := by
       have h9 := h.reverse.hasOutgoing.evolve_start (n j) (B.inn (x j))
       rw [evolve_reverse] at h9
       have h10 : ⟪h.reverse.hasOutgoing.start (B.inn (x j)), x j⟫_ℂ =
@@ -528,9 +532,11 @@ theorem IsSplit.eq_zero [TopologicalSpace.SeparableSpace H] (h : C.IsSplit) {ψ 
         rfl
       have h11 : ⟪h.reverse.hasOutgoing.start (C.free (-(n j : ℝ)) (B.inn (x j))), ψ⟫_ℂ =
           ⟪C.free (-(n j : ℝ)) (B.inn (x j)), z⟫_ℂ :=
-        (ContinuousLinearMap.adjoint_inner_right h.reverse.hasOutgoing.starts.toContinuousLinearMap _ ψ).symm
+        (ContinuousLinearMap.adjoint_inner_right h.reverse.hasOutgoing.starts.toContinuousLinearMap
+        _ ψ).symm
       rw [h10, h11, ← (C.free (n j)).inner_map_map, C.free_free_neg, B.inner_inn]
-    have e : ⟪B.inn (x j), x j⟫_ℂ = -⟪h.reverse.hasOutgoing.start (B.inn (x j)) - B.inn (x j), x j⟫_ℂ +
+    have e : ⟪B.inn (x j), x j⟫_ℂ =
+        -⟪h.reverse.hasOutgoing.start (B.inn (x j)) - B.inn (x j), x j⟫_ℂ +
         ⟪h.reverse.hasOutgoing.start (B.inn (x j)), x j⟫_ℂ := by rw [inner_sub_left]; ring
     rw [e, h8]
     refine (norm_add_le _ _).trans ?_
@@ -580,7 +586,8 @@ theorem IsSplit.exists_tendsto (h : C.IsSplit) {x : H}
   have hφ' : h.hasOutgoing.start φ = R.starProjection x := hφ
   have h3 : x - R.starProjection x = 0 := by
     refine h.eq_zero (fun v hv => ?_) fun φ' => (Submodule.mem_orthogonal _ _).1 h1 _ ⟨φ', rfl⟩
-    rw [inner_sub_right, hb v hv, ← hφ', h.orthogonal_of_tendsto (h.hasOutgoing.tendsto_start φ) hv, sub_zero]
+    rw [inner_sub_right, hb v hv, ← hφ',
+      h.orthogonal_of_tendsto (h.hasOutgoing.tendsto_start φ) hv, sub_zero]
   refine ⟨φ, ?_⟩
   rw [sub_eq_zero.1 h3, ← hφ']
   exact h.hasOutgoing.tendsto_start φ
@@ -620,10 +627,12 @@ theorem IsSplit.exists_scattering (h : C.IsSplit) : ∃ S : H ≃ₗᵢ[ℂ] H,
     rw [Function.comp_apply, path_reverse, neg_neg]
   choose S hS using fun φ => h.exists_tendsto fun v hv =>
     h.orthogonal_of_tendsto_atBot (hback φ) hv
-  have hst : ∀ φ, h.hasOutgoing.starts (S φ) = h.reverse.hasOutgoing.starts φ := fun φ => h.hasOutgoing.start_eq (hS φ)
+  have hst : ∀ φ, h.hasOutgoing.starts (S φ) = h.reverse.hasOutgoing.starts φ :=
+      fun φ => h.hasOutgoing.start_eq (hS φ)
   let S' : H →ₗᵢ[ℂ] H :=
     { toFun := S
-      map_add' := fun a b => h.hasOutgoing.starts.injective (by rw [map_add, hst, hst, hst, map_add])
+      map_add' := fun a b => h.hasOutgoing.starts.injective (by
+        rw [map_add, hst, hst, hst, map_add])
       map_smul' := fun c a => h.hasOutgoing.starts.injective (by
         rw [RingHom.id_apply, map_smul, hst, hst, map_smul])
       norm_map' := fun a => by
@@ -647,7 +656,8 @@ theorem IsSplit.exists_scattering (h : C.IsSplit) : ∃ S : H ≃ₗᵢ[ℂ] H,
       rw [← h2]
       exact hS φ
     · intro h1
-      have h2 : h.reverse.hasOutgoing.start φ = χ 0 := (hst φ).symm.trans (h.hasOutgoing.start_eq h1)
+      have h2 : h.reverse.hasOutgoing.start φ = χ 0 :=
+          (hst φ).symm.trans (h.hasOutgoing.start_eq h1)
       rw [← h2]
       exact hback φ
   exact ⟨LinearIsometryEquiv.ofSurjective S' hsurj,

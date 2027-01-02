@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-3222 theorems and 1096 definitions (with structures and instances) in
-246 files.
+3571 theorems and 1192 definitions (with structures and instances) in
+256 files.
 
 **How to find something**
 
@@ -52,6 +52,7 @@ they are out of date.
 
 `Dynamics/`
 
+- [A third particle that leaves a pair behind](PhyslibQuantumMechanics/Dynamics/AtomAndPair.md): `PhyslibQuantumMechanics.Dynamics.AtomAndPair`, 32 theorems, 9 definitions
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
 - [A two-outcome measurement on the whole Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggObservation.md): `PhyslibQuantumMechanics.Dynamics.BraggObservation`, 17 theorems, 9 definitions
 - [Changing the drive phase on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggPhase.md): `PhyslibQuantumMechanics.Dynamics.BraggPhase`, 5 theorems, 2 definitions
@@ -65,13 +66,15 @@ they are out of date.
 - [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
 - [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
 - [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
+- [A wave as a function of its direction and its energy](PhyslibQuantumMechanics/Dynamics/EnergyRays.md): `PhyslibQuantumMechanics.Dynamics.EnergyRays`, 20 theorems, 7 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
 - [A discrete state coupled to a band of constant spectral weight](PhyslibQuantumMechanics/Dynamics/FlatBand.md): `PhyslibQuantumMechanics.Dynamics.FlatBand`, 14 theorems, 6 definitions
 - [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
 - [Motions whose generators come close to each other](PhyslibQuantumMechanics/Dynamics/FlowLimit.md): `PhyslibQuantumMechanics.Dynamics.FlowLimit`, 3 theorems, 1 definition
-- [Particles that fly apart freely after a collision](PhyslibQuantumMechanics/Dynamics/FreeFlight.md): `PhyslibQuantumMechanics.Dynamics.FreeFlight`, 30 theorems, 7 definitions
+- [Particles that fly apart freely after a collision](PhyslibQuantumMechanics/Dynamics/FreeFlight.md): `PhyslibQuantumMechanics.Dynamics.FreeFlight`, 31 theorems, 7 definitions
 - [Free waves in space, and how fast they spread](PhyslibQuantumMechanics/Dynamics/FreeWaves.md): `PhyslibQuantumMechanics.Dynamics.FreeWaves`, 24 theorems, 6 definitions
+- [The full motion of a collision, its bound states, and its mean over time](PhyslibQuantumMechanics/Dynamics/FullMotion.md): `PhyslibQuantumMechanics.Dynamics.FullMotion`, 37 theorems, 7 definitions
 - [Fermi's golden rule for a continuum of final energies](PhyslibQuantumMechanics/Dynamics/GoldenRule.md): `PhyslibQuantumMechanics.Dynamics.GoldenRule`, 5 theorems, 1 definition
 - [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
 - [From a monochromatic electric field to the two driving phases of a Bragg pulse](PhyslibQuantumMechanics/Dynamics/HarmonicDrive.md): `PhyslibQuantumMechanics.Dynamics.HarmonicDrive`, 7 theorems, 8 definitions
@@ -88,10 +91,12 @@ they are out of date.
 - [Stability of open quantum dynamics](PhyslibQuantumMechanics/Dynamics/LindbladBounds.md): `PhyslibQuantumMechanics.Dynamics.LindbladBounds`, 6 theorems, 0 definitions
 - [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 6 theorems, 2 definitions
 - [Sensitivity to the Hamiltonian and jumps](PhyslibQuantumMechanics/Dynamics/LindbladPerturbation.md): `PhyslibQuantumMechanics.Dynamics.LindbladPerturbation`, 6 theorems, 1 definition
+- [Any number of particles with forces of any strength](PhyslibQuantumMechanics/Dynamics/ManyParticles.md): `PhyslibQuantumMechanics.Dynamics.ManyParticles`, 53 theorems, 19 definitions
 - [Time integration of a square Bragg mirror pulse](PhyslibQuantumMechanics/Dynamics/MirrorIntegration.md): `PhyslibQuantumMechanics.Dynamics.MirrorIntegration`, 5 theorems, 3 definitions
 - [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
 - [Comparing two finite Bragg ladders](PhyslibQuantumMechanics/Dynamics/NestedCutoff.md): `PhyslibQuantumMechanics.Dynamics.NestedCutoff`, 2 theorems, 0 definitions
 - [Cancellation in the first Dyson correction](PhyslibQuantumMechanics/Dynamics/OscillatoryRemainder.md): `PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder`, 12 theorems, 2 definitions
+- [Waves that move out and waves that move in](PhyslibQuantumMechanics/Dynamics/OutgoingWaves.md): `PhyslibQuantumMechanics.Dynamics.OutgoingWaves`, 69 theorems, 22 definitions
 - [Two particles with a point contact, with their centre of mass](PhyslibQuantumMechanics/Dynamics/PairContact.md): `PhyslibQuantumMechanics.Dynamics.PairContact`, 24 theorems, 6 definitions
 - [A force between two particles acts only on their relative position](PhyslibQuantumMechanics/Dynamics/PairForce.md): `PhyslibQuantumMechanics.Dynamics.PairForce`, 12 theorems, 4 definitions
 - [The free motion of two particles is that of their centre of mass and of their relative position](PhyslibQuantumMechanics/Dynamics/PairMotion.md): `PhyslibQuantumMechanics.Dynamics.PairMotion`, 22 theorems, 12 definitions
@@ -111,6 +116,9 @@ they are out of date.
 - [A Dyson estimate from a bounded interval of energy shifts](PhyslibQuantumMechanics/Dynamics/SpectralWindow.md): `PhyslibQuantumMechanics.Dynamics.SpectralWindow`, 2 theorems, 0 definitions
 - [Spin precession and the rotating frame](PhyslibQuantumMechanics/Dynamics/SpinPrecession.md): `PhyslibQuantumMechanics.Dynamics.SpinPrecession`, 24 theorems, 5 definitions
 - [Stability of Schrödinger evolution](PhyslibQuantumMechanics/Dynamics/Stability.md): `PhyslibQuantumMechanics.Dynamics.Stability`, 7 theorems, 0 definitions
+- [After a collision, whatever isn't bound flies apart](PhyslibQuantumMechanics/Dynamics/StrongCollision.md): `PhyslibQuantumMechanics.Dynamics.StrongCollision`, 30 theorems, 9 definitions
+- [A strong force in every copy of a space](PhyslibQuantumMechanics/Dynamics/StrongCopies.md): `PhyslibQuantumMechanics.Dynamics.StrongCopies`, 13 theorems, 5 definitions
+- [Two atoms with a strong force are bound or fly apart](PhyslibQuantumMechanics/Dynamics/StrongForce.md): `PhyslibQuantumMechanics.Dynamics.StrongForce`, 56 theorems, 12 definitions
 - [Finite observation time at a square-root threshold](PhyslibQuantumMechanics/Dynamics/ThresholdRate.md): `PhyslibQuantumMechanics.Dynamics.ThresholdRate`, 4 theorems, 1 definition
 - [A linear equation of motion whose generator changes in time](PhyslibQuantumMechanics/Dynamics/TimeDependent.md): `PhyslibQuantumMechanics.Dynamics.TimeDependent`, 4 theorems, 0 definitions
 - [Time evolution for a bounded Hamiltonian](PhyslibQuantumMechanics/Dynamics/TimeEvolution.md): `PhyslibQuantumMechanics.Dynamics.TimeEvolution`, 23 theorems, 4 definitions
@@ -120,6 +128,7 @@ they are out of date.
 - [A unitary flow from the inverse of its generator](PhyslibQuantumMechanics/Dynamics/UnitaryFlow.md): `PhyslibQuantumMechanics.Dynamics.UnitaryFlow`, 22 theorems, 3 definitions
 - [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
 - [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions
+- [A state with no bound part leaves every other state again and again](PhyslibQuantumMechanics/Dynamics/WeakReturn.md): `PhyslibQuantumMechanics.Dynamics.WeakReturn`, 25 theorems, 3 definitions
 
 `Foundations/`
 
@@ -270,7 +279,7 @@ they are out of date.
 - [A contact interaction in a cubic box](PhyslibQuantumMechanics/QuantumFields/ContactBox.md): `PhyslibQuantumMechanics.QuantumFields.ContactBox`, 11 theorems, 4 definitions
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [A point contact in the field theory of a boson and a fermion](PhyslibQuantumMechanics/QuantumFields/FieldContact.md): `PhyslibQuantumMechanics.QuantumFields.FieldContact`, 1 theorem, 0 definitions
-- [Scattering in the field theory of a boson and a fermion](PhyslibQuantumMechanics/QuantumFields/FieldScattering.md): `PhyslibQuantumMechanics.QuantumFields.FieldScattering`, 11 theorems, 2 definitions
+- [Scattering in the field theory of a boson and a fermion](PhyslibQuantumMechanics/QuantumFields/FieldScattering.md): `PhyslibQuantumMechanics.QuantumFields.FieldScattering`, 12 theorems, 2 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
 - [One boson and one fermion fly apart after a collision](PhyslibQuantumMechanics/QuantumFields/PairScattering.md): `PhyslibQuantumMechanics.QuantumFields.PairScattering`, 13 theorems, 3 definitions
 - [One boson and one fermion, with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/PairSector.md): `PhyslibQuantumMechanics.QuantumFields.PairSector`, 29 theorems, 9 definitions
@@ -286,6 +295,7 @@ they are out of date.
 - [Light cones for particles of spin ½](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinorCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinorCausality`, 26 theorems, 12 definitions
 - [Fields with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/SmearedFields.md): `PhyslibQuantumMechanics.QuantumFields.SmearedFields`, 15 theorems, 7 definitions
 - [Non-relativistic fields aren't local](PhyslibQuantumMechanics/QuantumFields/Spreading.md): `PhyslibQuantumMechanics.QuantumFields.Spreading`, 18 theorems, 3 definitions
+- [A boson and a fermion with a force of any strength](PhyslibQuantumMechanics/QuantumFields/StrongPair.md): `PhyslibQuantumMechanics.QuantumFields.StrongPair`, 12 theorems, 3 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
 `ReferenceFrames/`

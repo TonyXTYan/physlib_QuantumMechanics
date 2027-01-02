@@ -97,7 +97,8 @@ variable (W : Force V)
 /-- The state of two colliding particles at the time `t`, in a motion `χ`. -/
 def state (τ₁ τ₂ : ℝ) (χ : ℝ → Pair V) (t : ℝ) : Pair V := pairFree u v τ₁ τ₂ t (χ t)
 
-/-- **Schrödinger's equation for two particles with any force between them**, tested against products
+/-- **Schrödinger's equation for two particles with any force between them**, tested against
+products
 of waves with finite kinetic energies. -/
 theorem hasDerivAt_state_of_free {τ₁ τ₂ : ℝ} (h₁ : τ₁ ≠ 0) (h₂ : τ₂ ≠ 0) {f f' g g' : Wave V}
     (hf : IsKinetic τ₁ f f') (hg : IsKinetic τ₂ g g') {C : Collision (Pair V)}

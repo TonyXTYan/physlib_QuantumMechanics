@@ -202,10 +202,12 @@ theorem exists_add [TopologicalSpace.SeparableSpace H] (h : C.IsSplit) (x : K) :
       obtain ⟨φ, hφ⟩ := h.exists_tendsto_atBot (x := rest C f) fun v hv => inner_rest f hv
       refine ⟨φ, h.reverse.hasOutgoing.start_eq ?_, hφ⟩
       exact (hφ.comp tendsto_neg_atTop_atBot).congr fun t => (path_reverse _ t).symm
-  obtain ⟨φ', hφ'⟩ := exists_tendsto_path S hG hf hF h1 (l := atTop) h.hasOutgoing.starts fun f => by
+  obtain ⟨φ', hφ'⟩ := exists_tendsto_path S hG hf hF h1 (l := atTop)
+      h.hasOutgoing.starts fun f => by
       obtain ⟨φ, hφ⟩ := h.exists_tendsto (x := rest C f) fun v hv => inner_rest f hv
       exact ⟨φ, h.hasOutgoing.start_eq hφ, hφ⟩
-  exact ⟨_, _, φ, φ', (add_sub_cancel _ x).symm, h2, (Submodule.mem_orthogonal _ _).1 h1 _ h2, hφ, hφ'⟩
+  exact ⟨_, _, φ, φ', (add_sub_cancel _ x).symm, h2, (Submodule.mem_orthogonal _ _).1 h1 _ h2, hφ,
+      hφ'⟩
 
 /-- **A state that is bound in a copy moves as the copy does**, and turns its phase. -/
 theorem evolve_bound {v : H} {E : ℝ} (hv : ∀ t, C.evolve t v = cexp (-(E * t : ℝ) * I) • v)
