@@ -190,6 +190,7 @@ import PhyslibQuantumMechanics.Operators.Commutators
 import PhyslibQuantumMechanics.Operators.ProjectionBound
 import PhyslibQuantumMechanics.QuantumFields.ContactCoupling
 import PhyslibQuantumMechanics.QuantumFields.Fields
+import PhyslibQuantumMechanics.QuantumFields.RelativisticField
 import PhyslibQuantumMechanics.QuantumFields.TwoBodySector
 import PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence
 import PhyslibQuantumMechanics.ReferenceFrames.FrameChange
