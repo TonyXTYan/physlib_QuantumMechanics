@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2712 theorems and 956 definitions (with structures and instances) in
-216 files.
+2731 theorems and 964 definitions (with structures and instances) in
+218 files.
 
 **How to find something**
 
@@ -250,8 +250,10 @@ they are out of date.
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
 - [Measurements outside each other's light cones don't disturb each other](PhyslibQuantumMechanics/QuantumFields/RelativisticCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticCausality`, 12 theorems, 3 definitions
+- [A condensate and a cloud of fermions collide, with relativistic atoms](PhyslibQuantumMechanics/QuantumFields/RelativisticClouds.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticClouds`, 11 theorems, 5 definitions
 - [A slow relativistic particle follows Schrödinger's equation](PhyslibQuantumMechanics/QuantumFields/RelativisticEnergy.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticEnergy`, 10 theorems, 1 definition
 - [A free relativistic field in a box, and why it needs both of its halves](PhyslibQuantumMechanics/QuantumFields/RelativisticField.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticField`, 10 theorems, 5 definitions
+- [Repeated collisions of two relativistic particles in a box](PhyslibQuantumMechanics/QuantumFields/RelativisticRepeated.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRepeated`, 8 theorems, 3 definitions
 - [A free relativistic field of spin ½ on a lattice, and why it needs antiparticles](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinor.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor`, 13 theorems, 6 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
