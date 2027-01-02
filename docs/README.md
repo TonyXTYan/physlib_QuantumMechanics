@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2786 theorems and 975 definitions (with structures and instances) in
-222 files.
+2856 theorems and 996 definitions (with structures and instances) in
+226 files.
 
 **How to find something**
 
@@ -256,12 +256,16 @@ they are out of date.
 - [A contact interaction in a cubic box](PhyslibQuantumMechanics/QuantumFields/ContactBox.md): `PhyslibQuantumMechanics.QuantumFields.ContactBox`, 11 theorems, 4 definitions
 - [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
+- [One boson and one fermion, with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/PairSector.md): `PhyslibQuantumMechanics.QuantumFields.PairSector`, 29 theorems, 9 definitions
+- [A basis for functions of two positions](PhyslibQuantumMechanics/QuantumFields/ProductBasis.md): `PhyslibQuantumMechanics.QuantumFields.ProductBasis`, 8 theorems, 2 definitions
 - [Measurements outside each other's light cones don't disturb each other](PhyslibQuantumMechanics/QuantumFields/RelativisticCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticCausality`, 12 theorems, 3 definitions
 - [A condensate and a cloud of fermions collide, with relativistic atoms](PhyslibQuantumMechanics/QuantumFields/RelativisticClouds.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticClouds`, 11 theorems, 5 definitions
 - [A slow relativistic particle follows Schrödinger's equation](PhyslibQuantumMechanics/QuantumFields/RelativisticEnergy.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticEnergy`, 10 theorems, 1 definition
 - [A free relativistic field in a box, and why it needs both of its halves](PhyslibQuantumMechanics/QuantumFields/RelativisticField.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticField`, 10 theorems, 5 definitions
 - [Repeated collisions of two relativistic particles in a box](PhyslibQuantumMechanics/QuantumFields/RelativisticRepeated.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRepeated`, 8 theorems, 3 definitions
 - [A free relativistic field of spin ½ on a lattice, and why it needs antiparticles](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinor.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor`, 13 theorems, 6 definitions
+- [Fields with infinitely many modes](PhyslibQuantumMechanics/QuantumFields/SmearedFields.md): `PhyslibQuantumMechanics.QuantumFields.SmearedFields`, 15 theorems, 7 definitions
+- [Non-relativistic fields aren't local](PhyslibQuantumMechanics/QuantumFields/Spreading.md): `PhyslibQuantumMechanics.QuantumFields.Spreading`, 18 theorems, 3 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
 `ReferenceFrames/`
