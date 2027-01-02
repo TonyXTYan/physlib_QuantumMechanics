@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2819 theorems and 982 definitions (with structures and instances) in
-224 files.
+2845 theorems and 994 definitions (with structures and instances) in
+225 files.
 
 **How to find something**
 
@@ -264,6 +264,7 @@ they are out of date.
 - [The effective range of two relativistic particles that meet at a point](PhyslibQuantumMechanics/QuantumFields/RelativisticRange.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRange`, 25 theorems, 6 definitions
 - [Repeated collisions of two relativistic particles in a box](PhyslibQuantumMechanics/QuantumFields/RelativisticRepeated.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticRepeated`, 8 theorems, 3 definitions
 - [A free relativistic field of spin ½ on a lattice, and why it needs antiparticles](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinor.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinor`, 13 theorems, 6 definitions
+- [Light cones for particles of spin ½](PhyslibQuantumMechanics/QuantumFields/RelativisticSpinorCausality.md): `PhyslibQuantumMechanics.QuantumFields.RelativisticSpinorCausality`, 26 theorems, 12 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
 `ReferenceFrames/`
