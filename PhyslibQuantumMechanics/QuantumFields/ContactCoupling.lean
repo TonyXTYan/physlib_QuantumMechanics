@@ -41,8 +41,8 @@ energy is `T` at `z = 0`, not `g`. This file shows what that does to the theory.
 
 The mode energies are positive, so the mode at rest is left out of the sums. The cut-offs are finite
 sets of modes that grow to contain every mode. The divergence of `∑ 1/e i` and the convergence of
-`∑ 1/(e i)²` are assumptions. They are expected for the kinetic energies in a cubic box in three
-dimensions, which is not proved here. The volume of the box is included in `g`.
+`∑ 1/(e i)²` are assumptions here. `ContactBox` proves them for the kinetic energies in a cubic box
+in three dimensions. The volume of the box is included in `g`.
 -/
 
 namespace PhyslibQuantumMechanics.QuantumFields.Contact
@@ -142,8 +142,8 @@ theorem tendsto_bare (hd : Tendsto (fun s : Finset ι => ∑ i ∈ s, (e i)⁻¹
   exact inv_lt_zero.2 hs
 
 /-- **A limit without a cut-off.** With the low-energy amplitude `G` held fixed, the amplitude at
-energy `z` tends to a value that depends on `G` and on no cut-off. In Lean `0⁻¹ = 0`, so `G = 0` stands for an infinite amplitude at
-rest, not for no scattering. -/
+energy `z` tends to a value that depends on `G` and on no cut-off. In Lean `0⁻¹ = 0`,
+so `G = 0` stands for an infinite amplitude at rest, not for no scattering. -/
 theorem tendsto_amplitude {z : ℂ} (he : ∀ i, 0 < e i) (hz : ∀ i, z ≠ e i)
     (hs : Summable fun i => ((e i)⁻¹) ^ 2) {G : ℝ}
     (hd : Tendsto (fun s : Finset ι => ∑ i ∈ s, (e i)⁻¹) atTop atTop)
