@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2937 theorems and 1019 definitions (with structures and instances) in
-229 files.
+3015 theorems and 1033 definitions (with structures and instances) in
+234 files.
 
 **How to find something**
 
@@ -58,6 +58,9 @@ they are out of date.
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
 - [A Bragg splitter with errors in strength, phase and detuning](PhyslibQuantumMechanics/Dynamics/BraggSplitter.md): `PhyslibQuantumMechanics.Dynamics.BraggSplitter`, 8 theorems, 0 definitions
 - [Interference between free modes in the Dyson remainder](PhyslibQuantumMechanics/Dynamics/CoherentRemainder.md): `PhyslibQuantumMechanics.Dynamics.CoherentRemainder`, 6 theorems, 0 definitions
+- [A point contact as the limit of contacts with a cut-off](PhyslibQuantumMechanics/Dynamics/ContactCutoff.md): `PhyslibQuantumMechanics.Dynamics.ContactCutoff`, 15 theorems, 4 definitions
+- [Two atoms that act on each other only where they touch](PhyslibQuantumMechanics/Dynamics/ContactForce.md): `PhyslibQuantumMechanics.Dynamics.ContactForce`, 23 theorems, 4 definitions
+- [Sums over all momenta for a point contact in three dimensions](PhyslibQuantumMechanics/Dynamics/ContactIntegrals.md): `PhyslibQuantumMechanics.Dynamics.ContactIntegrals`, 15 theorems, 2 definitions
 - [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
 - [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
 - [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
@@ -65,6 +68,7 @@ they are out of date.
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
 - [A discrete state coupled to a band of constant spectral weight](PhyslibQuantumMechanics/Dynamics/FlatBand.md): `PhyslibQuantumMechanics.Dynamics.FlatBand`, 14 theorems, 6 definitions
 - [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
+- [Motions whose generators come close to each other](PhyslibQuantumMechanics/Dynamics/FlowLimit.md): `PhyslibQuantumMechanics.Dynamics.FlowLimit`, 3 theorems, 1 definition
 - [Particles that fly apart freely after a collision](PhyslibQuantumMechanics/Dynamics/FreeFlight.md): `PhyslibQuantumMechanics.Dynamics.FreeFlight`, 30 theorems, 7 definitions
 - [Free waves in space, and how fast they spread](PhyslibQuantumMechanics/Dynamics/FreeWaves.md): `PhyslibQuantumMechanics.Dynamics.FreeWaves`, 24 theorems, 6 definitions
 - [Fermi's golden rule for a continuum of final energies](PhyslibQuantumMechanics/Dynamics/GoldenRule.md): `PhyslibQuantumMechanics.Dynamics.GoldenRule`, 5 theorems, 1 definition
@@ -107,6 +111,7 @@ they are out of date.
 - [Time evolution for a bounded Hamiltonian](PhyslibQuantumMechanics/Dynamics/TimeEvolution.md): `PhyslibQuantumMechanics.Dynamics.TimeEvolution`, 23 theorems, 4 definitions
 - [Transition probabilities under a constant perturbation](PhyslibQuantumMechanics/Dynamics/Transitions.md): `PhyslibQuantumMechanics.Dynamics.Transitions`, 14 theorems, 3 definitions
 - [The two-photon coupling of a Bragg pulse from two laser beams and an excited state](PhyslibQuantumMechanics/Dynamics/TwoBeams.md): `PhyslibQuantumMechanics.Dynamics.TwoBeams`, 13 theorems, 6 definitions
+- [A unitary flow from the inverse of its generator](PhyslibQuantumMechanics/Dynamics/UnitaryFlow.md): `PhyslibQuantumMechanics.Dynamics.UnitaryFlow`, 22 theorems, 3 definitions
 - [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
 - [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions
 
