@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2625 theorems and 925 definitions (with structures and instances) in
-208 files.
+2642 theorems and 933 definitions (with structures and instances) in
+210 files.
 
 **How to find something**
 
@@ -243,6 +243,11 @@ they are out of date.
 - [Angular momentum from its commutators](PhyslibQuantumMechanics/Operators/AngularMomentum.md): `PhyslibQuantumMechanics.Operators.AngularMomentum`, 26 theorems, 4 definitions
 - [Commutators and shared eigenstates](PhyslibQuantumMechanics/Operators/Commutators.md): `PhyslibQuantumMechanics.Operators.Commutators`, 12 theorems, 3 definitions
 - [Summing a bound over an energy basis](PhyslibQuantumMechanics/Operators/ProjectionBound.md): `PhyslibQuantumMechanics.Operators.ProjectionBound`, 1 theorem, 0 definitions
+
+`QuantumFields/`
+
+- [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
+- [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
 `ReferenceFrames/`
 

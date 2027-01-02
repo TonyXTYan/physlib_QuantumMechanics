@@ -188,6 +188,8 @@ import PhyslibQuantumMechanics.OneDimension.Uncertainty
 import PhyslibQuantumMechanics.Operators.AngularMomentum
 import PhyslibQuantumMechanics.Operators.Commutators
 import PhyslibQuantumMechanics.Operators.ProjectionBound
+import PhyslibQuantumMechanics.QuantumFields.Fields
+import PhyslibQuantumMechanics.QuantumFields.TwoBodySector
 import PhyslibQuantumMechanics.ReferenceFrames.EntanglementCoherence
 import PhyslibQuantumMechanics.ReferenceFrames.FrameChange
 import PhyslibQuantumMechanics.ReferenceFrames.FrameEntanglement
