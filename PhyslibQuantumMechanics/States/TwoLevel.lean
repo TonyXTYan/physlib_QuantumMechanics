@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.Matrix.Hermitian
 ## Overview
 
 Every Hermitian 2×2 matrix is `ε + d·σ` with one real number `ε` and one real vector `d`, so its
-energies are `ε ± |d|`. This file gives that decomposition, the eigenvectors of a real two-level
+energies are `ε ± |d|`. This file gives that decomposition, the eigenvalue equations for two columns of a real two-level
 matrix, and small facts on Hermitian and unitary matrices.
 
 ## Key results
@@ -20,7 +20,8 @@ matrix, and small facts on Hermitian and unitary matrices.
 * `exists_unique_axis` : the numbers `ε`, `d` exist and are unique.
 * `eigenvalue_iff` : the energies are exactly `ε + |d|` and `ε - |d|`.
 * `real_mulVec_upper`, `real_mulVec_lower` : for `((E₀+δ, g), (g, E₀-δ))` with
-  `W² = δ² + g²` the columns `(g, W-δ)` and `(W-δ, -g)` have energies `E₀ ± W`.
+  `W² = δ² + g²` the columns `(g, W-δ)` and `(W-δ, -g)` satisfy the equations for `E₀ ± W`. They are eigenvectors when
+  `g ≠ 0` or `W ≠ δ`. Otherwise both vanish.
 * `eigenvalue_of_hermitian_unitary` : a matrix that is Hermitian and unitary has only the
   eigenvalues `1` and `-1`.
 * `complex_mean_of_real_eigenvalues` : real eigenvalues do not make the averages real.
@@ -124,7 +125,7 @@ lemma realHam_eq (E₀ δ g : ℝ) : realHam E₀ δ g = shifted E₀ g 0 δ := 
   rw [shifted_eq, realHam]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- The column `(g, W-δ)` has energy `E₀ + W`. -/
+/-- The column `(g, W-δ)` satisfies the equation for `E₀ + W` and is an eigenvector if nonzero. -/
 theorem real_mulVec_upper {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2) (E₀ : ℝ) :
     realHam E₀ δ g *ᵥ ![(g : ℂ), ((W - δ : ℝ) : ℂ)] =
       ((E₀ + W : ℝ) : ℂ) • ![(g : ℂ), ((W - δ : ℝ) : ℂ)] := by
@@ -134,7 +135,7 @@ theorem real_mulVec_upper {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2) (E₀ : �
   · ring
   · linear_combination -hW'
 
-/-- The column `(W-δ, -g)` has energy `E₀ - W`. -/
+/-- The column `(W-δ, -g)` satisfies the equation for `E₀ - W` and is an eigenvector if nonzero. -/
 theorem real_mulVec_lower {δ g W : ℝ} (hW : W ^ 2 = δ ^ 2 + g ^ 2) (E₀ : ℝ) :
     realHam E₀ δ g *ᵥ ![((W - δ : ℝ) : ℂ), -(g : ℂ)] =
       ((E₀ - W : ℝ) : ℂ) • ![((W - δ : ℝ) : ℂ), -(g : ℂ)] := by

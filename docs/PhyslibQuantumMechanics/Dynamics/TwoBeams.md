@@ -22,7 +22,7 @@ and with the light shift `(Ω₁² + Ω₂²)/(4D)`, which is the same for both 
 * `LambdaAtom` : the equations of motion of the five amplitudes in the light.
 * `LambdaAtom.excitedAtom` : they are those of `ExcitedState`.
 * `LambdaAtom.norm_sub_pulse_le` : **the ground state after the time `t` is `pulse (Ω₁Ω₂/2D)` applied to the start**, up to the phases of free flight and the light shift, with an error of
-  the order `1/D` for a given two-photon coupling. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
+  order `1/|D|` for bounded `t, ν, Γ` and `w = O(√|D|)`. Fixing the product `Ω₁Ω₂/(2D)` alone is insufficient. With spontaneous emission at the rate `Γ` the error is larger by `(w/D)² Γt/2`, where `w = (|Ω₁| + |Ω₂|)/2`.
 
 ## Hypotheses
 
@@ -302,26 +302,26 @@ Hypotheses:
 ### `PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le`
 
 **The pulse of `BraggPulse` from the light.** After the time `t` the ground state is the pulse with the two-photon coupling `Ω₁Ω₂/(2D)`, the phase `φ₁ - φ₂` and the detuning `ω₁ - ω₂ - (E 1 - E 0)`, applied to the start.
-Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For a given `Ω₁Ω₂/(2D)` the error falls as `1/D`. The
-part with `Γ` is from spontaneous emission.
+Each amplitude also has the phase of its energy and of the light shift `(Ω₁² + Ω₂²)/(4D)`. For bounded `ν, Γ, t` and both beam strengths at most a constant times `√|D|`, the relative bound is
+`O(1/|D|)`. The part with `Γ` is from spontaneous emission.
 
 ```lean
 theorem PhyslibQuantumMechanics.Bragg.LambdaAtom.norm_sub_pulse_le {Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ : ℝ} {E : Fin 2 → ℝ}
   {F : Fin 3 → ℝ} {T : ℝ} {c : Fin 2 → ℝ → ℂ} {x : Fin 3 → ℝ → ℂ}
   (h : PhyslibQuantumMechanics.Bragg.LambdaAtom Γ Ω₁ Ω₂ φ₁ φ₂ ω₁ ω₂ E F T c x) (hΩ₁ : Ω₁ ≠ 0)
-  (hΩ₂ : Ω₂ ≠ 0) {D ν w s δ : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν)
+  (hΩ₂ : Ω₂ ≠ 0) {D ν w s «δ» : ℝ} (hD : D ≠ 0) (h0 : |D + F 0 - E 0 - ω₁| ≤ ν)
   (h1 : |D + F 0 - E 1 - ω₂| ≤ ν) (h2 : |D + F 1 - E 0 - ω₂| ≤ ν) (h3 : |D + F 2 - E 1 - ω₁| ≤ ν)
   {t : ℝ} (ht : t ∈ Set.Icc 0 T) (hw : w = (|Ω₁| + |Ω₂|) / 2) (hs : s = (ν + w ^ 2 / |D|) * t)
-  (hδ : δ = ω₁ - ω₂ - (E 1 - E 0)) {q : PhyslibQuantumMechanics.Rabi.State}
+  (hδ : «δ» = ω₁ - ω₂ - (E 1 - E 0)) {q : PhyslibQuantumMechanics.Rabi.State}
   (hq :
     q =
-      (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t).mulVec
+      (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) «δ» (φ₁ - φ₂) t).mulVec
         ![c 0 0, c 1 0]) :
   ‖!₂[c 0 t -
-          PhyslibQuantumMechanics.Bragg.ph (-((E 0 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) - δ / 2) * t)) *
+          PhyslibQuantumMechanics.Bragg.ph (-((E 0 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) - «δ» / 2) * t)) *
             q 0,
         c 1 t -
-          PhyslibQuantumMechanics.Bragg.ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + δ / 2) * t)) *
+          PhyslibQuantumMechanics.Bragg.ph (-((E 1 + (Ω₁ ^ 2 + Ω₂ ^ 2) / (4 * D) + «δ» / 2) * t)) *
             q 1]‖ ≤
     (w / |D|) ^ 2 * ((1 + s) * (2 + s) + Γ * t / 2) * ‖!₂[c 0 0, c 1 0]‖
 ```
@@ -339,5 +339,5 @@ Hypotheses:
 - `ht : t ∈ Set.Icc 0 T`
 - `hw : w = (|Ω₁| + |Ω₂|) / 2`
 - `hs : s = (ν + w ^ 2 / |D|) * t`
-- `hδ : δ = ω₁ - ω₂ - (E 1 - E 0)`
-- `hq : q = (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) δ (φ₁ - φ₂) t).mulVec ![c 0 0, c 1 0]`
+- `hδ : «δ» = ω₁ - ω₂ - (E 1 - E 0)`
+- `hq : q = (PhyslibQuantumMechanics.Bragg.pulse (Ω₁ * Ω₂ / (2 * D)) «δ» (φ₁ - φ₂) t).mulVec ![c 0 0, c 1 0]`

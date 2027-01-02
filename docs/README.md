@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1237 theorems and 280 definitions (with structures and instances) in
-50 files.
+1698 theorems and 412 definitions (with structures and instances) in
+114 files.
 
 **How to find something**
 
@@ -33,20 +33,77 @@ they are out of date.
 
 **Files**
 
+`AtomicPhysics/`
+
+- [Calibration errors in a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/Calibration.md): `PhyslibQuantumMechanics.AtomicPhysics.Calibration`, 4 theorems, 1 definition
+- [From spontaneous emission to the optical Bloch equations](PhyslibQuantumMechanics/AtomicPhysics/DrivenAtom.md): `PhyslibQuantumMechanics.AtomicPhysics.DrivenAtom`, 21 theorems, 12 definitions
+- [Relaxation of a driven two-level atom](PhyslibQuantumMechanics/AtomicPhysics/OpticalBloch.md): `PhyslibQuantumMechanics.AtomicPhysics.OpticalBloch`, 10 theorems, 7 definitions
+- [Rabi flopping as the zero-linewidth limit](PhyslibQuantumMechanics/AtomicPhysics/RabiLimit.md): `PhyslibQuantumMechanics.AtomicPhysics.RabiLimit`, 2 theorems, 0 definitions
+- [A driven transition with shelving and repumping](PhyslibQuantumMechanics/AtomicPhysics/Shelving.md): `PhyslibQuantumMechanics.AtomicPhysics.Shelving`, 8 theorems, 5 definitions
+- [The driven block of a shelved atom](PhyslibQuantumMechanics/AtomicPhysics/ShelvingBlocks.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingBlocks`, 6 theorems, 2 definitions
+- [Matching the brightness of a shelved emitter](PhyslibQuantumMechanics/AtomicPhysics/ShelvingRates.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingRates`, 6 theorems, 2 definitions
+- [Accuracy of a single exponential for shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingRelaxation.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingRelaxation`, 4 theorems, 0 definitions
+- [Stationary population and bright rate with shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingState.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingState`, 9 theorems, 2 definitions
+- [Persistence of the dark state](PhyslibQuantumMechanics/AtomicPhysics/ShelvingSurvival.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingSurvival`, 4 theorems, 0 definitions
+- [Integrated brightness during shelving](PhyslibQuantumMechanics/AtomicPhysics/ShelvingTransient.md): `PhyslibQuantumMechanics.AtomicPhysics.ShelvingTransient`, 7 theorems, 2 definitions
+- [The transient in the integrated decay rate](PhyslibQuantumMechanics/AtomicPhysics/Transient.md): `PhyslibQuantumMechanics.AtomicPhysics.Transient`, 7 theorems, 2 definitions
+
 `Dynamics/`
 
 - [Bragg diffraction: from the optical lattice to two momentum states, with an error bound](PhyslibQuantumMechanics/Dynamics/BraggLadder.md): `PhyslibQuantumMechanics.Dynamics.BraggLadder`, 33 theorems, 10 definitions
+- [A two-outcome measurement on the whole Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggObservation.md): `PhyslibQuantumMechanics.Dynamics.BraggObservation`, 17 theorems, 9 definitions
+- [Changing the drive phase on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/BraggPhase.md): `PhyslibQuantumMechanics.Dynamics.BraggPhase`, 5 theorems, 2 definitions
 - [A two-level Bragg pulse is a beam splitter with a controllable phase](PhyslibQuantumMechanics/Dynamics/BraggPulse.md): `PhyslibQuantumMechanics.Dynamics.BraggPulse`, 30 theorems, 7 definitions
+- [A Bragg splitter with errors in strength, phase and detuning](PhyslibQuantumMechanics/Dynamics/BraggSplitter.md): `PhyslibQuantumMechanics.Dynamics.BraggSplitter`, 8 theorems, 0 definitions
+- [Interference between free modes in the Dyson remainder](PhyslibQuantumMechanics/Dynamics/CoherentRemainder.md): `PhyslibQuantumMechanics.Dynamics.CoherentRemainder`, 6 theorems, 0 definitions
+- [Choosing a momentum cutoff before the pulse](PhyslibQuantumMechanics/Dynamics/CutoffConvergence.md): `PhyslibQuantumMechanics.Dynamics.CutoffConvergence`, 4 theorems, 0 definitions
+- [The Dyson series for a time-dependent Hamiltonian](PhyslibQuantumMechanics/Dynamics/Dyson.md): `PhyslibQuantumMechanics.Dynamics.Dyson`, 18 theorems, 4 definitions
+- [Time ordering for a linear ramp](PhyslibQuantumMechanics/Dynamics/DysonRamp.md): `PhyslibQuantumMechanics.Dynamics.DysonRamp`, 6 theorems, 3 definitions
 - [Energy spread and the speed of change](PhyslibQuantumMechanics/Dynamics/EnergyTime.md): `PhyslibQuantumMechanics.Dynamics.EnergyTime`, 29 theorems, 4 definitions
 - [Where the light potential comes from: an atom with an excited state](PhyslibQuantumMechanics/Dynamics/ExcitedState.md): `PhyslibQuantumMechanics.Dynamics.ExcitedState`, 12 theorems, 1 definition
+- [A discrete state coupled to a band of constant spectral weight](PhyslibQuantumMechanics/Dynamics/FlatBand.md): `PhyslibQuantumMechanics.Dynamics.FlatBand`, 14 theorems, 6 definitions
+- [A discrete state at the centre and edge of a flat band](PhyslibQuantumMechanics/Dynamics/FlatBandBounds.md): `PhyslibQuantumMechanics.Dynamics.FlatBandBounds`, 7 theorems, 1 definition
+- [Fermi's golden rule for a continuum of final energies](PhyslibQuantumMechanics/Dynamics/GoldenRule.md): `PhyslibQuantumMechanics.Dynamics.GoldenRule`, 5 theorems, 1 definition
+- [The golden rule at finite time and at a band edge](PhyslibQuantumMechanics/Dynamics/GoldenRuleBounds.md): `PhyslibQuantumMechanics.Dynamics.GoldenRuleBounds`, 11 theorems, 3 definitions
+- [From a monochromatic electric field to the two driving phases of a Bragg pulse](PhyslibQuantumMechanics/Dynamics/HarmonicDrive.md): `PhyslibQuantumMechanics.Dynamics.HarmonicDrive`, 7 theorems, 8 definitions
+- [Transition bounds for an incoming energy eigenstate](PhyslibQuantumMechanics/Dynamics/IncomingState.md): `PhyslibQuantumMechanics.Dynamics.IncomingState`, 5 theorems, 0 definitions
+- [Cutting off the Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderCutoff.md): `PhyslibQuantumMechanics.Dynamics.LadderCutoff`, 17 theorems, 6 definitions
+- [Existence on the infinite Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LadderExistence`, 9 theorems, 1 definition
+- [The size of the finite ladder generator](PhyslibQuantumMechanics/Dynamics/LadderGenerator.md): `PhyslibQuantumMechanics.Dynamics.LadderGenerator`, 2 theorems, 0 definitions
+- [Fixed-point rounding after a Taylor step](PhyslibQuantumMechanics/Dynamics/LadderRounding.md): `PhyslibQuantumMechanics.Dynamics.LadderRounding`, 4 theorems, 3 definitions
+- [Taylor time steps for a finite Bragg ladder](PhyslibQuantumMechanics/Dynamics/LadderTimeStep.md): `PhyslibQuantumMechanics.Dynamics.LadderTimeStep`, 3 theorems, 2 definitions
 - [A Bragg pulse from the light, the excited state and every momentum of the atom](PhyslibQuantumMechanics/Dynamics/LightLadder.md): `PhyslibQuantumMechanics.Dynamics.LightLadder`, 20 theorems, 5 definitions
+- [Existence and uniqueness for an atom on two infinite momentum ladders](PhyslibQuantumMechanics/Dynamics/LightLadderExistence.md): `PhyslibQuantumMechanics.Dynamics.LightLadderExistence`, 4 theorems, 0 definitions
+- [The finite-dimensional Lindblad equation](PhyslibQuantumMechanics/Dynamics/Lindblad.md): `PhyslibQuantumMechanics.Dynamics.Lindblad`, 12 theorems, 2 definitions
+- [Stability of open quantum dynamics](PhyslibQuantumMechanics/Dynamics/LindbladBounds.md): `PhyslibQuantumMechanics.Dynamics.LindbladBounds`, 6 theorems, 0 definitions
+- [A quantum channel for every forward time](PhyslibQuantumMechanics/Dynamics/LindbladChannel.md): `PhyslibQuantumMechanics.Dynamics.LindbladChannel`, 5 theorems, 2 definitions
+- [Sensitivity to the Hamiltonian and jumps](PhyslibQuantumMechanics/Dynamics/LindbladPerturbation.md): `PhyslibQuantumMechanics.Dynamics.LindbladPerturbation`, 6 theorems, 1 definition
+- [Time integration of a square Bragg mirror pulse](PhyslibQuantumMechanics/Dynamics/MirrorIntegration.md): `PhyslibQuantumMechanics.Dynamics.MirrorIntegration`, 5 theorems, 3 definitions
+- [A resolvent estimate for a finite family of modes](PhyslibQuantumMechanics/Dynamics/ModeResolvent.md): `PhyslibQuantumMechanics.Dynamics.ModeResolvent`, 3 theorems, 1 definition
+- [Comparing two finite Bragg ladders](PhyslibQuantumMechanics/Dynamics/NestedCutoff.md): `PhyslibQuantumMechanics.Dynamics.NestedCutoff`, 2 theorems, 0 definitions
+- [Cancellation in the first Dyson correction](PhyslibQuantumMechanics/Dynamics/OscillatoryRemainder.md): `PhyslibQuantumMechanics.Dynamics.OscillatoryRemainder`, 12 theorems, 2 definitions
+- [Phase weights from a rate bound](PhyslibQuantumMechanics/Dynamics/PhaseAverage.md): `PhyslibQuantumMechanics.Dynamics.PhaseAverage`, 5 theorems, 0 definitions
+- [Phase bounds from counts in energy windows](PhyslibQuantumMechanics/Dynamics/PhaseCounting.md): `PhyslibQuantumMechanics.Dynamics.PhaseCounting`, 2 theorems, 0 definitions
+- [Differences of integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseDifference.md): `PhyslibQuantumMechanics.Dynamics.PhaseDifference`, 2 theorems, 0 definitions
+- [Interference between integrated phases](PhyslibQuantumMechanics/Dynamics/PhaseInterference.md): `PhyslibQuantumMechanics.Dynamics.PhaseInterference`, 7 theorems, 0 definitions
 - [What a detuning does to a Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/PulseSensitivity.md): `PhyslibQuantumMechanics.Dynamics.PulseSensitivity`, 64 theorems, 14 definitions
 - [Rabi oscillations of a two-level system](PhyslibQuantumMechanics/Dynamics/Rabi.md): `PhyslibQuantumMechanics.Dynamics.Rabi`, 5 theorems, 5 definitions
 - [A Bragg pulse of any shape](PhyslibQuantumMechanics/Dynamics/ShapedPulse.md): `PhyslibQuantumMechanics.Dynamics.ShapedPulse`, 37 theorems, 12 definitions
+- [Normalisation of the squared sinc line shape](PhyslibQuantumMechanics/Dynamics/SincIntegral.md): `PhyslibQuantumMechanics.Dynamics.SincIntegral`, 2 theorems, 0 definitions
+- [Resolving the first Dyson error in the exact energy basis](PhyslibQuantumMechanics/Dynamics/SpectralDifference.md): `PhyslibQuantumMechanics.Dynamics.SpectralDifference`, 3 theorems, 0 definitions
+- [A spectral estimate for the first Dyson remainder](PhyslibQuantumMechanics/Dynamics/SpectralRemainder.md): `PhyslibQuantumMechanics.Dynamics.SpectralRemainder`, 5 theorems, 0 definitions
+- [The first Dyson error at large exact energy gaps](PhyslibQuantumMechanics/Dynamics/SpectralTail.md): `PhyslibQuantumMechanics.Dynamics.SpectralTail`, 2 theorems, 1 definition
+- [From a source correlation to a finite-time spectral integral](PhyslibQuantumMechanics/Dynamics/SpectralWeight.md): `PhyslibQuantumMechanics.Dynamics.SpectralWeight`, 1 theorem, 0 definitions
+- [A Dyson estimate from a bounded interval of energy shifts](PhyslibQuantumMechanics/Dynamics/SpectralWindow.md): `PhyslibQuantumMechanics.Dynamics.SpectralWindow`, 2 theorems, 0 definitions
 - [Spin precession and the rotating frame](PhyslibQuantumMechanics/Dynamics/SpinPrecession.md): `PhyslibQuantumMechanics.Dynamics.SpinPrecession`, 24 theorems, 5 definitions
-- [A linear equation of motion whose generator changes in time](PhyslibQuantumMechanics/Dynamics/TimeDependent.md): `PhyslibQuantumMechanics.Dynamics.TimeDependent`, 3 theorems, 0 definitions
+- [Stability of Schrödinger evolution](PhyslibQuantumMechanics/Dynamics/Stability.md): `PhyslibQuantumMechanics.Dynamics.Stability`, 7 theorems, 0 definitions
+- [Finite observation time at a square-root threshold](PhyslibQuantumMechanics/Dynamics/ThresholdRate.md): `PhyslibQuantumMechanics.Dynamics.ThresholdRate`, 4 theorems, 1 definition
+- [A linear equation of motion whose generator changes in time](PhyslibQuantumMechanics/Dynamics/TimeDependent.md): `PhyslibQuantumMechanics.Dynamics.TimeDependent`, 4 theorems, 0 definitions
 - [Time evolution for a bounded Hamiltonian](PhyslibQuantumMechanics/Dynamics/TimeEvolution.md): `PhyslibQuantumMechanics.Dynamics.TimeEvolution`, 23 theorems, 4 definitions
+- [Transition probabilities under a constant perturbation](PhyslibQuantumMechanics/Dynamics/Transitions.md): `PhyslibQuantumMechanics.Dynamics.Transitions`, 14 theorems, 3 definitions
 - [The two-photon coupling of a Bragg pulse from two laser beams and an excited state](PhyslibQuantumMechanics/Dynamics/TwoBeams.md): `PhyslibQuantumMechanics.Dynamics.TwoBeams`, 13 theorems, 6 definitions
+- [A weak-coupling limit for exact transition probabilities](PhyslibQuantumMechanics/Dynamics/WeakCoupling.md): `PhyslibQuantumMechanics.Dynamics.WeakCoupling`, 4 theorems, 2 definitions
+- [Finite-time error in the golden rule for exact evolution](PhyslibQuantumMechanics/Dynamics/WeakCouplingBounds.md): `PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds`, 3 theorems, 0 definitions
 
 `Foundations/`
 
@@ -55,11 +112,14 @@ they are out of date.
 `ManyParticles/`
 
 - [Boson bunching and fermion antibunching to every order](PhyslibQuantumMechanics/ManyParticles/Bunching.md): `PhyslibQuantumMechanics.ManyParticles.Bunching`, 15 theorems, 3 definitions
+- [A selected Bose–Fermi collision at finite time](PhyslibQuantumMechanics/ManyParticles/CollisionTransition.md): `PhyslibQuantumMechanics.ManyParticles.CollisionTransition`, 5 theorems, 2 definitions
 - [Correlation functions of thermal and paired states](PhyslibQuantumMechanics/ManyParticles/Correlations.md): `PhyslibQuantumMechanics.ManyParticles.Correlations`, 55 theorems, 19 definitions
 - [Fock space for bosons and fermions](PhyslibQuantumMechanics/ManyParticles/FockSpace.md): `PhyslibQuantumMechanics.ManyParticles.FockSpace`, 28 theorems, 18 definitions
 - [Sums over oscillator levels as Gaussian clusters](PhyslibQuantumMechanics/ManyParticles/GaussianClusters.md): `PhyslibQuantumMechanics.ManyParticles.GaussianClusters`, 13 theorems, 4 definitions
 - [Thermal and paired states of many modes](PhyslibQuantumMechanics/ManyParticles/GaussianStates.md): `PhyslibQuantumMechanics.ManyParticles.GaussianStates`, 30 theorems, 4 definitions
+- [Bose stimulation and Pauli blocking in a two-body matrix element](PhyslibQuantumMechanics/ManyParticles/MixedCollision.md): `PhyslibQuantumMechanics.ManyParticles.MixedCollision`, 11 theorems, 4 definitions
 - [Boson and fermion modes](PhyslibQuantumMechanics/ManyParticles/Modes.md): `PhyslibQuantumMechanics.ManyParticles.Modes`, 44 theorems, 5 definitions
+- [Normal ordering of boson operators](PhyslibQuantumMechanics/ManyParticles/NormalOrdering.md): `PhyslibQuantumMechanics.ManyParticles.NormalOrdering`, 10 theorems, 0 definitions
 - [Paired states of bosons and fermions](PhyslibQuantumMechanics/ManyParticles/PairedState.md): `PhyslibQuantumMechanics.ManyParticles.PairedState`, 40 theorems, 12 definitions
 - [The thermal state of free bosons and fermions](PhyslibQuantumMechanics/ManyParticles/ThermalState.md): `PhyslibQuantumMechanics.ManyParticles.ThermalState`, 44 theorems, 13 definitions
 - [Two identical particles](PhyslibQuantumMechanics/ManyParticles/TwoIdentical.md): `PhyslibQuantumMechanics.ManyParticles.TwoIdentical`, 9 theorems, 2 definitions
@@ -68,7 +128,13 @@ they are out of date.
 `Nonlocality/`
 
 - [A Bell test with momentum-entangled atoms and Bragg pulses](PhyslibQuantumMechanics/Nonlocality/BellPulses.md): `PhyslibQuantumMechanics.Nonlocality.BellPulses`, 25 theorems, 10 definitions
+- [Stability of coincidence correlations under amplitude errors](PhyslibQuantumMechanics/Nonlocality/BellStability.md): `PhyslibQuantumMechanics.Nonlocality.BellStability`, 8 theorems, 0 definitions
+- [Contrast bounds for fixed Bragg phase scans](PhyslibQuantumMechanics/Nonlocality/BraggContrast.md): `PhyslibQuantumMechanics.Nonlocality.BraggContrast`, 5 theorems, 0 definitions
+- [The exact two-atom fringe from two infinite Bragg ladders](PhyslibQuantumMechanics/Nonlocality/BraggFringe.md): `PhyslibQuantumMechanics.Nonlocality.BraggFringe`, 7 theorems, 4 definitions
+- [Two Bragg observations on an entangled pair](PhyslibQuantumMechanics/Nonlocality/BraggPair.md): `PhyslibQuantumMechanics.Nonlocality.BraggPair`, 24 theorems, 11 definitions
 - [The CHSH inequality and Tsirelson's bound](PhyslibQuantumMechanics/Nonlocality/CHSH.md): `PhyslibQuantumMechanics.Nonlocality.CHSH`, 18 theorems, 10 definitions
+- [Optimising a fringe over a common phase shift](PhyslibQuantumMechanics/Nonlocality/Fringe.md): `PhyslibQuantumMechanics.Nonlocality.Fringe`, 12 theorems, 2 definitions
+- [A Bell test with unresolved modes](PhyslibQuantumMechanics/Nonlocality/MultimodeBell.md): `PhyslibQuantumMechanics.Nonlocality.MultimodeBell`, 23 theorems, 7 definitions
 - [The CHSH value of any state from its pair amplitudes](PhyslibQuantumMechanics/Nonlocality/PairAmplitudes.md): `PhyslibQuantumMechanics.Nonlocality.PairAmplitudes`, 13 theorems, 5 definitions
 
 `OneDimension/`
@@ -95,6 +161,7 @@ they are out of date.
 
 - [Angular momentum from its commutators](PhyslibQuantumMechanics/Operators/AngularMomentum.md): `PhyslibQuantumMechanics.Operators.AngularMomentum`, 26 theorems, 4 definitions
 - [Commutators and shared eigenstates](PhyslibQuantumMechanics/Operators/Commutators.md): `PhyslibQuantumMechanics.Operators.Commutators`, 12 theorems, 3 definitions
+- [Summing a bound over an energy basis](PhyslibQuantumMechanics/Operators/ProjectionBound.md): `PhyslibQuantumMechanics.Operators.ProjectionBound`, 1 theorem, 0 definitions
 
 `States/`
 

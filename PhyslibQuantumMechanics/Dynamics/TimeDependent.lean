@@ -17,6 +17,8 @@ closed form.
 ## Key results
 
 * `exists_solution` : **`x' = A(t) x` has a solution for all times** and any start, if `A` is continuous and bounded.
+* `exists_solution_of_continuous_apply` : it suffices that `A(t) x(t)` is continuous along every
+  continuous path, as for the interaction picture of the infinite Bragg ladder.
 * `sqrt_le_add_integral`, `sqrt_le_integral` : the square root of a quantity whose rate is at most `2g√F` changes by at most `∫ g`.
 
 ## Hypotheses
@@ -60,17 +62,19 @@ private lemma norm_integral_weight {l M : ℝ} (hl : 0 < l) (hM : 0 ≤ M) {g : 
     rw [intervalIntegral.integral_comp_neg, neg_neg, neg_zero, intervalIntegral.integral_symm, norm_neg, abs_neg] at h
     exact h
 
-/-- **A linear equation of motion with a bounded generator that changes in time has a solution for all times.** -/
-theorem exists_solution [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (cA : Continuous A) {C : ℝ} (hC : ∀ t, ‖A t‖ ≤ C) (x₀ : E) :
+/-- A uniformly bounded linear generator continuous along paths gives a global solution.
+This includes generators whose dependence on time need not be continuous in operator norm. -/
+theorem exists_solution_of_continuous_apply [CompleteSpace E] {A : ℝ → E →L[ℝ] E}
+    (cA : ∀ x : ℝ → E, Continuous x → Continuous fun t => A t (x t))
+    {C : ℝ} (hC : ∀ t, ‖A t‖ ≤ C) (x₀ : E) :
     ∃ α : ℝ → E, α 0 = x₀ ∧ ∀ t, HasDerivAt α (A t (α t)) t := by
   have C0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
   obtain ⟨l, hl⟩ : ∃ l, l = 2 * C + 1 := ⟨_, rfl⟩
   have l0 : 0 < l := by rw [hl]; positivity
   have wpos : ∀ t : ℝ, 0 < Real.exp (l * |t|) := fun t => Real.exp_pos _
   -- the integral equation for `e^{-l|t|} x(t)`
-  have cont : ∀ x : ℝ →ᵇ E, Continuous fun s => Real.exp (l * |s|) • A s (x s) := fun x => by
-    have := x.continuous
-    fun_prop
+  have cont : ∀ x : ℝ →ᵇ E, Continuous fun s => Real.exp (l * |s|) • A s (x s) :=
+    fun x => Continuous.smul (by fun_prop) (cA x x.continuous)
   have bd : ∀ (x : ℝ →ᵇ E) s, ‖Real.exp (l * |s|) • A s (x s)‖ ≤ C * ‖x‖ * Real.exp (l * |s|) := fun x s => by
     rw [norm_smul, Real.norm_of_nonneg (wpos s).le, mul_comm]
     refine mul_le_mul_of_nonneg_right ?_ (wpos s).le
@@ -118,6 +122,12 @@ theorem exists_solution [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (cA : Cont
   have d := (intervalIntegral.integral_hasDerivAt_right (c1.intervalIntegrable 0 t) c1.aestronglyMeasurable.stronglyMeasurableAtFilter
     c1.continuousAt).const_add x₀
   exact d.congr_of_eventuallyEq (Eventually.of_forall key)
+
+/-- A linear equation with a bounded generator continuous in operator norm has a solution for all times. -/
+theorem exists_solution [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (cA : Continuous A) {C : ℝ}
+    (hC : ∀ t, ‖A t‖ ≤ C) (x₀ : E) :
+    ∃ α : ℝ → E, α 0 = x₀ ∧ ∀ t, HasDerivAt α (A t (α t)) t :=
+  exists_solution_of_continuous_apply (A := A) (fun _ hx => cA.clm_apply hx) hC x₀
 
 end Existence
 

@@ -28,8 +28,9 @@ evolution is known in closed form.
   `Ψ(x,0) = ψ(x)`.
 * `norm_sq_packet` : `|Ψ(x,t)|²` is the normal density with mean `ħk₀t/m` and spread
   `s√(1+τ²)`, `τ = ħt/(2ms²)`.
-* `norm_phase_spectrum`, `packet_product` : free evolution changes no weight in the spectrum, so
-  `Δk` stays `1/(2s)` and the product grows as `√(1+τ²)/2`.
+* `norm_phase_spectrum`, `packet_product` : multiplying a spectral amplitude by a phase preserves its modulus.
+  The product with the initial `Δk = 1/(2s)` grows as `√(1+τ²)/2`. Identifying the Fourier transform
+  of the evolved packet with this phase evolution remains a separate step.
 
 ## Hypotheses
 
@@ -371,14 +372,13 @@ theorem packet_moments {ħ m s : ℝ} (hm : m ≠ 0) (hs : 0 < s) (k₀ t : ℝ)
   refine ⟨integral_gaussian_density _ hσ, gaussian_mean _ hσ, ?_⟩
   rw [gaussian_variance _ hσ, spreadAt, mul_pow, sq_sqrt (by positivity)]
 
-/-- **Free evolution changes no weight in the spectrum**: each wave number only gains a phase, so
-`Δk` is constant. -/
+/-- A spectral amplitude multiplied by a unit phase keeps its modulus. -/
 theorem norm_phase_spectrum (φ : ℂ) (ω t : ℝ) :
     ‖φ * Complex.exp (-(Complex.I * ((ω * t : ℝ) : ℂ)))‖ = ‖φ‖ := by
   rw [norm_mul, show -(Complex.I * ((ω * t : ℝ) : ℂ)) = ((-(ω * t) : ℝ) : ℂ) * Complex.I by
     push_cast; ring, Complex.norm_exp_ofReal_mul_I, mul_one]
 
-/-- **The product grows** as `√(1+τ²)/2`. -/
+/-- The product of the time-dependent position spread and the initial momentum wave-number spread grows as `√(1+τ²)/2`. -/
 theorem packet_product {s : ℝ} (hs : 0 < s) (ħ m t : ℝ) :
     spreadAt ħ m s t * (1 / (2 * s)) = √(1 + (ħ * t / (2 * m * s ^ 2)) ^ 2) / 2 := by
   unfold spreadAt; field_simp
