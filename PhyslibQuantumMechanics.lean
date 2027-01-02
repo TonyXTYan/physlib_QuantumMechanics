@@ -18,6 +18,9 @@ import PhyslibQuantumMechanics.Dynamics.BraggPhase
 import PhyslibQuantumMechanics.Dynamics.BraggPulse
 import PhyslibQuantumMechanics.Dynamics.BraggSplitter
 import PhyslibQuantumMechanics.Dynamics.CoherentRemainder
+import PhyslibQuantumMechanics.Dynamics.ContactCutoff
+import PhyslibQuantumMechanics.Dynamics.ContactForce
+import PhyslibQuantumMechanics.Dynamics.ContactIntegrals
 import PhyslibQuantumMechanics.Dynamics.CutoffConvergence
 import PhyslibQuantumMechanics.Dynamics.Dyson
 import PhyslibQuantumMechanics.Dynamics.DysonRamp
@@ -25,6 +28,7 @@ import PhyslibQuantumMechanics.Dynamics.EnergyTime
 import PhyslibQuantumMechanics.Dynamics.ExcitedState
 import PhyslibQuantumMechanics.Dynamics.FlatBand
 import PhyslibQuantumMechanics.Dynamics.FlatBandBounds
+import PhyslibQuantumMechanics.Dynamics.FlowLimit
 import PhyslibQuantumMechanics.Dynamics.FreeFlight
 import PhyslibQuantumMechanics.Dynamics.FreeWaves
 import PhyslibQuantumMechanics.Dynamics.GoldenRule
@@ -67,6 +71,7 @@ import PhyslibQuantumMechanics.Dynamics.TimeDependent
 import PhyslibQuantumMechanics.Dynamics.TimeEvolution
 import PhyslibQuantumMechanics.Dynamics.Transitions
 import PhyslibQuantumMechanics.Dynamics.TwoBeams
+import PhyslibQuantumMechanics.Dynamics.UnitaryFlow
 import PhyslibQuantumMechanics.Dynamics.WeakCoupling
 import PhyslibQuantumMechanics.Dynamics.WeakCouplingBounds
 import PhyslibQuantumMechanics.Foundations.EarlyQuantum
