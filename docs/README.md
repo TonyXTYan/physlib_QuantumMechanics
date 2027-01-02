@@ -1,8 +1,8 @@
 # PhyslibQuantumMechanics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-2642 theorems and 933 definitions (with structures and instances) in
-210 files.
+2656 theorems and 937 definitions (with structures and instances) in
+211 files.
 
 **How to find something**
 
@@ -246,6 +246,7 @@ they are out of date.
 
 `QuantumFields/`
 
+- [The coupling of a contact interaction depends on the cut-off](PhyslibQuantumMechanics/QuantumFields/ContactCoupling.md): `PhyslibQuantumMechanics.QuantumFields.ContactCoupling`, 14 theorems, 4 definitions
 - [Field operators of two species](PhyslibQuantumMechanics/QuantumFields/Fields.md): `PhyslibQuantumMechanics.QuantumFields.Fields`, 5 theorems, 4 definitions
 - [One boson and one fermion in a field theory](PhyslibQuantumMechanics/QuantumFields/TwoBodySector.md): `PhyslibQuantumMechanics.QuantumFields.TwoBodySector`, 12 theorems, 4 definitions
 
